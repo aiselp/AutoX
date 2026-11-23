@@ -54,6 +54,7 @@ toast.init = function (config: CustomToastConfig) {
      * @param config 本次显示的配置，未指定的字段沿用 toast.init() 设置的默认值
  */
 toast.show = function (message: string, config?: CustomToastConfig) {
+    if (!floaty.checkPermission()) throw new Error("toast.show() 需要悬浮窗权限");
     if (arguments.length >= 2) {
         _runtime.toastX.show(message, config);
     } else {
