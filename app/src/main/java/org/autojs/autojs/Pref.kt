@@ -1,229 +1,204 @@
-package org.autojs.autojs;
+package org.autojs.autojs
 
-import static com.stardust.autojs.core.pref.PrefKey.KEY_FOREGROUND_SERVICE;
+import android.content.SharedPreferences
+import android.os.Environment
+import androidx.datastore.preferences.core.edit
+import androidx.preference.PreferenceManager
+import com.aiselp.autox.DataStoreKey
+import com.aiselp.autox.utils.dataStore
+import com.stardust.app.GlobalAppContext
+import com.stardust.autojs.runtime.accessibility.AccessibilityConfig
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.autojs.autoxjs.R
+import java.io.File
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Environment;
-import androidx.preference.PreferenceManager;
-import com.stardust.app.GlobalAppContext;
-import com.stardust.autojs.runtime.accessibility.AccessibilityConfig;
+object Pref {
 
-import org.autojs.autojs.autojs.key.GlobalKeyObserver;
-import org.autojs.autoxjs.R;
 
-import java.io.File;
-import java.util.concurrent.TimeUnit;
-
-/**
- * Created by Stardust on 2017/1/31.
- */
-public class Pref {
-
-    private static final SharedPreferences DISPOSABLE_BOOLEAN = GlobalAppContext.get().getSharedPreferences("DISPOSABLE_BOOLEAN", Context.MODE_PRIVATE);
-    private static final String KEY_SERVER_ADDRESS = "KEY_SERVER_ADDRESS";
-    private static final String KEY_SHOULD_SHOW_ANNUNCIATION = "KEY_SHOULD_SHOW_ANNUNCIATION";
-    private static final String KEY_FLOATING_MENU_SHOWN = "KEY_FLOATING_MENU_SHOWN";
-    private static final String KEY_EDITOR_THEME = "editor.theme";
-    private static final String KEY_EDITOR_TEXT_SIZE = "editor.textSize";
-    private static final String KEY_EDITOR_NEW = "KEY_EDITOR_NEW";
-
-    public static boolean getEditor() {
-        return def().getBoolean(KEY_EDITOR_NEW, false);
+    init {
+        AccessibilityConfig.setIsUnintendedGuardEnabled(
+            runBlocking {
+                GlobalAppContext.get().dataStore.data.first()[DataStoreKey.guard_mode] ?: false
+            }
+        )
     }
 
-    public static void setEditor(boolean shouldOpen) {
-        def().edit().putBoolean(KEY_EDITOR_NEW, shouldOpen).apply();
+    @JvmStatic
+    fun def(): SharedPreferences {
+        return PreferenceManager.getDefaultSharedPreferences(GlobalAppContext.get())
     }
 
-    private static SharedPreferences.OnSharedPreferenceChangeListener onSharedPreferenceChangeListener = new SharedPreferences.OnSharedPreferenceChangeListener() {
-        @Override
-        public void onSharedPreferenceChanged(SharedPreferences p, String key) {
-            if (key.equals(getString(R.string.key_guard_mode))) {
-                AccessibilityConfig.setIsUnintendedGuardEnabled(p.getBoolean(getString(R.string.key_guard_mode), false));
+    @JvmStatic
+    fun getEditor(): Boolean = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.editor_new] ?: false
+    }
+
+
+    suspend fun setEditor(shouldOpen: Boolean) {
+        GlobalAppContext.get().dataStore.edit { it[DataStoreKey.editor_new] = shouldOpen }
+    }
+
+    @JvmStatic
+    fun isNightModeEnabled(): Boolean = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.night_mode] ?: false
+    }
+
+    @JvmStatic
+    fun isRunningVolumeControlEnabled(): Boolean = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.use_volume_control_running]
+            ?: false
+    }
+
+    @JvmStatic
+    fun shouldEnableAccessibilityServiceByRoot(): Boolean = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.enable_accessibility_service_by_root]
+            ?: false
+    }
+
+    @JvmStatic
+    fun getServerAddressOrDefault(defaultAddress: String): String = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.server_address] ?: defaultAddress
+    }
+
+
+    suspend fun saveServerAddress(address: String) {
+        GlobalAppContext.get().dataStore.edit { it[DataStoreKey.server_address] = address }
+    }
+
+    @JvmStatic
+    fun isRecordToastEnabled(): Boolean = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.record_toast] ?: true
+    }
+
+    @JvmStatic
+    fun rootRecordGeneratesBinary(): Boolean = runBlocking {
+        (GlobalAppContext.get().dataStore.data.first()[DataStoreKey.root_record_out_file_type]
+            ?: "binary") == "binary"
+    }
+
+    @JvmStatic
+    fun isObservingKeyEnabled(): Boolean = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.enable_observe_key] ?: false
+    }
+
+    @JvmStatic
+    fun isSingleBuildCleanModeEnabled(): Boolean = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.single_build_clean_mode] ?: true
+    }
+
+    @JvmStatic
+    fun getDocumentationUrl(): String = "http://doc.autoxjs.com/"
+
+    @JvmStatic
+    fun isFloatingMenuShown(): Boolean = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.floating_menu_shown] ?: false
+    }
+
+
+    @JvmStatic
+    fun setFloatingMenuShown(checked: Boolean) {
+        runBlocking {
+            GlobalAppContext.get().dataStore.edit { it[DataStoreKey.floating_menu_shown] = checked }
+        }
+    }
+
+    @JvmStatic
+    fun getCurrentTheme(): String? = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.editor_theme]
+    }
+
+    @JvmStatic
+    fun setCurrentTheme(theme: String?) {
+        runBlocking {
+            GlobalAppContext.get().dataStore.edit {
+                if (theme != null) it[DataStoreKey.editor_theme] = theme
+                else it.remove(DataStoreKey.editor_theme)
             }
         }
-    };
-
-    static {
-        AccessibilityConfig.setIsUnintendedGuardEnabled(def().getBoolean(getString(R.string.key_guard_mode), false));
     }
 
-    public static SharedPreferences def() {
-        return PreferenceManager.getDefaultSharedPreferences(GlobalAppContext.get());
-    }
-
-    private static boolean getDisposableBoolean(String key, boolean defaultValue) {
-        boolean b = DISPOSABLE_BOOLEAN.getBoolean(key, defaultValue);
-        if (b == defaultValue) {
-            DISPOSABLE_BOOLEAN.edit().putBoolean(key, !defaultValue).apply();
+    @JvmStatic
+    fun setEditorTextSize(value: Int) {
+        runBlocking {
+            GlobalAppContext.get().dataStore.edit { it[DataStoreKey.editor_text_size] = value }
         }
-        return b;
     }
 
-    public static boolean isNightModeEnabled() {
-        return def().getBoolean(getString(R.string.key_night_mode), false);
+    @JvmStatic
+    fun getEditorTextSize(defValue: Int): Int = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.editor_text_size] ?: defValue
     }
 
-    public static boolean isFirstGoToAccessibilitySetting() {
-        return getDisposableBoolean("isFirstGoToAccessibilitySetting", true);
+    @JvmStatic
+    fun getScriptDirPath(): String = runBlocking {
+        val dir = GlobalAppContext.get().dataStore.data.first()[DataStoreKey.script_dir_path]
+            ?: GlobalAppContext.getString(R.string.default_value_script_dir_path)
+        File(Environment.getExternalStorageDirectory(), dir).path
     }
 
-    public static int oldVersion() {
-        return 0;
-    }
+    @JvmStatic
+    fun getKeyStorePath(): String = getScriptDirPath() + "/.keyStore/"
 
-    public static boolean isRunningVolumeControlEnabled() {
-        return def().getBoolean(getString(R.string.key_use_volume_control_running), false);
-    }
-
-    public static boolean shouldEnableAccessibilityServiceByRoot() {
-        return def().getBoolean(getString(R.string.key_enable_accessibility_service_by_root), false);
-    }
-
-    private static String getString(int id) {
-        return GlobalAppContext.getString(id);
-    }
-
-    public static boolean isFirstUsing() {
-        return getDisposableBoolean("isFirstUsing", true);
-    }
-
-    static {
-        def().registerOnSharedPreferenceChangeListener(onSharedPreferenceChangeListener);
-    }
-
-    public static boolean isEditActivityFirstUsing() {
-        return getDisposableBoolean("Love Honmua 18.7.9", true);
-    }
-
-    public static String getServerAddressOrDefault(String defaultAddress) {
-        return def().getString(KEY_SERVER_ADDRESS, defaultAddress);
-    }
-
-    public static void saveServerAddress(String address) {
-        def().edit().putString(KEY_SERVER_ADDRESS, address).apply();
-    }
-
-    public static boolean shouldShowAnnunciation() {
-        return getDisposableBoolean(KEY_SHOULD_SHOW_ANNUNCIATION, true);
-    }
-
-    private static boolean isFirstDay() {
-        long firstUsingMillis = def().getLong("firstUsingMillis", -1);
-        if (firstUsingMillis == -1) {
-            def().edit().putLong("firstUsingMillis", System.currentTimeMillis()).apply();
-            return true;
+    @JvmStatic
+    fun setCode(value: String) {
+        runBlocking {
+            GlobalAppContext.get().dataStore.edit { it[DataStoreKey.user_code] = value }
         }
-        return System.currentTimeMillis() - firstUsingMillis <= TimeUnit.DAYS.toMillis(1);
     }
 
-    public static boolean isRecordToastEnabled() {
-        return def().getBoolean(getString(R.string.key_record_toast), true);
+    @JvmStatic
+    fun getCode(defValue: String): String = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.user_code] ?: defValue
     }
 
-    public static boolean rootRecordGeneratesBinary() {
-        return def().getString(getString(R.string.key_root_record_out_file_type), "binary")
-                .equals("binary");
+    @JvmStatic
+    fun setWebData(webDataJson: String) {
+        runBlocking {
+            GlobalAppContext.get().dataStore.edit { it[DataStoreKey.web_data] = webDataJson }
+        }
     }
 
-    public static boolean isObservingKeyEnabled() {
-        return def().getBoolean(getString(R.string.key_enable_observe_key), false);
+    @JvmStatic
+    fun getWebData(): String = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.web_data] ?: ""
     }
 
-    public static boolean isStableModeEnabled() {
-        return def().getBoolean(getString(R.string.key_stable_mode), false);
+    @JvmStatic
+    fun setPermissionCheck(flag: Boolean?) {
+        runBlocking {
+            GlobalAppContext.get().dataStore.edit {
+                it[DataStoreKey.permission_check] = flag ?: true
+            }
+        }
     }
 
-    public static boolean isSingleBuildCleanModeEnabled() {
-        return def().getBoolean(getString(R.string.key_single_build_clean_mode), true);
+    @JvmStatic
+    fun getPermissionCheck(): Boolean = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.permission_check] ?: true
     }
 
-    public static String getDocumentationUrl() {
-//        String docSource = def().getString(getString(R.string.key_documentation_source), null);
-        return "http://doc.autoxjs.com/";
+    @JvmStatic
+    fun setLineWrap(flag: Boolean?) {
+        runBlocking {
+            GlobalAppContext.get().dataStore.edit { it[DataStoreKey.line_wrap] = flag ?: false }
+        }
     }
 
-    public static boolean isFloatingMenuShown() {
-        return def().getBoolean(KEY_FLOATING_MENU_SHOWN, false);
+    @JvmStatic
+    fun getLineWrap(): Boolean = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.line_wrap] ?: false
     }
 
-    public static boolean isAutoBack() {
-        return def().getBoolean(getString(R.string.key_auto_backup), true);
+    @JvmStatic
+    fun setTaskManager(number: Int) {
+        runBlocking {
+            GlobalAppContext.get().dataStore.edit { it[DataStoreKey.task_manager] = number }
+        }
     }
 
-    public static void setFloatingMenuShown(boolean checked) {
-        def().edit().putBoolean(KEY_FLOATING_MENU_SHOWN, checked).apply();
+    @JvmStatic
+    fun getTaskManager(): Int = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.task_manager] ?: 0
     }
-
-    public static String getCurrentTheme() {
-        return def().getString(KEY_EDITOR_THEME, null);
-    }
-
-    public static void setCurrentTheme(String theme) {
-        def().edit().putString(KEY_EDITOR_THEME, theme).apply();
-    }
-
-    public static void setEditorTextSize(int value) {
-        def().edit().putInt(KEY_EDITOR_TEXT_SIZE, value).apply();
-    }
-
-    public static int getEditorTextSize(int defValue) {
-        return def().getInt(KEY_EDITOR_TEXT_SIZE, defValue);
-    }
-
-    public static String getScriptDirPath() {
-        String dir = def().getString(getString(R.string.key_script_dir_path),
-                getString(R.string.default_value_script_dir_path));
-        return new File(Environment.getExternalStorageDirectory(), dir).getPath();
-    }
-
-    public static String getKeyStorePath() {
-        return getScriptDirPath().concat("/.keyStore/");
-    }
-
-    public static boolean isForegroundServiceEnabled() {
-        return def().getBoolean(KEY_FOREGROUND_SERVICE, false);
-    }
-
-    public static void setCode(String value) {
-        def().edit().putString("user_code", value).apply();
-    }
-
-    public static String getCode(String defValue) {
-        return def().getString("user_code", defValue);
-    }
-
-    public static void setWebData(String webDataJson) {
-        def().edit().putString("WebData", webDataJson).apply();
-    }
-
-    public static String getWebData() {
-        return def().getString("WebData", "");
-    }
-
-    public static void setPermissionCheck(Boolean flag) {
-        def().edit().putBoolean("permissionCheck", flag).apply();
-    }
-
-    public static Boolean getPermissionCheck() {
-        return def().getBoolean("permissionCheck", true);
-    }
-
-    public static void setLineWrap(Boolean flag) {
-        def().edit().putBoolean("LineWrap", flag).apply();
-    }
-
-    public static Boolean getLineWrap() {
-        return def().getBoolean("LineWrap", false);
-    }
-
-    public static void setTaskManager(int number) {
-        def().edit().putInt("TaskManager", number).apply();
-    }
-
-    public static int getTaskManager() {
-        return def().getInt("TaskManager", 0);
-    }
-
 }

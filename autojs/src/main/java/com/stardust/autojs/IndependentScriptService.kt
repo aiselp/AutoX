@@ -13,13 +13,15 @@ import android.os.Process
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import com.aiselp.autox.utils.multiProcessAppConfig
 import com.github.aiselp.autox.api.TermuxApi
 import com.stardust.app.service.AbstractAutoService
-import com.stardust.autojs.core.pref.Pref
 import com.stardust.autojs.servicecomponents.ScriptBinder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 class IndependentScriptService : AbstractAutoService() {
     val scope: CoroutineScope = CoroutineScope(Dispatchers.Default)
@@ -28,8 +30,11 @@ class IndependentScriptService : AbstractAutoService() {
         super.onCreate()
         Log.i(TAG, "onCreate")
         Log.i(TAG, "Pid: ${Process.myPid()}")
-        if (Pref.isForegroundServiceEnabled) {
-            startForeground()
+        scope.launch (Dispatchers.Main){
+            val config = multiProcessAppConfig.data.first()
+            if (config.isForegroundServiceEnabled) {
+                startForeground()
+            }
         }
     }
 

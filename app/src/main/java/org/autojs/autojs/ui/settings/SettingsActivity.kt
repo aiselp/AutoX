@@ -29,6 +29,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -43,13 +44,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.core.content.edit
+import androidx.datastore.preferences.core.edit
+import com.aiselp.autox.DataStoreKey
 import com.aiselp.autox.ui.material3.components.BackTopAppBar
 import com.aiselp.autox.ui.material3.components.BaseDialog
 import com.aiselp.autox.ui.material3.components.DialogController
 import com.aiselp.autox.ui.material3.components.DialogTitle
 import com.aiselp.autox.ui.material3.theme.AppTheme
-import com.aiselp.autox.utils.MultiProcessAppConfig
+import com.aiselp.autox.utils.dataStore
 import com.aiselp.autox.utils.multiProcessAppConfig
 import com.stardust.autojs.runtime.accessibility.AccessibilityConfig
 import com.stardust.pio.PFiles
@@ -57,6 +59,7 @@ import de.psdev.licensesdialog.LicensesDialog
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.schedulers.Schedulers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.autojs.autojs.Pref
 import org.autojs.autojs.external.open.RunIntentActivity
@@ -90,33 +93,36 @@ class SettingsActivity : AppCompatActivity() {
 @Composable
 fun SettingsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
-    val pref = remember { Pref.def() }
     val scope = rememberCoroutineScope()
 
-    // Keys
-    val keyUseVolumeControlRecord = stringResource(R.string.key_use_volume_control_record)
-    val keyRecordToast = stringResource(R.string.key_record_toast)
-    val keyRootRecordOutFileType = stringResource(R.string.key_root_record_out_file_type)
-    val keyIntentRunScript = stringResource(R.string.key_intent_run_script)
-    val keyUseVolumeControlRunning = stringResource(R.string.key_use_volume_control_running)
-    val keyGuardMode = stringResource(R.string.key_guard_mode)
-    val keyMaxLengthCodeCompletion = stringResource(R.string.key_max_length_for_code_completion)
-    val keyEnableAccessibilityByRoot = stringResource(R.string.key_enable_accessibility_service_by_root)
-    val keyStableMode = stringResource(R.string.key_stable_mode)
-    val keyScriptDirPath = stringResource(R.string.key_script_dir_path)
     val defaultScriptDir = stringResource(R.string.default_value_script_dir_path)
 
     // States
-    var useVolumeControlRecord by remember { mutableStateOf(pref.getBoolean(keyUseVolumeControlRecord, false)) }
-    var recordToast by remember { mutableStateOf(pref.getBoolean(keyRecordToast, true)) }
-    var rootRecordOutFileType by remember { mutableStateOf(pref.getString(keyRootRecordOutFileType, "binary") ?: "binary") }
-    var intentRunScript by remember { mutableStateOf(pref.getBoolean(keyIntentRunScript, false)) }
-    var useVolumeControlRunning by remember { mutableStateOf(pref.getBoolean(keyUseVolumeControlRunning, false)) }
-    var guardMode by remember { mutableStateOf(pref.getBoolean(keyGuardMode, false)) }
-    var maxLengthCodeCompletion by remember { mutableStateOf(pref.getString(keyMaxLengthCodeCompletion, "2000") ?: "2000") }
-    var enableAccessibilityByRoot by remember { mutableStateOf(pref.getBoolean(keyEnableAccessibilityByRoot, false)) }
-    var stableMode by remember { mutableStateOf(pref.getBoolean(keyStableMode, false)) }
-    var scriptDirPath by remember { mutableStateOf(pref.getString(keyScriptDirPath, defaultScriptDir) ?: defaultScriptDir) }
+    var useVolumeControlRecord by remember { mutableStateOf(false) }
+    var recordToast by remember { mutableStateOf(true) }
+    var rootRecordOutFileType by remember { mutableStateOf("binary") }
+    var intentRunScript by remember { mutableStateOf(false) }
+    var useVolumeControlRunning by remember { mutableStateOf(false) }
+    var guardMode by remember { mutableStateOf(false) }
+    var maxLengthCodeCompletion by remember { mutableStateOf("2000") }
+    var enableAccessibilityByRoot by remember { mutableStateOf(false) }
+    var stableMode by remember { mutableStateOf(false) }
+    var scriptDirPath by remember { mutableStateOf(defaultScriptDir) }
+
+    LaunchedEffect(Unit) {
+        val prefs = context.dataStore.data.first()
+        val multiProcessAppConfig = context.multiProcessAppConfig.data.first()
+        useVolumeControlRecord = prefs[DataStoreKey.use_volume_control_record] ?: false
+        recordToast = prefs[DataStoreKey.record_toast] ?: true
+        rootRecordOutFileType = prefs[DataStoreKey.root_record_out_file_type] ?: "binary"
+        intentRunScript = prefs[DataStoreKey.intent_run_script] ?: false
+        useVolumeControlRunning = prefs[DataStoreKey.use_volume_control_running] ?: false
+        guardMode = prefs[DataStoreKey.guard_mode] ?: false
+        maxLengthCodeCompletion = prefs[DataStoreKey.max_length_code_completion] ?: "2000"
+        enableAccessibilityByRoot = prefs[DataStoreKey.enable_accessibility_service_by_root] ?: false
+        stableMode = multiProcessAppConfig.isStableModeEnabled
+        scriptDirPath = prefs[DataStoreKey.script_dir_path] ?: defaultScriptDir
+    }
 
     // Dialog Controllers
     val fileTypeDialogController = remember { DialogController() }
@@ -146,7 +152,9 @@ fun SettingsScreen(onBack: () -> Unit) {
                 checked = useVolumeControlRecord,
                 onCheckedChange = { checked ->
                     useVolumeControlRecord = checked
-                    pref.edit { putBoolean(keyUseVolumeControlRecord, checked) }
+                    scope.launch {
+                        context.dataStore.edit { it[DataStoreKey.use_volume_control_record] = checked }
+                    }
                 }
             )
 
@@ -155,7 +163,9 @@ fun SettingsScreen(onBack: () -> Unit) {
                 checked = recordToast,
                 onCheckedChange = { checked ->
                     recordToast = checked
-                    pref.edit { putBoolean(keyRecordToast, checked) }
+                    scope.launch {
+                        context.dataStore.edit { it[DataStoreKey.record_toast] = checked }
+                    }
                 }
             )
 
@@ -178,7 +188,9 @@ fun SettingsScreen(onBack: () -> Unit) {
                 checked = intentRunScript,
                 onCheckedChange = { checked ->
                     intentRunScript = checked
-                    pref.edit { putBoolean(keyIntentRunScript, checked) }
+                    scope.launch {
+                        context.dataStore.edit { it[DataStoreKey.intent_run_script] = checked }
+                    }
                     val state = if (checked) {
                         PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                     } else {
@@ -198,8 +210,9 @@ fun SettingsScreen(onBack: () -> Unit) {
                 onCheckedChange = { checked ->
                     useVolumeControlRunning = checked
                     scope.launch {
+                        context.dataStore.edit { it[DataStoreKey.use_volume_control_running] = checked }
                         context.multiProcessAppConfig.updateData {
-                            MultiProcessAppConfig(isRunningVolumeControlEnabled = checked)
+                            it.copy(isRunningVolumeControlEnabled = checked)
                         }
                     }
                 }
@@ -211,7 +224,9 @@ fun SettingsScreen(onBack: () -> Unit) {
                 checked = guardMode,
                 onCheckedChange = { checked ->
                     guardMode = checked
-                    pref.edit { putBoolean(keyGuardMode, checked) }
+                    scope.launch {
+                        context.dataStore.edit { it[DataStoreKey.guard_mode] = checked }
+                    }
                     AccessibilityConfig.setIsUnintendedGuardEnabled(checked)
                 }
             )
@@ -234,7 +249,9 @@ fun SettingsScreen(onBack: () -> Unit) {
                 checked = enableAccessibilityByRoot,
                 onCheckedChange = { checked ->
                     enableAccessibilityByRoot = checked
-                    pref.edit { putBoolean(keyEnableAccessibilityByRoot, checked) }
+                    scope.launch {
+                        context.dataStore.edit { it[DataStoreKey.enable_accessibility_service_by_root] = checked }
+                    }
                 }
             )
 
@@ -244,7 +261,11 @@ fun SettingsScreen(onBack: () -> Unit) {
                 checked = stableMode,
                 onCheckedChange = { checked ->
                     stableMode = checked
-                    pref.edit { putBoolean(keyStableMode, checked) }
+                    scope.launch {
+                        context.multiProcessAppConfig.updateData {
+                            it.copy(isStableModeEnabled = checked)
+                        }
+                    }
                 }
             )
 
@@ -294,7 +315,9 @@ fun SettingsScreen(onBack: () -> Unit) {
         onOptionSelected = { index ->
             val newValue = values[index]
             rootRecordOutFileType = newValue
-            pref.edit { putString(keyRootRecordOutFileType, newValue) }
+            scope.launch {
+                context.dataStore.edit { it[DataStoreKey.root_record_out_file_type] = newValue }
+            }
         }
     )
 
@@ -304,7 +327,9 @@ fun SettingsScreen(onBack: () -> Unit) {
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         onConfirm = { newValue ->
             maxLengthCodeCompletion = newValue
-            pref.edit { putString(keyMaxLengthCodeCompletion, newValue) }
+            scope.launch {
+                context.dataStore.edit { it[DataStoreKey.max_length_code_completion] = newValue }
+            }
         }
     )
 
@@ -312,7 +337,9 @@ fun SettingsScreen(onBack: () -> Unit) {
         initialPath = scriptDirPath,
         onConfirm = { newPathValue, selectedAction ->
             val oldPath = Pref.getScriptDirPath()
-            pref.edit { putString(keyScriptDirPath, newPathValue) }
+            scope.launch {
+                context.dataStore.edit { it[DataStoreKey.script_dir_path] = newPathValue }
+            }
             scriptDirPath = newPathValue
 
             val newPath = Pref.getScriptDirPath()

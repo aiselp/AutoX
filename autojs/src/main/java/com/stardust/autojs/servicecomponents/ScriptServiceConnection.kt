@@ -7,7 +7,6 @@ import android.content.ServiceConnection
 import android.os.Binder
 import android.os.Bundle
 import android.os.Debug
-import android.os.Handler
 import android.os.IBinder
 import android.util.Log
 import com.stardust.app.GlobalAppContext
@@ -24,6 +23,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
+import kotlin.time.Duration.Companion.milliseconds
 
 class ScriptServiceConnection : ServiceConnection {
     val binderConsoleListener = BinderConsoleListener.ClientInterface()
@@ -177,49 +177,7 @@ class ScriptServiceConnection : ServiceConnection {
         send()
     }
 
-    private fun isForegroundServiceEnabled(): Boolean {
-        return try {
-            // 方式1：通过反射调用 Pref
-            val prefClass = Class.forName("org.autojs.autojs.Pref")
-            val method = prefClass.getMethod("isForegroundServiceEnabled")
-            method.invoke(null) as Boolean
-        } catch (e: Exception) {
-            // 方式2：直接读取 SharedPreferences
-            val prefs = GlobalAppContext.get().getSharedPreferences("org.autojs.autojs_preferences", Context.MODE_PRIVATE)
-            prefs.getBoolean("foreground_service_enabled", false)
-        }
-    }
-
-    private fun ensureForegroundService(context: Context) {
-        try {
-            if (IndependentScriptService.isForegroundRunning) {
-                Log.d(TAG, "Foreground service already running")
-                return
-            }
-
-            val isEnabled = isForegroundServiceEnabled()
-            Log.d(TAG, "Starting foreground service from awaitConnected")
-            IndependentScriptService.startForeground(context)
-            if (!isEnabled) {
-                Log.d(TAG, "Stop foreground service from awaitConnected after 5 seconds")
-
-                Handler(context.mainLooper).postDelayed({
-                    try {
-                        val stopIntent = Intent(context, IndependentScriptService::class.java).apply {
-                            action = IndependentScriptService.ACTION_STOP_FOREGROUND
-                        }
-                        context.startService(stopIntent)
-                    } catch (e: Exception) {
-                        Log.e("FlashService", "Stop failed", e)
-                    }
-                }, 5000)
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to start foreground service", e)
-        }
-    }
-
-    suspend fun awaitConnected() = withTimeout(6000) {
+    suspend fun awaitConnected() = withTimeout(6000.milliseconds) {
         Log.d(TAG, "awaitConnected: start, isConnected=$isConnected, binding=$binding")
 
         if (isConnected) {
@@ -229,7 +187,6 @@ class ScriptServiceConnection : ServiceConnection {
         if (binding == null) {
             Log.d(TAG, "awaitConnected: binding is null, calling bind")
             bind(application)
-            ensureForegroundService(application)
         }
 
         Log.d(TAG, "awaitConnected: waiting for binding to complete, binding: $binding")
