@@ -1,14 +1,13 @@
 package com.aiselp.autox.utils
 
 import android.content.Context
-import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.MultiProcessDataStoreFactory
 import androidx.datastore.core.Serializer
 import androidx.datastore.dataStoreFile
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
-import kotlinx.serialization.Serializable
+import com.aiselp.autox.MultiProcessAppConfig
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import java.io.InputStream
@@ -33,15 +32,9 @@ fun createMultiProcessAppConfig(context: Context): DataStore<MultiProcessAppConf
     } else return multiProcessAppConfig!!
 }
 
-@Serializable
-data class MultiProcessAppConfig(
-    val isRunningVolumeControlEnabled: Boolean
-)
 
 object MultiProcessAppConfigSerializer : Serializer<MultiProcessAppConfig> {
-    override val defaultValue = MultiProcessAppConfig(
-        isRunningVolumeControlEnabled = false
-    )
+    override val defaultValue = MultiProcessAppConfig.defaultValue
 
     override suspend fun readFrom(input: InputStream): MultiProcessAppConfig {
         return try {
@@ -49,8 +42,8 @@ object MultiProcessAppConfigSerializer : Serializer<MultiProcessAppConfig> {
                 MultiProcessAppConfig.serializer(),
                 input.readBytes().decodeToString()
             )
-        } catch (serialization: SerializationException) {
-            throw CorruptionException("Unable to read Time", serialization)
+        } catch (_: SerializationException) {
+            return defaultValue
         }
     }
 

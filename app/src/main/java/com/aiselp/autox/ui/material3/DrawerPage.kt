@@ -61,9 +61,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.edit
+import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.preference.PreferenceManager
 import coil.compose.rememberAsyncImagePainter
+import com.aiselp.autox.DataStoreKey
 import com.aiselp.autox.ui.material3.components.AlertDialog
 import com.aiselp.autox.ui.material3.components.BaseDialog
 import com.aiselp.autox.ui.material3.components.DialogController
@@ -71,25 +73,27 @@ import com.aiselp.autox.ui.material3.components.DialogTitle
 import com.aiselp.autox.ui.material3.components.SettingOptionSwitch
 import com.aiselp.autox.ui.material3.components.UpdateDialog
 import com.aiselp.autox.ui.material3.components.Watch
+import com.aiselp.autox.utils.dataStore
+import com.aiselp.autox.utils.multiProcessAppConfig
 import com.github.aiselp.autox.debug.MemoryInformation
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
 import com.stardust.app.GlobalAppContext
 import com.stardust.app.isOpPermissionGranted
 import com.stardust.app.permission.DrawOverlaysPermission.launchCanDrawOverlaysSettings
 import com.stardust.app.permission.PermissionsSettingsUtil
 import com.stardust.autojs.IndependentScriptService
 import com.stardust.autojs.core.accessibility.AccessibilityProxyAccessor
-import com.stardust.autojs.core.pref.PrefKey
 import com.stardust.autojs.core.shizuku.ShizukuClient
 import com.stardust.autojs.servicecomponents.EngineController
 import com.stardust.autojs.servicecomponents.ScriptServiceConnection
 import com.stardust.toast
 import com.stardust.util.IntentUtil
-import com.journeyapps.barcodescanner.ScanContract
-import com.journeyapps.barcodescanner.ScanOptions
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.autojs.autojs.Pref
@@ -129,12 +133,7 @@ fun DrawerPage(drawerState: DrawerState) {
                 Text(text = stringResource(R.string.text_service), style = textStyle)
                 AccessibilityServiceSwitch(drawerState = drawerState)
                 StableModeSwitch()
-                //NotificationUsageRightSwitch()
                 ForegroundServiceSwitch()
-                //UsageStatsPermissionSwitch()
-                //ShizukuPermissionSwitch()
-                //(drawerState = drawerState)
-                //PublishNotificationSwitch()
                 PermissionGroup(drawerState = drawerState)
 
                 Text(text = stringResource(id = R.string.text_script_record), style = textStyle)
@@ -263,10 +262,13 @@ private fun StableModeSwitch() {
     val context = LocalContext.current
     val dialog = remember { DialogController() }
 
-    var isStableMode by remember {
-        val default = Pref.isStableModeEnabled()
-        mutableStateOf(default)
+    var isStableMode by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        val prefs = context.multiProcessAppConfig.data.first()
+        isStableMode = prefs.isStableModeEnabled
     }
+
     SettingOptionSwitch(
         icon = {
             Icon(
@@ -277,12 +279,14 @@ private fun StableModeSwitch() {
         },
         title = stringResource(id = R.string.text_stable_mode),
         checked = isStableMode,
-        onCheckedChange = {
-            if (it) scope.launch { dialog.show() }
-            PreferenceManager.getDefaultSharedPreferences(context).edit {
-                putBoolean(context.getString(R.string.key_stable_mode), it)
+        onCheckedChange = { checked ->
+            if (checked) scope.launch { dialog.show() }
+            isStableMode = checked
+            scope.launch {
+                context.multiProcessAppConfig.updateData {
+                    it.copy(isStableModeEnabled = isStableMode)
+                }
             }
-            isStableMode = it
         })
     dialog.AlertDialog(
         title = stringResource(id = R.string.text_stable_mode),
@@ -325,8 +329,14 @@ fun ShizukuPermissionSwitch() {
 
 @Composable
 private fun PermissionGroup(drawerState: DrawerState) {
-    val prefs = PreferenceManager.getDefaultSharedPreferences(LocalContext.current)
-    var expanded by remember { mutableStateOf(prefs.getBoolean("permission_group_expanded", true)) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var expanded by remember { mutableStateOf(true) }
+
+    LaunchedEffect(Unit) {
+        val prefs = context.dataStore.data.first()
+        expanded = prefs[DataStoreKey.permission_group_expanded] ?: true
+    }
 
     Column {
         Row(
@@ -334,7 +344,14 @@ private fun PermissionGroup(drawerState: DrawerState) {
                 .fillMaxWidth()
                 .clickable {
                     expanded = !expanded
-                    prefs.edit { putBoolean("permission_group_expanded", expanded) }
+                    scope.launch {
+                        context.dataStore.edit {
+                            it[DataStoreKey.permission_group_expanded] = expanded
+                        }
+                    }
+                    PreferenceManager.getDefaultSharedPreferences(context).edit {
+                        putBoolean("permission_group_expanded", expanded)
+                    }
                 }
                 .padding(vertical = 12.dp)
                 .padding(end = 12.dp),
@@ -490,13 +507,17 @@ private fun NotificationUsageRightSwitch() {
 @Composable
 private fun ForegroundServiceSwitch() {
     val context = LocalContext.current
-    val isOpenForegroundServices = remember {
-        val default = Pref.isForegroundServiceEnabled()
-        mutableStateOf(default)
+    val scope = rememberCoroutineScope()
+    val isOpenForegroundServices = remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        val config = context.multiProcessAppConfig.data.first()
+        isOpenForegroundServices.value = config.isForegroundServiceEnabled
     }
+
     Watch(isOpenForegroundServices) {
-        Pref.def().edit(true) {
-            putBoolean(PrefKey.KEY_FOREGROUND_SERVICE, isOpenForegroundServices.value)
+        context.multiProcessAppConfig.updateData {
+            it.copy(isForegroundServiceEnabled = isOpenForegroundServices.value)
         }
         if (isOpenForegroundServices.value) {
             IndependentScriptService.startForeground(context)
@@ -509,7 +530,13 @@ private fun ForegroundServiceSwitch() {
         tint = Color(0xFFA0DFCB)
     )
 
-    val editor = remember { mutableStateOf(Pref.getEditor()) }
+    val editor = remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        val prefs = context.dataStore.data.first()
+        editor.value = prefs[DataStoreKey.editor_new] == true
+    }
+
     Watch(editor) {
         Pref.setEditor(editor.value)
     }
@@ -556,15 +583,31 @@ private fun UsageStatsPermissionSwitch() {
 @Composable
 private fun FloatingWindowSwitch() {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
-    var isFloatingWindowShowing by remember {
-        mutableStateOf(Pref.isFloatingMenuShown())
+    var isFloatingWindowShowing by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        val prefs = context.dataStore.data.first()
+        isFloatingWindowShowing =
+            prefs[DataStoreKey.floating_menu_shown] ?: Pref.isFloatingMenuShown()
     }
+
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(), onResult = {
             if (FloatyWindowManger.showCircularMenu()) {
                 isFloatingWindowShowing = true
-            } else isFloatingWindowShowing = false
+                scope.launch {
+                    context.dataStore.edit { it[DataStoreKey.floating_menu_shown] = true }
+                }
+                Pref.setFloatingMenuShown(true)
+            } else {
+                isFloatingWindowShowing = false
+                scope.launch {
+                    context.dataStore.edit { it[DataStoreKey.floating_menu_shown] = false }
+                }
+                Pref.setFloatingMenuShown(false)
+            }
         })
     SettingOptionSwitch(
         icon = {
@@ -576,10 +619,16 @@ private fun FloatingWindowSwitch() {
             if (isFloatingWindowShowing) {
                 FloatyWindowManger.hideCircularMenu()
                 isFloatingWindowShowing = false
+                scope.launch {
+                    context.dataStore.edit { it[DataStoreKey.floating_menu_shown] = false }
+                }
                 Pref.setFloatingMenuShown(false)
             } else {
                 if (FloatyWindowManger.showCircularMenu()) {
                     isFloatingWindowShowing = true
+                    scope.launch {
+                        context.dataStore.edit { it[DataStoreKey.floating_menu_shown] = true }
+                    }
                     Pref.setFloatingMenuShown(true)
                 } else launcher.launchCanDrawOverlaysSettings(context.packageName)
             }
@@ -590,33 +639,41 @@ private fun FloatingWindowSwitch() {
 @Composable
 private fun VolumeDownControlSwitch() {
     val context = LocalContext.current
-    var enable by remember {
-        val default = PreferenceManager.getDefaultSharedPreferences(context)
-            .getBoolean(context.getString(R.string.key_use_volume_control_record), false)
-        mutableStateOf(default)
+    val scope = rememberCoroutineScope()
+    var enable by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        val prefs = context.dataStore.data.first()
+        enable = prefs[DataStoreKey.use_volume_control_record] ?: false
     }
+
     SettingOptionSwitch(
         icon = {
             Icon(painterResource(id = R.drawable.ic_sound_waves), null, tint = Color(0xFF496F14))
         },
         title = stringResource(id = R.string.text_volume_down_control),
         checked = enable,
-        onCheckedChange = {
-            PreferenceManager.getDefaultSharedPreferences(context).edit {
-                putBoolean(context.getString(R.string.key_use_volume_control_record), it)
+        onCheckedChange = { checked ->
+            scope.launch {
+                context.dataStore.edit {
+                    it[DataStoreKey.use_volume_control_record] = checked
+                }
             }
-            enable = it
+            enable = checked
         })
 }
 
 @Composable
 private fun AutoBackupSwitch() {
     val context = LocalContext.current
-    var enable by remember {
-        val default = PreferenceManager.getDefaultSharedPreferences(context)
-            .getBoolean(context.getString(R.string.key_auto_backup), false)
-        mutableStateOf(default)
+    val scope = rememberCoroutineScope()
+    var enable by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        val prefs = context.dataStore.data.first()
+        enable = prefs[DataStoreKey.auto_backup] == true
     }
+
     SettingOptionSwitch(
         icon = {
             Icon(
@@ -625,11 +682,13 @@ private fun AutoBackupSwitch() {
         },
         title = stringResource(id = R.string.text_auto_backup),
         checked = enable,
-        onCheckedChange = {
-            PreferenceManager.getDefaultSharedPreferences(context).edit {
-                putBoolean(context.getString(R.string.key_auto_backup), it)
+        onCheckedChange = { checked ->
+            scope.launch {
+                context.dataStore.edit {
+                    it[DataStoreKey.auto_backup] = checked
+                }
             }
-            enable = it
+            enable = checked
         })
 }
 
@@ -645,7 +704,9 @@ private fun ConnectComputerSwitch() {
             result.contents?.let { url ->
                 toast(context, url)
                 if (url.matches(Regex("^(ws://|wss://).+$"))) {
-                    Pref.saveServerAddress(url)
+                    scope.launch {
+                        Pref.saveServerAddress(url)
+                    }
                     connectServer(url)
                 } else {
                     Toast.makeText(
@@ -709,14 +770,21 @@ private fun DialogController.ConnectComputerDialog(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var host by remember {
-        mutableStateOf(Pref.getServerAddressOrDefault(WifiTool.getRouterIp(context)))
+    var host by remember { mutableStateOf("") }
+
+    LaunchedEffect(Unit) {
+        val prefs = context.dataStore.data.first()
+        host = prefs[DataStoreKey.server_address]
+            ?: Pref.getServerAddressOrDefault(WifiTool.getRouterIp(context))
     }
+
     BaseDialog(onDismissRequest = { scope.launch { dismiss() } }, title = {
         DialogTitle(title = stringResource(id = R.string.text_server_address))
     }, positiveText = stringResource(id = R.string.ok), onPositiveClick = {
         scope.launch { dismiss() }
-        Pref.saveServerAddress(host)
+        scope.launch {
+            Pref.saveServerAddress(host)
+        }
         connectServer(getUrl(host))
     }, negativeText = stringResource(id = R.string.text_help), onNegativeClick = {
         scope.launch { dismiss() }
@@ -792,8 +860,11 @@ fun SwitchTimedTaskScheduler() {
 private fun DialogController.TimedTaskSchedulerDialog() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var selected by rememberSaveable {
-        mutableIntStateOf(Pref.getTaskManager())
+    var selected by rememberSaveable { mutableIntStateOf(0) }
+
+    LaunchedEffect(Unit) {
+        val prefs = context.dataStore.data.first()
+        selected = prefs[DataStoreKey.task_manager] ?: Pref.getTaskManager()
     }
 
     fun dismissDialog() {
@@ -804,6 +875,9 @@ private fun DialogController.TimedTaskSchedulerDialog() {
         positiveText = stringResource(R.string.ok),
         onPositiveClick = {
             dismissDialog()
+            scope.launch {
+                context.dataStore.edit { it[DataStoreKey.task_manager] = selected }
+            }
             Pref.setTaskManager(selected)
             toast(context, R.string.text_set_successfully)
         },
