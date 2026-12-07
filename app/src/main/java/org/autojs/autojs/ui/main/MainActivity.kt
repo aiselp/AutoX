@@ -76,12 +76,6 @@ class MainActivity : AppCompatActivity() {
         Log.i("MainActivity", "Pid: ${Process.myPid()}")
         ScriptServiceConnection.GlobalConnection.bind(application)
 
-        if (Pref.isForegroundServiceEnabled()) {
-            IndependentScriptService.startForeground(this)
-        } else {
-            IndependentScriptService.stopForeground(this)
-        }
-
         if (Pref.isFloatingMenuShown()) {
             if (!FloatyWindowManger.showCircularMenu()) Pref.setFloatingMenuShown(false)
         } else {

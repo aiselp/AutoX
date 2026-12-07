@@ -8,28 +8,29 @@ import android.os.Process
 import android.util.Log
 import android.webkit.WebView
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.content.ContextCompat
-import androidx.core.content.edit
 import androidx.core.os.LocaleListCompat
+import androidx.datastore.preferences.core.edit
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.work.Configuration
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import coil.decode.GifDecoder
+import com.aiselp.autox.DataStoreKey.app_version_code
 import com.aiselp.autox.engine.NodeScriptEngine.Companion.initModuleResource
 import com.aiselp.autox.ui.material3.activity.ErrorReportActivity
+import com.aiselp.autox.utils.dataStore
 import com.google.mlkit.common.MlKit
 import com.stardust.app.GlobalAppContext
-import com.stardust.autojs.core.pref.PrefKey
 import com.stardust.autojs.servicecomponents.EngineController
 import com.stardust.autojs.util.ProcessUtils
-import com.stardust.theme.ThemeColor
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.autojs.autojs.autojs.AutoJs
 import org.autojs.autojs.autojs.key.GlobalKeyObserver
 import org.autojs.autojs.external.receiver.DynamicBroadcastReceivers
-import org.autojs.autojs.theme.ThemeColorManagerCompat
 import org.autojs.autojs.timing.TimedTaskManager
 import org.autojs.autojs.timing.TimedTaskScheduler
 import org.autojs.autojs.ui.main.MainActivity
@@ -67,19 +68,9 @@ class App : Application(), Configuration.Provider, ImageLoaderFactory {
 
     private fun init() {
         initLanguage()
-        ThemeColorManagerCompat.init(
-            this,
-            ThemeColor(
-                ContextCompat.getColor(this, R.color.colorPrimary),
-                ContextCompat.getColor(this, R.color.colorPrimaryDark),
-                ContextCompat.getColor(this, R.color.colorAccent)
-            )
-        )
         if (ProcessUtils.isScriptProcess(this)) {
             AutoJs.initInstance(this)
-            if (Pref.isRunningVolumeControlEnabled()) {
-                GlobalKeyObserver.init()
-            }
+            GlobalKeyObserver.init(this)
             TimedTaskScheduler.init(this)
             initDynamicBroadcastReceivers()
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -105,27 +96,20 @@ class App : Application(), Configuration.Provider, ImageLoaderFactory {
             } else
                 AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(language))
         }
-
-        val l = Pref.def().getString(PrefKey.KEY_LANGUAGE, null)
-        Pref.def().registerOnSharedPreferenceChangeListener { _, key ->
-            if (key == PrefKey.KEY_LANGUAGE) {
-                changeLanguage(key)
-            }
-        }
-        changeLanguage(l)
+        changeLanguage(null)
     }
 
     private fun initResource() {
-        val appVersionChange =
-            Pref.def().getInt(getString(R.string.key_init_resource), 0) != BuildConfig.VERSION_CODE
-        Thread {
-            initModuleResource(this, appVersionChange)
+        GlobalScope.launch(Dispatchers.IO) {
+            val appVersionChange =
+                dataStore.data.first()[app_version_code] != BuildConfig.VERSION_CODE
+            initModuleResource(this@App, appVersionChange)
             if (appVersionChange) {
-                Pref.def().edit(commit = true) {
-                    putInt(getString(R.string.key_init_resource), BuildConfig.VERSION_CODE)
+                dataStore.edit {
+                    it[app_version_code] = BuildConfig.VERSION_CODE
                 }
             }
-        }.start()
+        }
     }
 
     @SuppressLint("CheckResult")
@@ -142,7 +126,6 @@ class App : Application(), Configuration.Provider, ImageLoaderFactory {
                 if (actions.isNotEmpty()) {
                     dynamicBroadcastReceivers.register(actions, false)
                 }
-                @Suppress("DEPRECATION")
                 LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(
                     Intent(
                         DynamicBroadcastReceivers.ACTION_STARTUP
