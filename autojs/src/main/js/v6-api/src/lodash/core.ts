@@ -1,5 +1,3 @@
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const core = require('lodash/core')
-
+import core from 'lodash'
 export default core
