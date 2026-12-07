@@ -74,9 +74,6 @@ class ScriptRuntimeV2(val builder: Builder) : ScriptRuntime(builder) {
     @ScriptVariable
     val onnx: OnnxModule = OnnxModule(this)
 
-    /** 队列化自定义 Toast，供 __globals__.js 里的 toast.init/show 桥接调用；不直接暴露为脚本全局变量。  */
-    @ScriptVariable
-    var toastX: CustomToastView = CustomToastView(uiHandler.context, console);
 
     init {
         automator.setScreenMetrics(mScreenMetrics)

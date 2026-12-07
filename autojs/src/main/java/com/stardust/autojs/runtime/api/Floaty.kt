@@ -8,12 +8,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import com.stardust.autojs.R
+import com.stardust.autojs.annotation.ScriptVariable
 import com.stardust.autojs.core.floaty.BaseResizableFloatyWindow
 import com.stardust.autojs.core.floaty.RawWindow
 import com.stardust.autojs.core.floaty.RawWindow.RawFloaty
 import com.stardust.autojs.core.ui.JsViewHelper
 import com.stardust.autojs.runtime.ScriptRuntime
 import com.stardust.autojs.runtime.exception.ScriptInterruptedException
+import com.stardust.autojs.util.CustomToastView
 import com.stardust.autojs.util.FloatingPermission
 import com.stardust.enhancedfloaty.FloatyService
 import com.stardust.util.UiHandler
@@ -27,6 +29,9 @@ import java.util.concurrent.CopyOnWriteArraySet
 class Floaty(private val mUiHandler: UiHandler, ui: UI, private val mRuntime: ScriptRuntime) {
     private val mContext: Context = ContextThemeWrapper(mUiHandler.context, R.style.ScriptTheme)
     private val mWindows = CopyOnWriteArraySet<JsWindow>()
+    /** 队列化自定义 Toast，供 __globals__.js 里的 toast.init/show 桥接调用；不直接暴露为脚本全局变量。  */
+    @ScriptVariable
+    var toastX: CustomToastView = CustomToastView(mContext, mRuntime.console);
 
     private fun checkFloatingPermission() {
         try {
