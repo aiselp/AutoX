@@ -91,6 +91,9 @@ tasks.register<Exec>("buildV7Api") {
     group = "build"
     val v7ApiDir = File(projectDir, "src/main/js/v7-api")
     val v7ModuleDir = File(projectDir, "src/main/assets/v7modules")
+    val v7Types = File(projectDir,"src/main/assets/types/v7")
+    val nodeTypes = File(v7ApiDir, "node_modules/@types/node")
+    val undiciTypes = File(v7ApiDir, "node_modules/undici-types")
 
     // 只跟踪源码与构建配置。dist 是本任务自己生成的产物、node_modules 由 npm install
     // 维护，两者若纳入 inputs 会造成「执行改输入」的自反馈，任务永远无法 UP-TO-DATE。
@@ -98,7 +101,14 @@ tasks.register<Exec>("buildV7Api") {
         include("**/*")
         exclude("node_modules/**", "dist/**")
     })
+    inputs.files(fileTree(nodeTypes).matching {
+        include("**/*.d.ts", "LICENSE")
+    })
+    inputs.files(fileTree(undiciTypes).matching {
+        include("**/*.d.ts", "LICENSE")
+    })
     outputs.dir(v7ModuleDir)
+    outputs.dir(v7Types)
 
     workingDir = v7ApiDir
     commandLine("node", "build.mjs")
@@ -109,6 +119,24 @@ tasks.register<Exec>("buildV7Api") {
             }
             into(v7ModuleDir)
         }
+        sync {
+            from(File(v7ApiDir, "dist")) {
+                include("**/*.ts")
+            }
+            into(v7Types)
+        }
+        sync {
+            from(nodeTypes) {
+                include("**/*.d.ts", "LICENSE")
+            }
+            into(File(v7Types, "node_modules/@types/node"))
+        }
+        sync {
+            from(undiciTypes) {
+                include("**/*.d.ts", "LICENSE")
+            }
+            into(File(v7Types, "node_modules/undici-types"))
+        }
     }
 }
 
@@ -116,6 +144,7 @@ tasks.register<Exec>("buildV6Api") {
     group = "build"
     val v6ApiDir = File(projectDir, "src/main/js/v6-api")
     val v6ModuleDir = File(projectDir, "src/main/assets/v6modules")
+    val v6Types = File(projectDir,"src/main/assets/types/v6")
 
     // 同 buildV7Api：排除 dist 产物与 node_modules，避免输入包含任务自身产物。
     inputs.files(fileTree(v6ApiDir).matching {
@@ -132,6 +161,12 @@ tasks.register<Exec>("buildV6Api") {
                 include("**/*.js")
             }
             into(v6ModuleDir)
+        }
+        sync {
+            from(File(v6ApiDir, "dist")) {
+                include("**/*.ts")
+            }
+            into(v6Types)
         }
     }
 }

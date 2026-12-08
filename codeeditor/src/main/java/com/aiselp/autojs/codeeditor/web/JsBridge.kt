@@ -1,12 +1,15 @@
 package com.aiselp.autojs.codeeditor.web
 
+import android.content.res.AssetManager
 import android.os.Looper
 import android.util.Log
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
+import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
+import com.aiselp.autox.web.ApkAssetWebViewClient
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.annotations.Expose
@@ -159,22 +162,26 @@ class JsBridge(private val webView: WebView) {
         var callBack: Handle? = null
     }
 
-    open class SuperWebViewClient : WebViewClientCompat() {
+    open class SuperWebViewClient(
+        private val assets: AssetManager,
+        basePath: String = "",
+        domain: String = WebViewAssetLoader.DEFAULT_DOMAIN
+    ) : ApkAssetWebViewClient(assets, basePath, domain) {
         companion object {
             const val SDKPATH = "autox://sdk.v1.js"
         }
 
+
         override fun shouldInterceptRequest(
-            view: WebView,
+            view: WebView?,
             request: WebResourceRequest
         ): WebResourceResponse? {
             val url = request.url
-            val context = view.context
             if (url.toString() == SDKPATH) {
                 val webResponse: WebResourceResponse? = try {
-                    val inputStream = context.assets.open(sdkPath)
+                    val inputStream = assets.open(sdkPath)
                     WebResourceResponse("application/javascript", "UTF-8", inputStream)
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     super.shouldInterceptRequest(view, request)
                 }
                 return webResponse
@@ -188,6 +195,7 @@ class JsBridge(private val webView: WebView) {
                 injectionJsBridge(view)
             }
         }
+
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             IntentUtil.browse(view.context, request.url.toString())
             return true
