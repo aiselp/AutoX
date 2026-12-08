@@ -29,6 +29,7 @@ import com.stardust.autojs.runtime.api.SevenZip
 import com.stardust.autojs.runtime.api.Shizuku
 import com.stardust.autojs.runtime.api.Threads
 import com.stardust.autojs.runtime.api.Timers
+import com.stardust.autojs.util.CustomToastView
 import com.stardust.autojs.util.ObjectWatcher
 import com.stardust.autojs.util.runOnUiThread
 import com.stardust.pio.UncheckedIOException
@@ -72,6 +73,7 @@ class ScriptRuntimeV2(val builder: Builder) : ScriptRuntime(builder) {
 
     @ScriptVariable
     val onnx: OnnxModule = OnnxModule(this)
+
 
     init {
         automator.setScreenMetrics(mScreenMetrics)

@@ -18,7 +18,7 @@ export interface RawWindowOptions {
     coverStatusBar?: boolean;
 }
 
-function window(xml: XML | string) {
+function window(xml: XML | string): any {
     if (typeof (xml) !== 'string') {
         xml = xml.toXMLString();
     }
@@ -32,7 +32,7 @@ function window(xml: XML | string) {
     return window;
 }
 
-function rawWindow(xml: XML | string, options?: RawWindowOptions) {
+function rawWindow(xml: XML | string, options?: RawWindowOptions): any {
     if (typeof (xml) !== 'string') {
         xml = xml.toXMLString();
     }
@@ -48,7 +48,6 @@ function rawWindow(xml: XML | string, options?: RawWindowOptions) {
 
 function wrap(window: any) {
     var proxyObject = new com.stardust.autojs.rhino.ProxyJavaObject(global, window, window.getClass());
-    var viewCache = {};
     proxyObject.__proxy__ = {
         set: function (name: string, value: unknown) {
             window[name] = value;
@@ -68,18 +67,77 @@ function wrap(window: any) {
     };
     return proxyObject;
 }
+/**
+ * 自定义 Toast 的可选配置。
+ * bg / textColor 为 Android COLOR 整数（如 colors.parseColor("#DD333333")），
+ * icon 为 base64 图片（可带 data:image/...;base64, 前缀）。
+ */
+interface CustomToastConfig {
+    /** 是否同时输出到控制台，默认 false */
+    log?: boolean;
+    /** 显示时长（毫秒），默认 2000 */
+    duration?: number;
+    /** 重力方向（android.view.Gravity 常量），默认 Gravity.BOTTOM */
+    gravity?: number;
+    /** x 偏移（px），默认 0 */
+    xOffset?: number;
+    /** y 偏移（px），默认 150 */
+    yOffset?: number;
+    /** 透明度 0~1，默认 1 */
+    alpha?: number;
+    /** 背景色（COLOR 整数），默认 #DD333333 */
+    bg?: number;
+    /** 文字颜色（COLOR 整数），默认白色 */
+    textColor?: number;
+    /** 文字大小（sp），默认 16 */
+    textSize?: number;
+    /** 圆角半径（dp），默认 8 */
+    radius?: number;
+    /** 内边距（dp），默认 8 */
+    padding?: number;
+    /** 图标的 base64 字符串，默认无 */
+    icon?: string;
+    /** 是否立即覆盖当前 Toast（否则排队），默认 false */
+    override?: boolean;
+}
+const toastX = runtime.floaty.toastX;
+/** 设置自定义 Toast 的默认配置，后续 toast.show() 未指定的字段沿用该配置。 */
+function initToastConfig(config: CustomToastConfig) {
+    toastX.init(config);
+}
+/**
+     * 以自定义样式显示消息（队列化）。
+     * @param message 要显示的信息
+     * @param config 本次显示的配置，未指定的字段沿用 toast.init() 设置的默认值
+ */
+function showToast(message: string, config?: CustomToastConfig) {
+    if (!checkPermission()) throw new Error("showToast() 需要悬浮窗权限");
+    if (arguments.length >= 2) {
+        toastX.show(message, config);
+    } else {
+        toastX.show(message);
+    }
+}
 
-var closeAll = runtime.floaty.closeAll.bind(runtime.floaty);
+function closeAll(): void {
+    return runtime.floaty.closeAll();
+}
 
-var checkPermission = runtime.floaty.checkPermission.bind(runtime.floaty);
+function checkPermission(): boolean {
+    return runtime.floaty.checkPermission();
+}
 
-var requestPermission = runtime.floaty.requestPermission.bind(runtime.floaty);
+function requestPermission() {
+    return runtime.floaty.requestPermission();
+}
 
 var floaty = {
-    window: window,
-    rawWindow: rawWindow,
-    closeAll: closeAll,
+    window,
+    rawWindow,
+    closeAll,
     checkPermission,
-    requestPermission
+    requestPermission,
+    initToastConfig,
+    showToast,
 };
 export default floaty;
