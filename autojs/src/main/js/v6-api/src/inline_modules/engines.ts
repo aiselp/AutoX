@@ -4,7 +4,7 @@ export interface EngineConfig {
     delay?: number;
     loopTimes?: number;
     interval?: number;
-    path?: string;
+    path?: string | string[];
     arguments?: { [key: string]: any };
 }
 const engines = {
@@ -37,7 +37,7 @@ function all() {
 function fillConfig(c?: EngineConfig) {
     var config = new com.stardust.autojs.execution.ExecutionConfig();
     c = c || {};
-    c.path = c.path || files.cwd();
+    c.path = c.path || files.cwd() || undefined;
     if (c.path) {
         config.workingDirectory = c.path;
     }

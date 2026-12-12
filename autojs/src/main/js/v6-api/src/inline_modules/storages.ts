@@ -23,7 +23,7 @@ class LocalStorage {
         }
         this._storage.put(key, JSON.stringify(value));
     }
-    get(key: string, defaultValue: any) {
+    get(key: string, defaultValue?: any) {
         var value = this._storage.getString(key, null);
         if (!value) {
             return defaultValue;

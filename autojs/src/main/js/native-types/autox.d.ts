@@ -31,7 +31,7 @@ namespace Autox {
     }
     interface Files {
         path(relativePath: string): string
-        cwd(): string
+        cwd(): string | null
         readAssets(path: string, encoding?: string): string
         join(parent: string, ...child: string[]): string
         read(path: string): string

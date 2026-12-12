@@ -26,8 +26,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 20.x
-          cache: 'pnpm'
-          cache-dependency-path: codeeditor/src/main/js/ace-editor/pnpm-lock.yaml
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.3.0
 
