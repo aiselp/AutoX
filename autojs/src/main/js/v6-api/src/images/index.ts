@@ -46,7 +46,7 @@ var javaImages = runtime.images;
 
 var colorFinder = javaImages.colorFinder;
 
-images.requestScreenCapture = function (landscape: boolean) {
+images.requestScreenCapture = function (landscape?: boolean) {
     const ScreenCapturer = com.stardust.autojs.core.image.capture.ScreenCapturer;
     var orientation = ScreenCapturer.ORIENTATION_AUTO;
     if (landscape === true) {
@@ -290,10 +290,12 @@ images.findColorInRegion = function (img: Image, color: Color,
     });
 }
 
-images.findColorEquals = function (img: Image, color: Color, x: number, y: number,
+images.findColorEquals = function (img: Image, color: Color, x?: number, y?: number,
     width?: number, height?: number) {
+    const region: [number, number, number?, number?] | undefined =
+        x === undefined || y === undefined ? undefined : [x, y, width, height];
     return images.findColor(img, color, {
-        region: [x, y, width, height],
+        region,
         threshold: 0
     });
 }
@@ -317,7 +319,7 @@ images.findAllPointsForColor = function (img: Image, color: Color, options?: Ima
 }
 
 images.findMultiColors = function (img: Image, firstColor: number | string,
-    paths: [number, number, number | string][], options: ImageFindOptions) {
+    paths: [number, number, number | string][], options?: ImageFindOptions) {
     initIfNeeded();
     options = options || {};
     firstColor = parseColor(firstColor);

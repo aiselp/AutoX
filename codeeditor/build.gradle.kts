@@ -2,7 +2,6 @@ plugins {
     id("com.android.library")
     id("kotlin-android")
     id("kotlin-kapt")
-    id("de.undercouch.download") version "5.6.0"
     alias(libs.plugins.kotlin.compose)
 }
 java {
@@ -53,24 +52,26 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
 }
 
-tasks.register("downloadEditor") {
-    val tag = "v0.4.0"
-    val uri = "https://github.com/aiselp/vscode-mobile/releases/download/${tag}/dist.zip"
-    val assetsDir = File(projectDir, "/src/main/assets/codeeditor")
-    val versionFile = File(assetsDir, "version.txt")
-    doFirst {
-        logger.log(LogLevel.LIFECYCLE, "start downloadEditor")
-        assetsDir.mkdirs()
-        if (versionFile.isFile && versionFile.readText() == tag) {
-            logger.log(LogLevel.LIFECYCLE, "skip download")
-            return@doFirst
+tasks.register<Exec>("buildAceEditor") {
+    group = "build"
+    description = "Builds the Ace Editor frontend and copies dist to assets/codeeditor"
+    val assetsDir = File(projectDir, "src/main/assets/codeeditor")
+    val aceJsDir = File(projectDir, "src/main/js/ace-editor")
+    inputs.files(fileTree(aceJsDir).matching {
+        include("**/*")
+        exclude("node_modules/**", "dist/**")
+    })
+    outputs.dir(assetsDir)
+    workingDir = aceJsDir
+
+    commandLine("node", "build.mjs")
+
+    doLast {
+        copy {
+            from(File(aceJsDir, "dist"))
+            into(assetsDir)
         }
-        download.run {
-            src(uri)
-            dest(File(assetsDir, "dist.zip"))
-        }
-        versionFile.writeText(tag)
     }
 }
-tasks.findByName("preBuild")?.dependsOn("downloadEditor")
-tasks.findByName("preDebugBuild")?.dependsOn("downloadEditor")
+tasks.findByName("preBuild")?.dependsOn("buildAceEditor")
+tasks.findByName("preDebugBuild")?.dependsOn("buildAceEditor")

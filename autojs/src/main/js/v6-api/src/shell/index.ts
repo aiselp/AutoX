@@ -107,6 +107,6 @@ scope.Shell = function (root: boolean) {
     return __runtime__.shell.createShell(!!root);
 }
 
-export default function (cmd: string, root: boolean) {
+export default function (cmd: string, root?: boolean) {
     return __runtime__.shell.exec(cmd, !!root);
 };

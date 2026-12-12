@@ -1,154 +1,134 @@
 package com.aiselp.autojs.codeeditor.web
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
-import android.net.Uri
 import android.util.Log
 import android.view.ViewGroup
 import android.webkit.WebView
-import androidx.activity.ComponentActivity
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.webkit.WebViewAssetLoader
 import com.aiselp.autojs.codeeditor.EditActivity
 import com.aiselp.autojs.codeeditor.dialogs.AssetDownloadDialog
 import com.aiselp.autojs.codeeditor.dialogs.LoadDialog
-import com.aiselp.autojs.codeeditor.plugins.AppController
-import com.aiselp.autojs.codeeditor.plugins.FileSystem
-import com.stardust.io.Zip
-import com.stardust.pio.PFiles
-import com.stardust.toast
+import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.io.File
 
 class EditorAppManager(val context: Activity, val editorModel: EditActivity.EditorModel) {
     companion object {
         const val TAG = "EditorAppManager"
-        const val WEB_DIST_PATH = "codeeditor/dist.zip"
-        const val VERSION_FILE = "codeeditor/version.txt"
-        const val WEB_PUBLIC_PATH = "editorWeb/"
     }
 
     private val coroutineScope = CoroutineScope(Dispatchers.Default)
     val webView = createWebView(context)
     private val jsBridge = JsBridge(webView)
-    private val pluginManager = PluginManager(jsBridge, coroutineScope)
     var openedFile: String? = null
+    var hasUnsavedChanges: Boolean = false
+        private set
+    private var keyboardVisible = false
 
-    private val call = (context as ComponentActivity).registerForActivityResult(
-        ActivityResultContracts.OpenDocument()
-    ) { data -> importAsset(data) }
     val loadDialog = LoadDialog()
     val assetDownloadDialog = object : AssetDownloadDialog() {
         override fun onNeutralClick() {
-            call.launch(arrayOf("application/zip"))
         }
     }
 
     init {
-        webView.webViewClient =
-            FileAssetWebViewClient(File(context.filesDir, "$WEB_PUBLIC_PATH/dist"))
-        installPlugin()
-        jsBridge.registerHandler("app.init", JsBridge.Handle { _, _ ->
-            pluginManager.onWebInit()
-            val file = openedFile
-            if (file != null) {
-                openFile(file)
+        webView.webViewClient = JsBridge.SuperWebViewClient(context.assets, "codeeditor")
+    }
+
+    suspend fun init() {
+        registerFileHandlers()
+        WebUtils.registerTypeHandlers(jsBridge, context, coroutineScope)
+        launchPage()
+    }
+
+    private fun registerFileHandlers() {
+        jsBridge.registerHandler("editor.dirtyChanged", JsBridge.Handle { data, _ ->
+            when (data) {
+                "true" -> hasUnsavedChanges = true
+                "false" -> hasUnsavedChanges = false
+                else -> Log.w(TAG, "Ignoring invalid editor dirty state: $data")
             }
         })
-        coroutineScope.launch {
-            if (checkAssets()) {
-                withContext(Dispatchers.Main) { loadDialog.show() }
-                initWebResources()
-                launchPage()
+        jsBridge.registerHandler("file.getCurrent", JsBridge.Handle { _, callback ->
+            val path = openedFile
+            if (path == null) {
+                respond(callback, mapOf("available" to false))
             } else {
-                if (File(File(context.filesDir, WEB_PUBLIC_PATH), "dist").isDirectory) {
-                    withContext(Dispatchers.Main) { loadDialog.show() }
-                    launchPage()
-                } else
-                    withContext(Dispatchers.Main) {
-                        assetDownloadDialog.show()
+                coroutineScope.launch(Dispatchers.IO) {
+                    val response = try {
+                        val file = File(path)
+                        mapOf("file" to getFileInfo(file, file.readText()))
+                    } catch (error: IOException) {
+                        mapOf("error" to (error.message ?: "Unable to read the current file"))
+                    } catch (error: SecurityException) {
+                        mapOf("error" to (error.message ?: "Unable to read the current file"))
                     }
+                    respond(callback, response)
+                }
             }
-        }
+        })
+        jsBridge.registerHandler("file.save", JsBridge.Handle { content, callback ->
+            val path = openedFile
+            if (path == null) {
+                respond(callback, mapOf("error" to "No file is open"))
+            } else if (content == null) {
+                respond(callback, mapOf("error" to "File content is missing"))
+            } else {
+                coroutineScope.launch(Dispatchers.IO) {
+                    val response = try {
+                        val file = File(path)
+                        file.writeText(content)
+                        mapOf("file" to getFileInfo(file, content))
+                    } catch (error: IOException) {
+                        mapOf("error" to (error.message ?: "Unable to save the current file"))
+                    } catch (error: SecurityException) {
+                        mapOf("error" to (error.message ?: "Unable to save the current file"))
+                    }
+                    respond(callback, response)
+                }
+            }
+        })
+        jsBridge.registerHandler("script.run", JsBridge.Handle { _, callback ->
+            val path = openedFile
+            if (path == null) {
+                respond(callback, mapOf("error" to "No file is open"))
+            } else {
+                val file = File(path)
+                if (!file.isFile) {
+                    respond(callback, mapOf("error" to "The current file does not exist"))
+                } else {
+                    editorModel.runScript(file)
+                    respond(callback, mapOf("started" to true))
+                }
+            }
+        })
     }
 
-    private fun installPlugin() {
-        pluginManager.registerPlugin(FileSystem.TAG, FileSystem(context))
-        pluginManager.registerPlugin(
-            AppController.TAG,
-            AppController(context, editorModel, coroutineScope)
-        )
+    private fun getFileInfo(file: File, content: String): Map<String, Any> = mapOf(
+        "path" to file.absolutePath,
+        "name" to file.name,
+        "extension" to file.extension,
+        "content" to content,
+        "length" to content.length,
+        "size" to file.length(),
+        "lastModified" to file.lastModified()
+    )
+
+    private fun respond(callback: JsBridge.Handle?, response: Map<String, Any>) {
+        callback?.invokeToMainThread(JsBridge.gson.toJson(response), null)
     }
 
-    private fun importAsset(data: Uri?) {
-        if (data == null) return
-        val stream = context.contentResolver.openInputStream(data)
-        if (stream == null) {
-            toast(context, "导入失败")
-            return
-        }
-        assetDownloadDialog.dismiss()
-        loadDialog.show()
-        coroutineScope.launch(Dispatchers.IO) {
-            loadDialog.setContent("正在安装")
-            Zip.unzip(stream, File(context.filesDir, WEB_PUBLIC_PATH))
-            launchPage()
-        }
-    }
 
     private suspend fun launchPage() {
-        loadDialog.setContent("启动中")
-        delay(500)
-        withContext(Dispatchers.Main) {
-//                webView.loadUrl("http://192.168.10.10:8010")
-            webView.loadUrl("https://${WebViewAssetLoader.DEFAULT_DOMAIN}")
-            loadDialog.dismiss()
-        }
+        webView.loadUrl("https://${WebViewAssetLoader.DEFAULT_DOMAIN}")
     }
 
-    private suspend fun initWebResources() {
-        val webDir = File(context.filesDir, WEB_PUBLIC_PATH)
-        val versionFile = File(webDir, "version.txt")
-        if (isUpdate(versionFile)) {
-            Log.i(TAG, "skip initWebResources")
-            return
-        }
-        if (PFiles.deleteRecursively(webDir)) {
-            loadDialog.setContent("正在更新")
-        } else loadDialog.setContent("正在安装")
-        Log.i(TAG, "initWebResources")
-        webDir.mkdirs()
-        withContext(Dispatchers.IO) {
-            Zip.unzip(context.assets.open(WEB_DIST_PATH), webDir)
-            val versionCode = String(context.assets.open(VERSION_FILE).use { it.readBytes() })
-            versionFile.writeText(versionCode)
-        }
-    }
 
-    private fun checkAssets(): Boolean {
-        try {
-            context.assets.open(WEB_DIST_PATH).close()
-            return true
-        } catch (e: Exception) {
-            return false
-        }
-    }
-
-    private fun isUpdate(file: File): Boolean {
-        if (!file.isFile) return false
-        return try {
-            val text = file.readText()
-            val versionCode = context.assets.open(VERSION_FILE).use { it.readBytes() }
-            String(versionCode) == text
-        } catch (_: Exception) {
-            false
-        }
-    }
 
     fun destroy() {
         webView.destroy()
@@ -156,15 +136,21 @@ class EditorAppManager(val context: Activity, val editorModel: EditActivity.Edit
     }
 
     fun openFile(path: String) {
-        jsBridge.callHandler("app.openFile", FileSystem.toWebPath(File(path)), null)
+        openedFile = path
+//        jsBridge.callHandler("file.open", path, null)
     }
 
+
     fun onKeyboardDidShow() {
+        if (keyboardVisible) return
+        keyboardVisible = true
         Log.d(TAG, "onKeyboardDidShow")
         jsBridge.callHandler("app.onKeyboardDidShow", null, null)
     }
 
     fun onKeyboardDidHide() {
+        if (!keyboardVisible) return
+        keyboardVisible = false
         Log.d(TAG, "onKeyboardDidHide")
         jsBridge.callHandler("app.onKeyboardDidHide", null, null)
     }
@@ -174,6 +160,7 @@ class EditorAppManager(val context: Activity, val editorModel: EditActivity.Edit
         jsBridge.callHandler("app.onBackButton", null, null)
     }
 
+    @SuppressLint("SetJavaScriptEnabled")
     private fun createWebView(context: Context): WebView {
         return WebView(context).apply {
             settings.apply {

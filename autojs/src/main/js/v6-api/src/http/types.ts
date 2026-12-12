@@ -18,8 +18,8 @@ export interface Response {
 }
 
 export interface HttpOptions {
-    headers?: Record<string, string>
-    method: string
+    headers?: Record<string, string | string[]>
+    method?: string
     contentType?: string
     body?: any
     files?: any
