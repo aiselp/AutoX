@@ -2,6 +2,19 @@
 autoxjs 整个项目的一些更新日志,双版本号为稳定版（内容以修复的bug为主），单版本号为激进版本、发布新内容。
 
 ## [Unreleased](https://github.com/kkevsekk1/AutoX/compare/7.0.5...HEAD) 未发布
+
+## [7.2.6] - 2026-12-13
+* 重构 ProjectConfigActivity 与 AboutActivity 为 Jetpack Compose (Material 3) 现代 UI
+* 新增开源许可协议页面，列出并展示实际使用的第三方开源项目及协议说明
+* 新增应用语言设置功能，支持多语言切换并默认跟随系统
+* 移除旧版许可证弹窗及废弃依赖
+* 新增Ace editor (#239)
+* 新增floaty.showToast() floaty.initToastConfig()函数 (#231)
+* 图像与截图：资源回收、重载参数与找图选项修复 (#235)
+* feat(floaty): rawWindow 支持指定窗口初始坐标 (#230)
+* 修复权限开关、定时器与版本信息读取，Debug包的打包 脚本APK 安装失败 (#233)
+* 16KB 内存页对齐、targetSdk 35 与编辑器状态栏 (#234)
+
 ## [7.2.5] - 2026-11-8
 * 依赖瘦身并修复 CI 未 strip native 库 by vtrayy
 * 增强日志功能，支持持久化、多选复制、一键复制、保存与分享 by wenmin92
@@ -267,7 +280,7 @@ RootAutomator、布局层次分析页面 (#26)
 * 依赖更新，kotlin升级到1.8.0
 * 删除部分未使用Activity，bug修复
 @Lin
-修复dialogs.build报错
+* 修复dialogs.build报错
 
 [6.5.9]:https://github.com/kkevsekk1/AutoX/compare/6.5.8...6.5.9
 
@@ -282,7 +295,6 @@ RootAutomator、布局层次分析页面 (#26)
 [6.5.8]:https://github.com/kkevsekk1/AutoX/compare/6.5.7...6.5.8
 
 ## [6.5.7] - 2024-1-14
-@aiselp
 * 修复运行ui脚本存在的内存泄露
 * 截图逻辑优化，使截图权限在所有脚本共享
 * 添加离线文档选项
@@ -578,11 +590,11 @@ RootAutomator、布局层次分析页面 (#26)
 3. [添加英文Readme](https://github.com/wilinz/AutoX/commit/7941357d0fbee713b45c3454cd27a2b3c9b657b4)
 4. [修复打包后不显示 logo 和 底部splashText 的问题](https://github.com/wilinz/AutoX/commit/35e71046e98149d74bdeb150b6900e5edea61fab)
 5. [优化文件操作，确保正常关闭文件流](https://github.com/wilinz/AutoX/commit/1bb4a1fceb13c3e87c6cc600be1afdcd560b056c)
-6. [修复http模块response.close()错误](https://github.com/wilinz/AutoX/commit/3b2f58ff0ed10ee8243fbc8d7ccc4e0e47aa187e)
-7. [优化打包，新增打包abi过滤，支持保存打包配置文件，可保存为项目。](https://github.com/wilinz/AutoX/commit/8b6776cff8b0fca4be4a52719b7d7d07c0a058f3) 
+6. [修复http模块response.close()错误](https://github.com/kkevsekk1/AutoX/pull/391/commits/3b2f58ff0ed10ee8243fbc8d7ccc4e0e47aa187e)
+7. [优化打包,新增打包abi过滤,支持保存打包配置文件,可保存为项目。](https://github.com/wilinz/AutoX/commit/8b6776cff8b0fca4be4a52719b7d7d07c0a058f3) 
 8. [修复打包的APK不支持armeabi-v7a的BUG，优化模板apk，与Autox.js共享二进制库和Assets, 以减少Autox.js Apk 大小](https://github.com/wilinz/AutoX/commit/8b6776cff8b0fca4be4a52719b7d7d07c0a058f3) 
 9. [修改包名使Autox.js可以和Auto.js共存](https://github.com/wilinz/AutoX/commit/8b6776cff8b0fca4be4a52719b7d7d07c0a058f3)
-10. [优化检查更新](https://github.com/wilinz/AutoX/commit/629e8d90317b12ac7109ea808689c8072dd8cd83)
+10. [优化设置页面/贡献者感谢](https://github.com/wilinz/AutoX/commit/629e8d90317b12ac7109ea808689c8072dd8cd83)
 11. [修复crypto模块BUG](https://github.com/kkevsekk1/AutoX/pull/391/commits/28913396430f0189a3cd0334382f44178bba55de)
 
 
