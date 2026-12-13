@@ -15,6 +15,7 @@ import androidx.work.Configuration
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import coil.decode.GifDecoder
+import com.aiselp.autox.DataStoreKey
 import com.aiselp.autox.DataStoreKey.app_version_code
 import com.aiselp.autox.engine.NodeScriptEngine.Companion.initModuleResource
 import com.aiselp.autox.ui.material3.activity.ErrorReportActivity
@@ -23,6 +24,7 @@ import com.google.mlkit.common.MlKit
 import com.stardust.app.GlobalAppContext
 import com.stardust.autojs.servicecomponents.EngineController
 import com.stardust.autojs.util.ProcessUtils
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
@@ -90,13 +92,18 @@ class App : Application(), Configuration.Provider, ImageLoaderFactory {
     }
 
     private fun initLanguage() {
-        fun changeLanguage(language: String?) {
-            if (language == null) {
-                AppCompatDelegate.setApplicationLocales(LocaleListCompat.getDefault())
-            } else
-                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(language))
+        val lang = runBlocking {
+            try {
+                dataStore.data.first()[DataStoreKey.app_language] ?: ""
+            } catch (_: Exception) {
+                ""
+            }
         }
-        changeLanguage(null)
+        if (lang.isBlank()) {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.getDefault())
+        } else {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang))
+        }
     }
 
     private fun initResource() {

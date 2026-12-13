@@ -36,4 +36,5 @@ object DataStoreKey {
     val intent_run_script = booleanPreferencesKey("key_intent_run_script")
     val max_length_code_completion = stringPreferencesKey("key_max_length_for_code_completion")
     val app_version_code = intPreferencesKey("app_version_code")
+    val app_language = stringPreferencesKey("key_app_language")
 }

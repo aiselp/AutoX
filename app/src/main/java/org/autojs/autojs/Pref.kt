@@ -201,4 +201,9 @@ object Pref {
     fun getTaskManager(): Int = runBlocking {
         GlobalAppContext.get().dataStore.data.first()[DataStoreKey.task_manager] ?: 0
     }
+
+    @JvmStatic
+    fun getAppLanguage(): String = runBlocking {
+        GlobalAppContext.get().dataStore.data.first()[DataStoreKey.app_language] ?: ""
+    }
 }

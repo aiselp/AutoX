@@ -8,6 +8,8 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,6 +37,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.core.os.LocaleListCompat
 import androidx.datastore.preferences.core.edit
 import com.aiselp.autox.DataStoreKey
 import com.aiselp.autox.ui.material3.components.BackTopAppBar
@@ -59,6 +63,7 @@ import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import org.autojs.autojs.Pref
 import org.autojs.autojs.external.open.RunIntentActivity
 import org.autojs.autojs.model.explorer.Explorers
@@ -100,6 +105,7 @@ fun SettingsScreen(onBack: () -> Unit) {
     var enableAccessibilityByRoot by remember { mutableStateOf(false) }
     var stableMode by remember { mutableStateOf(false) }
     var scriptDirPath by remember { mutableStateOf(defaultScriptDir) }
+    var appLanguage by remember { mutableStateOf(Pref.getAppLanguage()) }
 
     LaunchedEffect(Unit) {
         val prefs = context.dataStore.data.first()
@@ -114,12 +120,14 @@ fun SettingsScreen(onBack: () -> Unit) {
         enableAccessibilityByRoot = prefs[DataStoreKey.enable_accessibility_service_by_root] ?: false
         stableMode = multiProcessAppConfig.isStableModeEnabled
         scriptDirPath = prefs[DataStoreKey.script_dir_path] ?: defaultScriptDir
+        appLanguage = prefs[DataStoreKey.app_language] ?: ""
     }
 
     // Dialog Controllers
     val fileTypeDialogController = remember { DialogController() }
     val maxLengthDialogController = remember { DialogController() }
     val scriptDirDialogController = remember { DialogController() }
+    val languageDialogController = remember { DialogController() }
 
     Scaffold(
         topBar = {
@@ -265,6 +273,12 @@ fun SettingsScreen(onBack: () -> Unit) {
             PreferenceCategoryHeader(title = stringResource(R.string.text_others))
 
             PreferenceItem(
+                title = "语言设置 (Language)",
+                summary = getLanguageDisplayName(appLanguage),
+                onClick = { languageDialogController.show() }
+            )
+
+            PreferenceItem(
                 title = stringResource(R.string.text_change_script_dir),
                 summary = scriptDirPath,
                 onClick = { scriptDirDialogController.show() }
@@ -336,6 +350,57 @@ fun SettingsScreen(onBack: () -> Unit) {
             }
         }
     )
+
+    val languageLabels = listOf(
+        "跟随系统 (System Default)",
+        "简体中文 (Simplified Chinese)",
+        "繁體中文 (Traditional Chinese)",
+        "English",
+        "日本語 (Japanese)",
+        "한국어 (Korean)",
+        "Deutsch (German)",
+        "Español (Spanish)",
+        "Français (French)",
+        "Русский (Russian)",
+        "Türkçe (Turkish)",
+        "Português (Portuguese)"
+    )
+    val languageCodes = listOf("", "zh-CN", "zh-TW", "en", "ja", "ko", "de", "es", "fr", "ru", "tr", "pt")
+
+    languageDialogController.SingleChoiceDialog(
+        title = "语言设置 (Language)",
+        options = languageLabels,
+        selectedOptionIndex = languageCodes.indexOf(appLanguage).coerceAtLeast(0),
+        onOptionSelected = { index ->
+            val newCode = languageCodes[index]
+            appLanguage = newCode
+            runBlocking {
+                context.dataStore.edit { it[DataStoreKey.app_language] = newCode }
+            }
+            if (newCode.isBlank()) {
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.getDefault())
+            } else {
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(newCode))
+            }
+        }
+    )
+}
+
+private fun getLanguageDisplayName(code: String): String {
+    return when (code) {
+        "zh-CN" -> "简体中文 (Simplified Chinese)"
+        "zh-TW" -> "繁體中文 (Traditional Chinese)"
+        "en" -> "English"
+        "ja" -> "日本語 (Japanese)"
+        "ko" -> "한국어 (Korean)"
+        "de" -> "Deutsch (German)"
+        "es" -> "Español (Spanish)"
+        "fr" -> "Français (French)"
+        "ru" -> "Русский (Russian)"
+        "tr" -> "Türkçe (Turkish)"
+        "pt" -> "Português (Portuguese)"
+        else -> "跟随系统 (System Default)"
+    }
 }
 
 
@@ -461,7 +526,7 @@ private fun DialogController.SingleChoiceDialog(
         negativeText = stringResource(R.string.cancel),
         onNegativeClick = { dismiss() },
         content = {
-            Column(modifier = Modifier.selectableGroup()) {
+            Column(modifier = Modifier.selectableGroup().verticalScroll(ScrollState(0))) {
                 options.forEachIndexed { index, text ->
                     Row(
                         modifier = Modifier
