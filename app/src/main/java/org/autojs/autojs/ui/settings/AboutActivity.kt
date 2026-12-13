@@ -1,71 +1,75 @@
 package org.autojs.autojs.ui.settings
 
-import android.annotation.SuppressLint
 import android.os.Bundle
-import android.view.View
-import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import com.afollestad.materialdialogs.DialogAction
 import com.afollestad.materialdialogs.MaterialDialog
-import com.google.android.material.appbar.MaterialToolbar
+import com.aiselp.autox.ui.material3.theme.AppTheme
 import com.stardust.util.ClipboardUtil
 import com.stardust.util.IntentUtil
 import com.stardust.util.IntentUtilKt.launchQQ
+import org.autojs.autojs.Pref
 import org.autojs.autojs.theme.dialog.ThemeColorMaterialDialogBuilder
 import org.autojs.autojs.tool.IntentTool
 import org.autojs.autoxjs.R
 
-/**
- * Created by Stardust on 2017/2/2.
- */
-
 open class AboutActivity : AppCompatActivity() {
-    private lateinit var mVersion: TextView
+
     private var mLolClickCount = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_about)
-        mVersion = findViewById(R.id.version)
-        setUpViews()
-    }
-
-    private fun setUpViews() {
-        setUpToolbar()
-        setVersionName()
-        findViewById<View>(R.id.github).setOnClickListener { openGitHub() }
-        findViewById<View>(R.id.qq).setOnClickListener { openQQToChatWithMe() }
-        findViewById<View>(R.id.email).setOnClickListener { openEmailToSendMe() }
-        findViewById<View>(R.id.share).setOnClickListener {
-            IntentUtil.shareText(this, getString(R.string.share_app))
+        val versionName = try {
+            packageManager.getPackageInfo(packageName, 0).versionName ?: ""
+        } catch (_: Exception) {
+            ""
         }
-        findViewById<View>(R.id.icon).setOnClickListener {
-            mLolClickCount++
-            if (mLolClickCount >= 5) {
-                mLolClickCount = 0
-                crashTest()
+
+        setContent {
+            AppTheme {
+                AboutScreen(
+                    versionName = versionName,
+                    onLogoClick = { onLogoClick() },
+                    onDocsClick = { openDocs() },
+                    onGitHubClick = { openGitHub() },
+                    onReleasesClick = { openReleases() },
+                    onQQClick = { openQQToChatWithMe() },
+                    onEmailClick = { openEmailToSendMe() },
+                    onDeveloperClick = { onDeveloperClick() },
+                    onDeveloperUrlClick = { url -> IntentTool.browse(this, url) },
+                    onShareClick = { onShareClick() },
+                    onBack = { finish() },
+                )
             }
         }
-        findViewById<View>(R.id.developer).setOnClickListener {
-            Toast.makeText(
-                this, R.string.text_it_is_the_developer_of_app, Toast.LENGTH_LONG
-            ).show()
+    }
+
+    private fun onLogoClick() {
+        mLolClickCount++
+        if (mLolClickCount >= 5) {
+            mLolClickCount = 0
+            crashTest()
         }
     }
-    private fun setUpToolbar() {
-        val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
-        setSupportActionBar(toolbar)
-        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
-        toolbar.setNavigationOnClickListener { finish() }
+
+    private fun onDeveloperClick() {
+        Toast.makeText(
+            this, R.string.text_it_is_the_developer_of_app, Toast.LENGTH_LONG,
+        ).show()
     }
-    @SuppressLint("SetTextI18n")
-    private fun setVersionName() {
-        mVersion.text = "Version ${packageManager.getPackageInfo(packageName, 0).versionName}"
+
+    private fun openDocs() {
+        IntentTool.browse(this, Pref.getDocumentationUrl())
     }
 
     private fun openGitHub() {
         IntentTool.browse(this, getString(R.string.my_github))
+    }
+
+    private fun openReleases() {
+        IntentTool.browse(this, "https://github.com/aiselp/AutoX/releases")
     }
 
     private fun openQQToChatWithMe() {
@@ -82,8 +86,8 @@ open class AboutActivity : AppCompatActivity() {
         IntentUtil.sendMailTo(this, email)
     }
 
-    private fun showEasterEgg() {
-        MaterialDialog.Builder(this).customView(R.layout.paint_layout, false).show()
+    private fun onShareClick() {
+        IntentUtil.shareText(this, getString(R.string.share_app))
     }
 
     private fun crashTest() {
@@ -92,9 +96,5 @@ open class AboutActivity : AppCompatActivity() {
                 throw RuntimeException("Crash Test")
             }
             .show()
-    }
-
-    companion object {
-        private const val TAG = "AboutActivity"
     }
 }

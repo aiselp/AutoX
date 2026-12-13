@@ -10,12 +10,12 @@
     <string name="dex_crcs" translatable="false">2184044085\n3566596539\npJTCkHuhypD9i3UBQ55XQw==RtXsgCTVFA7VYhLeF1TSkg==</string>
     <string name="format_default_package_name" formatted="true" translatable="false">com.script.%s</string>
     <string name="powered_by_autojs" translatable="false">Powered by Autoxjs.com</string>
-    <string name="my_github" translatable="false">https://github.com/kkevsekk1/autox</string>
-    <string name="copyright" translatable="false">Copyright©2020-2022 All right reserves.</string>
+    <string name="my_github" translatable="false">https://github.com/aiselp/AutoX</string>
+    <string name="copyright" translatable="false">Copyright©2023-2026 All right reserves.</string>
     <string name="developer" translatable="false">aaron</string>
     <string name="qq" translatable="false">895775483</string>
     <string name="text_qq" translatable="false">QQ群：895775483</string>
-    <string name="email" translatable="false">chengshulun@live.com</string>
+    <string name="email" translatable="false">aiselpk@gmail.com</string>
     <string name="default_main_file_name" translatable="false">main.js</string>
 
     <string name="default_value_script_dir_path" translatable="false">/脚本/</string>

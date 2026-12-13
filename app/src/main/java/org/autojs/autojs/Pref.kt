@@ -88,7 +88,7 @@ object Pref {
     }
 
     @JvmStatic
-    fun getDocumentationUrl(): String = "http://doc.autoxjs.com/"
+    fun getDocumentationUrl(): String = "https://autox-doc.vercel.app/"
 
     @JvmStatic
     fun isFloatingMenuShown(): Boolean = runBlocking {

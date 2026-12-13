@@ -5,21 +5,25 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Bundle
-import android.text.TextUtils
 import android.util.Log
-import android.view.View
-import android.widget.EditText
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.widget.addTextChangedListener
-import androidx.lifecycle.lifecycleScope
-import coil.load
-import coil.request.CachePolicy
-import com.google.android.material.textfield.TextInputLayout
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import com.aiselp.autox.ui.material3.theme.AppTheme
 import com.stardust.autojs.project.ProjectConfig
 import com.stardust.autojs.project.ProjectConfig.Companion.configFileOfDir
 import com.stardust.pio.PFiles.ensureDir
 import com.stardust.pio.PFiles.write
+import com.stardust.toast
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.schedulers.Schedulers
 import kotlinx.coroutines.Dispatchers
@@ -31,88 +35,242 @@ import org.autojs.autojs.model.explorer.Explorers
 import org.autojs.autojs.model.project.ProjectTemplate
 import org.autojs.autojs.tool.getRandomString
 import org.autojs.autojs.ui.shortcut.ShortcutIconSelectActivity
-import org.autojs.autojs.ui.shortcut.ShortcutIconSelectActivity.Companion.getBitmapFromIntent
 import org.autojs.autoxjs.R
-import org.autojs.autoxjs.databinding.ActivityProjectConfigBinding
 import java.io.File
 import java.io.FileOutputStream
 
-
 open class ProjectConfigActivity : AppCompatActivity() {
-    private lateinit var binding: ActivityProjectConfigBinding
-    private var mDirectory: File? = null
 
+    private var mDirectory: File? = null
     private var mParentDirectory: File? = null
     private var mProjectConfig: ProjectConfig? = null
     private var mNewProject = false
-    private var mIconBitmap: Bitmap? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityProjectConfigBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        setupViews()
-        initProject()
-    }
-
-    private fun initProject() = lifecycleScope.launch(Dispatchers.Default) {
-        mNewProject = intent.getBooleanExtra(EXTRA_NEW_PROJECT, false)
-        val parentDirectory = intent.getStringExtra(EXTRA_PARENT_DIRECTORY)
-        if (mNewProject) {
-            if (parentDirectory == null) return@launch finish()
-            mParentDirectory = File(parentDirectory)
-            mProjectConfig = ProjectConfig()
-        } else {
-            val dir = intent.getStringExtra(EXTRA_DIRECTORY) ?: return@launch finish()
-            mDirectory = File(dir)
-            mProjectConfig = ProjectConfig.fromProject(mDirectory!!)
-            if (mProjectConfig == null) {
-                launch(Dispatchers.Main) {
-                    Toast.makeText(
-                        this@ProjectConfigActivity,
-                        R.string.text_invalid_project,
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    finish()
-                }
+        setContent {
+            AppTheme {
+                ProjectConfigContainer()
             }
         }
-        Log.i(TAG, "project config: $mProjectConfig")
-        if (mProjectConfig == null) return@launch
-        bindProjectConfig(mProjectConfig!!)
     }
 
-    private suspend fun bindProjectConfig(projectConfig: ProjectConfig): Unit =
-        withContext(Dispatchers.Main) {
-            if (mNewProject) {
-                setRandomPackageName()
-                binding.appName.addTextChangedListener {
-                    binding.projectLocation.setText(
-                        File(mParentDirectory, it.toString()).path
-                    )
-                    binding.packageName.setText(
-                        binding.packageName.text.toString().replacePackageName(it.toString())
-                    )
+    @SuppressLint("CheckResult")
+    @Composable
+    private fun ProjectConfigContainer() {
+        var appName by remember { mutableStateOf("") }
+        var packageName by remember { mutableStateOf("") }
+        var versionName by remember { mutableStateOf("1.0.0") }
+        var versionCode by remember { mutableStateOf("1") }
+        var mainScript by remember { mutableStateOf("main.js") }
+        var projectLocation by remember { mutableStateOf("") }
+        var iconBitmap by remember { mutableStateOf<Bitmap?>(null) }
+        var existingIconFile by remember { mutableStateOf<File?>(null) }
+        var isInitialized by remember { mutableStateOf(false) }
+
+        var appNameError by remember { mutableStateOf<String?>(null) }
+        var packageNameError by remember { mutableStateOf<String?>(null) }
+        var versionNameError by remember { mutableStateOf<String?>(null) }
+        var versionCodeError by remember { mutableStateOf<String?>(null) }
+
+        val scope = rememberCoroutineScope()
+
+        val launcher = rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.StartActivityForResult()
+        ) { result ->
+            if (result.resultCode == RESULT_OK && result.data != null) {
+                ShortcutIconSelectActivity.getBitmapFromIntent(applicationContext, result.data!!)
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe({ bitmap: Bitmap? ->
+                        iconBitmap = bitmap
+                    }) { obj: Throwable -> obj.printStackTrace() }
+            }
+        }
+
+        LaunchedEffect(Unit) {
+            withContext(Dispatchers.IO) {
+                mNewProject = intent.getBooleanExtra(EXTRA_NEW_PROJECT, false)
+                val parentDir = intent.getStringExtra(EXTRA_PARENT_DIRECTORY)
+                if (mNewProject) {
+                    if (parentDir == null) {
+                        withContext(Dispatchers.Main) { finish() }
+                        return@withContext
+                    }
+                    mParentDirectory = File(parentDir)
+                    mProjectConfig = ProjectConfig()
+                    val initialPackage = getString(R.string.format_default_package_name, getRandomString(6))
+                    val defaultMain = getString(R.string.default_main_file_name)
+                    withContext(Dispatchers.Main) {
+                        packageName = initialPackage
+                        mainScript = mProjectConfig?.mainScript ?: defaultMain
+                        versionName = mProjectConfig?.versionName ?: "1.0.0"
+                        versionCode = mProjectConfig?.versionCode?.toString() ?: "1"
+                        projectLocation = mParentDirectory?.path ?: ""
+                        isInitialized = true
+                    }
+                } else {
+                    val dir = intent.getStringExtra(EXTRA_DIRECTORY)
+                    if (dir == null) {
+                        withContext(Dispatchers.Main) { finish() }
+                        return@withContext
+                    }
+                    mDirectory = File(dir)
+                    val config = ProjectConfig.fromProject(mDirectory!!)
+                    if (config == null) {
+                        withContext(Dispatchers.Main) {
+                            Toast.makeText(
+                                this@ProjectConfigActivity,
+                                R.string.text_invalid_project,
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            finish()
+                        }
+                        return@withContext
+                    }
+                    mProjectConfig = config
+                    val initialAppName = config.name ?: ""
+                    val initialVersionCode = config.versionCode.toString()
+                    val initialVersionName = config.versionName.ifEmpty { "1.0.0" }
+                    val initialMain = config.mainScript ?: "main.js"
+                    val initialPkg = config.packageName.takeIf { !it.isNullOrBlank() && REGEX_PACKAGE_NAME.matches(it) }
+                        ?: getString(R.string.format_default_package_name, getRandomString(6))
+                    val iconName = config.icon
+                    val iconFile = iconName?.let { File(mDirectory, it) }
+
+                    withContext(Dispatchers.Main) {
+                        appName = initialAppName
+                        versionCode = initialVersionCode
+                        versionName = initialVersionName
+                        mainScript = initialMain
+                        packageName = initialPkg
+                        if (iconFile != null && iconFile.exists()) {
+                            existingIconFile = iconFile
+                        }
+                        isInitialized = true
+                    }
                 }
-            } else {
-                binding.toolbar.title = projectConfig.name
-                binding.appName.setText(projectConfig.name)
-                binding.versionCode.setText(projectConfig.versionCode.toString())
-                binding.versionName.setText(projectConfig.versionName)
-                binding.mainFileName.setText(projectConfig.mainScript)
-                binding.projectLocation.visibility = View.GONE
-                projectConfig.packageName
-                    .takeIf { !it.isNullOrBlank() && !REGEX_PACKAGE_NAME.matches(it) }
-                    ?.let { binding.packageName.setText(it) }
-                    ?: kotlin.run { setRandomPackageName() }
-                val icon = projectConfig.icon
-                if (icon != null) {
-                    binding.icon.load(File(mDirectory, icon)) {
-                        memoryCachePolicy(CachePolicy.DISABLED)
-                        diskCachePolicy(CachePolicy.DISABLED)
+                Log.i(TAG, "project config: $mProjectConfig")
+            }
+        }
+
+        fun commit() {
+            var valid = true
+            val currentAppName = appName
+            val currentPackageName = packageName
+            val currentVersionName = versionName
+            val currentVersionCode = versionCode
+            val currentMainScript = mainScript
+
+            val appNameErr = if (currentAppName.isEmpty()) {
+                valid = false
+                getString(R.string.text_app_name) + getString(R.string.text_should_not_be_empty)
+            } else null
+
+            val packageNameErr = if (currentPackageName.isEmpty()) {
+                valid = false
+                getString(R.string.text_package_name) + getString(R.string.text_should_not_be_empty)
+            } else if (!REGEX_PACKAGE_NAME.matches(currentPackageName)) {
+                valid = false
+                getString(R.string.text_invalid_package_name)
+            } else null
+
+            val versionNameErr = if (currentVersionName.isEmpty()) {
+                valid = false
+                getString(R.string.text_version_name) + getString(R.string.text_should_not_be_empty)
+            } else null
+
+            val versionCodeErr = if (currentVersionCode.isEmpty()) {
+                valid = false
+                getString(R.string.text_version_code) + getString(R.string.text_should_not_be_empty)
+            } else null
+
+            appNameError = appNameErr
+            packageNameError = packageNameErr
+            versionNameError = versionNameErr
+            versionCodeError = versionCodeErr
+
+            if (!valid) return
+
+            scope.launch(Dispatchers.IO) {
+                try {
+                    val config = mProjectConfig ?: return@launch
+                    config.name = currentAppName
+                    config.versionCode = currentVersionCode.toIntOrNull() ?: 1
+                    config.versionName = currentVersionName
+                    config.mainScript = currentMainScript
+                    config.packageName = currentPackageName
+
+                    if (mNewProject) {
+                        mDirectory = File(projectLocation)
+                    }
+
+                    iconBitmap?.let { saveIcon(it) }
+
+                    saveProjectConfig()
+
+                    withContext(Dispatchers.Main) {
+                        finish()
+                    }
+                } catch (e: Throwable) {
+                    Log.e(TAG,e.stackTraceToString())
+                    withContext(Dispatchers.Main) {
+                        toast(this@ProjectConfigActivity,e.message)
                     }
                 }
             }
         }
+
+        val uiState = ProjectConfigUiState(
+            isInitialized = isInitialized,
+            isNewProject = mNewProject,
+            appName = appName,
+            packageName = packageName,
+            versionName = versionName,
+            versionCode = versionCode,
+            mainScript = mainScript,
+            projectLocation = projectLocation,
+            iconBitmap = iconBitmap,
+            existingIconFile = existingIconFile,
+            appNameError = appNameError,
+            packageNameError = packageNameError,
+            versionNameError = versionNameError,
+            versionCodeError = versionCodeError
+        )
+
+        ProjectConfigScreen(
+            uiState = uiState,
+            onAppNameChange = { newName ->
+                appName = newName
+                appNameError = null
+                if (mNewProject) {
+                    projectLocation = File(mParentDirectory, newName).path
+                    packageName = packageName.replacePackageName(newName)
+                }
+            },
+            onPackageNameChange = {
+                packageName = it
+                packageNameError = null
+            },
+            onVersionNameChange = {
+                versionName = it
+                versionNameError = null
+            },
+            onVersionCodeChange = {
+                versionCode = it
+                versionCodeError = null
+            },
+            onMainScriptChange = { mainScript = it },
+            onProjectLocationChange = { projectLocation = it },
+            onSelectIcon = {
+                launcher.launch(
+                    Intent(this@ProjectConfigActivity, ShortcutIconSelectActivity::class.java)
+                )
+            },
+            onCommit = { commit() },
+            onBack = { finish() }
+        )
+    }
 
     private fun String.replacePackageName(newValue: String): String {
         val split = this.split(".").toMutableList()
@@ -122,123 +280,8 @@ open class ProjectConfigActivity : AppCompatActivity() {
         else this
     }
 
-    fun setupViews() {
-        binding.fab.setOnClickListener { commit() }
-        binding.icon.setOnClickListener { selectIcon() }
-        setSupportActionBar(binding.toolbar)
-        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
-        binding.toolbar.setNavigationOnClickListener { finish() }
-
-    }
-
-    private fun setRandomPackageName() {
-        binding.packageName.setText(
-            getString(
-                R.string.format_default_package_name,
-                getRandomString(6)
-            )
-        )
-    }
-
-    private fun commit() = lifecycleScope.launch(Dispatchers.IO) {
-        if (!checkInputs()) return@launch
-        try {
-            syncProjectConfig()
-            mIconBitmap?.let { saveIcon(it) }
-            saveProjectConfig()
-        } catch (e: Throwable) {
-            e.printStackTrace()
-            withContext(Dispatchers.Main) {
-                Toast.makeText(this@ProjectConfigActivity, e.message, Toast.LENGTH_SHORT).show()
-            }
-        }
-        finish()
-    }
-
-    private suspend fun saveProjectConfig() {
-        if (mNewProject) {
-            ProjectTemplate(mProjectConfig!!, mDirectory!!).newProject()
-            Explorers.workspace()
-                .notifyChildrenChanged(ExplorerDirPage(mParentDirectory, null))
-        } else {
-            asyncWriteProjectConfig()
-            val item = ExplorerFileItem(mDirectory, null)
-            Explorers.workspace().notifyItemChanged(item, item)
-        }
-    }
-
-    private suspend fun asyncWriteProjectConfig() = withContext(Dispatchers.IO) {
-        write(
-            configFileOfDir(mDirectory!!.path),
-            mProjectConfig!!.toJson()
-        )
-    }
-
-    private fun selectIcon() {
-        startActivityForResult(Intent(this, ShortcutIconSelectActivity::class.java), REQUEST_CODE)
-    }
-
-    private fun syncProjectConfig() {
-        mProjectConfig!!.name = binding.appName.text.toString()
-        mProjectConfig!!.versionCode = binding.versionCode.text.toString().toInt()
-        mProjectConfig!!.versionName = binding.versionName.text.toString()
-        mProjectConfig!!.mainScript = binding.mainFileName.text.toString()
-        mProjectConfig!!.packageName = binding.packageName.text.toString()
-        if (mNewProject) {
-            val location = binding.projectLocation.text.toString()
-            mDirectory = File(location)
-        }
-    }
-
-    private fun checkInputs(): Boolean {
-        var inputValid = true
-        inputValid = inputValid and checkNotEmpty(binding.appName)
-        inputValid = inputValid and checkNotEmpty(binding.versionCode)
-        inputValid = inputValid and checkNotEmpty(binding.versionName)
-        inputValid = inputValid and checkPackageNameValid(binding.packageName)
-        return inputValid
-    }
-
-    private fun checkPackageNameValid(editText: EditText?): Boolean {
-        val text = editText!!.text
-        val hint = (editText.parent.parent as TextInputLayout).hint.toString()
-        if (TextUtils.isEmpty(text)) {
-            editText.error = hint + getString(R.string.text_should_not_be_empty)
-            return false
-        }
-        if (!REGEX_PACKAGE_NAME.matches(text)) {
-            editText.error = getString(R.string.text_invalid_package_name)
-            return false
-        }
-        return true
-    }
-
-    private fun checkNotEmpty(editText: EditText?): Boolean {
-        if (!TextUtils.isEmpty(editText!!.text)) return true
-        // TODO: 2017/12/8 more beautiful ways?
-        val hint = (editText.parent.parent as TextInputLayout).hint.toString()
-        editText.error = hint + getString(R.string.text_should_not_be_empty)
-        return false
-    }
-
-    @Deprecated("Deprecated in Java")
-    @SuppressLint("CheckResult")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode != RESULT_OK) {
-            return
-        }
-        getBitmapFromIntent(applicationContext, data!!)
-            .subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe({ bitmap: Bitmap? ->
-                binding.icon.setImageBitmap(bitmap)
-                mIconBitmap = bitmap
-            }) { obj: Throwable -> obj.printStackTrace() }
-    }
-
     private fun saveIcon(bitmap: Bitmap) {
-        val projectConfig = mProjectConfig!!
+        val projectConfig = mProjectConfig ?: return
         var iconPath = projectConfig.icon
         if (iconPath == null) {
             iconPath = "res/logo.png"
@@ -248,7 +291,30 @@ open class ProjectConfigActivity : AppCompatActivity() {
         FileOutputStream(iconFile).use {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
         }
-        mProjectConfig!!.icon = iconPath
+        projectConfig.icon = iconPath
+    }
+
+    private suspend fun saveProjectConfig() {
+        val config = mProjectConfig ?: return
+        val dir = mDirectory ?: return
+        if (mNewProject) {
+            ProjectTemplate(config, dir).newProject()
+            Explorers.workspace()
+                .notifyChildrenChanged(ExplorerDirPage(mParentDirectory, null))
+        } else {
+            asyncWriteProjectConfig()
+            val item = ExplorerFileItem(dir, null)
+            Explorers.workspace().notifyItemChanged(item, item)
+        }
+    }
+
+    private suspend fun asyncWriteProjectConfig() = withContext(Dispatchers.IO) {
+        val config = mProjectConfig ?: return@withContext
+        val dir = mDirectory ?: return@withContext
+        write(
+            configFileOfDir(dir.path),
+            config.toJson()
+        )
     }
 
     companion object {
@@ -273,7 +339,6 @@ open class ProjectConfigActivity : AppCompatActivity() {
         const val EXTRA_PARENT_DIRECTORY = "parent_directory"
         const val EXTRA_NEW_PROJECT = "new_project"
         const val EXTRA_DIRECTORY = "directory"
-        private const val REQUEST_CODE = 12477
         private val REGEX_PACKAGE_NAME =
             Regex("^([A-Za-z][A-Za-z\\d_]*\\.)+([A-Za-z][A-Za-z\\d_]*)$")
     }
