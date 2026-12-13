@@ -208,8 +208,6 @@ dependencies {
     implementation(libs.commonmark.ext.heading.anchor)
     //MultiLevelListView
     implementation("com.github.hyb1996:android-multi-level-listview:1.1")
-    //Licenses Dialog  Deprecated!!
-    implementation("de.psdev.licensesdialog:licensesdialog:2.2.0")
     //Expandable RecyclerView
     implementation("com.bignerdranch.android:expandablerecyclerview:3.0.0-RC1")
     //FlexibleDivider

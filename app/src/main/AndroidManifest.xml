@@ -152,6 +152,9 @@
             android:name="org.autojs.autojs.ui.settings.AboutActivity"
             android:theme="@style/M3AppTheme" />
         <activity
+            android:name="org.autojs.autojs.ui.settings.OpenSourceLicenseActivity"
+            android:theme="@style/M3AppTheme" />
+        <activity
             android:name="org.autojs.autojs.ui.settings.SettingsActivity"
             android:theme="@style/M3AppTheme" />
         <activity

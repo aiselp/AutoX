@@ -63,6 +63,7 @@ fun AboutScreen(
     onEmailClick: () -> Unit,
     onDeveloperClick: () -> Unit,
     onDeveloperUrlClick: (String) -> Unit,
+    onLicensesClick: () -> Unit,
     onShareClick: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -108,6 +109,7 @@ fun AboutScreen(
                 onQQClick = onQQClick,
                 onEmailClick = onEmailClick,
                 onDeveloperClick = onDeveloperClick,
+                onLicensesClick = onLicensesClick,
             )
 
             Column(
@@ -390,6 +392,7 @@ private fun AboutLinksCard(
     onQQClick: () -> Unit,
     onEmailClick: () -> Unit,
     onDeveloperClick: () -> Unit,
+    onLicensesClick: () -> Unit,
 ) {
     ElevatedCard(
         modifier = Modifier
@@ -446,6 +449,14 @@ private fun AboutLinksCard(
                 title = stringResource(R.string.email),
                 subtitle = "发送邮件联系开发者团队",
                 onClick = onEmailClick
+            )
+            HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+
+            AboutLinkItem(
+                iconRes = R.drawable.ic_favorites,
+                title = "开源许可协议",
+                subtitle = "查看本项目依赖的开源第三方软件与许可说明",
+                onClick = onLicensesClick
             )
         }
     }

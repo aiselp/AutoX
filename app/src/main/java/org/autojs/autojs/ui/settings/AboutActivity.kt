@@ -39,6 +39,7 @@ open class AboutActivity : AppCompatActivity() {
                     onEmailClick = { openEmailToSendMe() },
                     onDeveloperClick = { onDeveloperClick() },
                     onDeveloperUrlClick = { url -> IntentTool.browse(this, url) },
+                    onLicensesClick = { OpenSourceLicenseActivity.start(this) },
                     onShareClick = { onShareClick() },
                     onBack = { finish() },
                 )

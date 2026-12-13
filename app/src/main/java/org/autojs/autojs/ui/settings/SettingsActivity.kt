@@ -54,8 +54,6 @@ import com.aiselp.autox.ui.material3.theme.AppTheme
 import com.aiselp.autox.utils.dataStore
 import com.aiselp.autox.utils.multiProcessAppConfig
 import com.stardust.autojs.runtime.accessibility.AccessibilityConfig
-import com.stardust.pio.PFiles
-import de.psdev.licensesdialog.LicensesDialog
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -67,8 +65,6 @@ import org.autojs.autojs.model.explorer.Explorers
 import org.autojs.autojs.storage.file.FileObservable
 import org.autojs.autojs.theme.dialog.ThemeColorMaterialDialogBuilder
 import org.autojs.autojs.tool.SimpleObserver
-import org.autojs.autojs.ui.settings.LicenseInfo.install
-import org.autojs.autojs.ui.widget.CommonMarkdownView
 import org.autojs.autoxjs.R
 import java.io.File
 
@@ -83,11 +79,7 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    companion object {
-        init {
-            install()
-        }
-    }
+
 }
 
 @Composable
@@ -291,15 +283,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                 }
             )
 
-            PreferenceItem(
-                title = stringResource(R.string.text_licenses),
-                onClick = { showLicenseDialog(context) }
-            )
 
-            PreferenceItem(
-                title = stringResource(R.string.text_licenses_other),
-                onClick = { showLicenseDialog2(context) }
-            )
 
             Spacer(modifier = Modifier.height(16.dp))
         }
@@ -354,23 +338,7 @@ fun SettingsScreen(onBack: () -> Unit) {
     )
 }
 
-private fun showLicenseDialog(context: Context) {
-    LicensesDialog.Builder(context)
-        .setNotices(R.raw.licenses)
-        .setIncludeOwnLicense(true)
-        .build()
-        .show()
-}
 
-private fun showLicenseDialog2(context: Context) {
-    CommonMarkdownView.DialogBuilder(context)
-        .padding(36, 0, 36, 0)
-        .markdown(PFiles.read(context.resources.openRawResource(R.raw.licenses_other)))
-        .title(R.string.text_licenses_other)
-        .positiveText(R.string.ok)
-        .canceledOnTouchOutside(false)
-        .show()
-}
 
 private fun showFileProgressDialog(context: Context, observable: Observable<File>) {
     val dialog = ThemeColorMaterialDialogBuilder(context)
