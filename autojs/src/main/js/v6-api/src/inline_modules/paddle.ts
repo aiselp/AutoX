@@ -5,7 +5,7 @@ const paddle = {
         return paddleApi.initOcrWithConfig(config)
     },
     getOcrConfig: function() {
-        return paddleApi.getOcrConfig
+        return paddleApi.getOcrConfig()
     },
     release: function() {
         return paddleApi.release();
@@ -23,7 +23,7 @@ function initOcr(modelPath?: string | null, cpuThreadNum?: number | null): boole
 }
 
 function ocr(img: Autox.Image, path?: string): any[]
-function ocr(img: Autox.Image, cpuThreadNum: number, useSlim: boolean): any[]
+function ocr(img: Autox.Image, cpuThreadNum?: number, useSlim?: boolean): any[]
 function ocr() {
     if (!arguments[0]) return []
     let result
@@ -41,7 +41,7 @@ function ocr() {
 }
 
 function ocrText(img: Autox.Image): string[]
-function ocrText(img: Autox.Image, cpuThreadNum: number, useSlim: boolean): string[]
+function ocrText(img: Autox.Image, cpuThreadNum?: number, useSlim?: boolean): string[]
 function ocrText(image: Autox.Image) {
     if (!arguments[0]) return []
     let result: any[] = []

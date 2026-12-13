@@ -62,11 +62,21 @@ const automator = {
     gestureAsync: r.automator.gestureAsync.bind(r.automator, 0),
     swipe: r.automator.swipe.bind(r.automator),
 
-    gestures: function (...args: (number | [number, number])[]) {
+    gestures: function (
+        ...args: (
+            | [duration: number, ...points: [number, number][]]
+            | [delay: number, duration: number, ...points: [number, number][]]
+        )[]
+    ) {
         return r.automator.gestures(toStrokes([...args]));
     },
 
-    gesturesAsync: function (...args: (number | [number, number])[]) {
+    gesturesAsync: function (
+        ...args: (
+            | [duration: number, ...points: [number, number][]]
+            | [delay: number, duration: number, ...points: [number, number][]]
+        )[]
+    ) {
         r.automator.gesturesAsync(toStrokes([...args]));
     },
     scrollDown: function (a?: number) {
@@ -159,7 +169,7 @@ const flagsMap = {
     useShell: 4,
 };
 
-function auto(mode: "fast" | "normal") {
+function auto(mode?: "fast" | "normal") {
     if (mode) {
         auto.setMode(mode);
     }

@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material.icons.Icons
@@ -57,6 +58,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.aiselp.autojs.codeeditor.web.EditorAppManager
+import com.aiselp.autox.ui.material3.components.AlertDialog
+import com.aiselp.autox.ui.material3.components.DialogController
 import com.aiselp.autox.ui.material3.theme.AppTheme
 import com.stardust.autojs.core.console.ConsoleImpl
 import com.stardust.autojs.core.console.ConsoleView
@@ -76,6 +79,7 @@ class EditActivity : AppCompatActivity() {
     private lateinit var editorAppManager: EditorAppManager
     private val consoleImpl = ConsoleImpl(UiHandler(this))
     private var logDisposable: Disposable? = null
+    private val unsavedChangesDialog = DialogController()
     private val consoleView by lazy {
         ConsoleView(this).apply {
             findViewById<View>(R.id.input_container).visibility = View.GONE
@@ -89,33 +93,55 @@ class EditActivity : AppCompatActivity() {
         }
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val editorModel by viewModels<EditorModel>()
         editorAppManager = EditorAppManager(this, editorModel)
         editorAppManager.openedFile = intent.getStringExtra(EXTRA_PATH)
+        onBackPressedDispatcher.addCallback(this) {
+            if (editorAppManager.hasUnsavedChanges) {
+                unsavedChangesDialog.show()
+            } else {
+                finish()
+            }
+        }
 
         setContent {
             val rootView = LocalView.current
             LaunchedEffect(Unit) {
                 setKeyboardEvent(rootView)
+                editorAppManager.init()
             }
             AppTheme {
+                unsavedChangesDialog.AlertDialog(
+                    title = "未保存的更改",
+                    content = "内容已修改，确定要放弃更改并退出吗？",
+                    positiveText = "放弃并退出",
+                    onPositiveClick = {
+                        unsavedChangesDialog.dismiss()
+                        finish()
+                    },
+                    negativeText = "继续编辑",
+                    onNegativeClick = {
+                        unsavedChangesDialog.dismiss()
+                    }
+                )
                 editorAppManager.loadDialog.Dialog()
                 editorAppManager.assetDownloadDialog.Dialog()
-                Box(modifier = Modifier.fillMaxSize()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .systemBarsPadding()
+                        .imePadding()
+                ) {
                     AndroidView(
                         factory = { editorAppManager.webView },
-                        modifier = Modifier.fillMaxSize().systemBarsPadding()
+                        modifier = Modifier.fillMaxSize()
                     )
                     LogSheet()
                 }
             }
-        }
-
-        onBackPressedDispatcher.addCallback {
-            moveTaskToBack(false)
         }
     }
 
@@ -267,7 +293,13 @@ class EditActivity : AppCompatActivity() {
 
         fun rerun() {
             val file = lastScriptFile ?: return
+            runScript(file)
+        }
+
+        fun runScript(file: File) {
+            lastScriptFile = file
             running = true
+            showLog = true
             EngineController.runScript(file, listener)
         }
     }
@@ -277,7 +309,6 @@ class EditActivity : AppCompatActivity() {
         const val TAG = "EditActivity"
         fun editFile(context: Context, path: File) {
             val intent = Intent(context, EditActivity::class.java)
-                .setFlags(FLAG_ACTIVITY_NEW_TASK)
                 .putExtra(EXTRA_PATH, path.path)
             context.startActivity(intent)
         }

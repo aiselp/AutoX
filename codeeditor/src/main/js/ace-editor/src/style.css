@@ -1,0 +1,151 @@
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #20283a;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 7.5%;
+  background: #fff;
+  border-bottom: 1px solid #e8ebf2;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #222b3d;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf0ff;
+  color: #5366db;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.topbar-note {
+  color: #858da0;
+  font-size: 13px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: #6574d8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+h1 {
+  margin: 0;
+  color: #20283a;
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 650;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.description {
+  margin: 10px 0 0;
+  color: #7d8699;
+  font-size: 14px;
+}
+
+.language-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #7d8699;
+  font-size: 13px;
+}
+
+.language-picker select {
+  min-width: 140px;
+  padding: 9px 32px 9px 12px;
+  border: 1px solid #e0e4ed;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #30394c;
+  cursor: pointer;
+}
+
+.language-picker select:focus-visible {
+  border-color: #6979df;
+  box-shadow: 0 0 0 3px rgb(105 121 223 / 14%);
+}
+
+.hint {
+  margin: 16px 2px 0;
+  color: #9299a8;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    height: 58px;
+    padding: 0 20px;
+  }
+
+  .topbar-note {
+    display: none;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .description {
+    max-width: 300px;
+    line-height: 1.6;
+  }
+
+}

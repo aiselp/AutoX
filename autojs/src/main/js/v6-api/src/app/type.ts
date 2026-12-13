@@ -27,7 +27,7 @@ export interface AppIntentOptions {
     /** 意图的 Data，是一个 Uri 字符串，例如 "file:///sdcard/1.txt" */
     data?: string;
     /** 意图的类别 */
-    category?: string[];
+    category?: string | string[];
     /** 目标包名 */
     packageName?: string;
     /** 目标 Activity 或 Service 等组件的名称 */
@@ -35,7 +35,7 @@ export interface AppIntentOptions {
     /** 以键值对构成的这个 Intent 的 Extras(额外信息) */
     extras?: { [key: string]: any };
     /** intent 的标识，字符串数组，例如 ["activity_new_task", "grant_read_uri_permission"] */
-    flags?: string[];
+    flags?: (string | number)[];
     /** 是否以 root 权限启动、发送该 intent。使用该参数后，不能使用 context 相关方法 */
     root?: boolean;
 }
@@ -145,6 +145,7 @@ export interface AppModule {
      * @param options 选项
      */
     startActivity(options: AppIntentOptions): void;
+    startActivity(intent: android.Intent): void;
 
     /**
      * 根据选项，构造一个意图 Intent 对象。

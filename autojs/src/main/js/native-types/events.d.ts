@@ -11,7 +11,7 @@ namespace Autox {
         getMaxListeners(): number
     }
     interface Events extends EventEmitter {
-        emitter(thread: Thread): EventEmitter
+        emitter(thread?: Thread): EventEmitter
         observeKey(): void
         ensureHandler(): void
         ensureHandler(): void

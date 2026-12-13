@@ -1,0 +1,3475 @@
+[
+  {
+    "key": "base-app",
+    "label": "APP 应用",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "app.versionCode",
+        "insertText": "app.versionCode"
+      },
+      {
+        "key": "member-1",
+        "label": "app.versionName",
+        "insertText": "app.versionName"
+      },
+      {
+        "key": "member-2",
+        "label": "app.autojs.versionCode",
+        "insertText": "app.autojs.versionCode"
+      },
+      {
+        "key": "member-3",
+        "label": "app.autojs.versionName",
+        "insertText": "app.autojs.versionName"
+      },
+      {
+        "key": "member-4",
+        "label": "app.launchApp(appName)",
+        "insertText": "app.launchApp()"
+      },
+      {
+        "key": "member-5",
+        "label": "app.launch(packageName)",
+        "insertText": "app.launch()"
+      },
+      {
+        "key": "member-6",
+        "label": "app.launchPackage(packageName)",
+        "insertText": "app.launchPackage()"
+      },
+      {
+        "key": "member-7",
+        "label": "app.getPackageName(appName)",
+        "insertText": "app.getPackageName()"
+      },
+      {
+        "key": "member-8",
+        "label": "app.getAppName(packageName)",
+        "insertText": "app.getAppName()"
+      },
+      {
+        "key": "member-9",
+        "label": "app.openAppSetting(packageName)",
+        "insertText": "app.openAppSetting()"
+      },
+      {
+        "key": "member-10",
+        "label": "app.viewFile(path)",
+        "insertText": "app.viewFile()"
+      },
+      {
+        "key": "member-11",
+        "label": "app.editFile(path)",
+        "insertText": "app.editFile()"
+      },
+      {
+        "key": "member-12",
+        "label": "app.uninstall(packageName)",
+        "insertText": "app.uninstall()"
+      },
+      {
+        "key": "member-13",
+        "label": "app.openUrl(url)",
+        "insertText": "app.openUrl()"
+      },
+      {
+        "key": "member-14",
+        "label": "app.sendEmail(options)",
+        "insertText": "app.sendEmail()"
+      },
+      {
+        "key": "member-15",
+        "label": "app.startActivity(name)",
+        "insertText": "app.startActivity()"
+      },
+      {
+        "key": "member-16",
+        "label": "app.intent(options)",
+        "insertText": "app.intent()"
+      },
+      {
+        "key": "member-17",
+        "label": "app.startActivity(options)",
+        "insertText": "app.startActivity()"
+      },
+      {
+        "key": "member-18",
+        "label": "app.sendBroadcast(options)",
+        "insertText": "app.sendBroadcast()"
+      },
+      {
+        "key": "member-19",
+        "label": "app.startService(options)",
+        "insertText": "app.startService()"
+      },
+      {
+        "key": "member-20",
+        "label": "app.sendBroadcast(name)",
+        "insertText": "app.sendBroadcast()"
+      },
+      {
+        "key": "member-21",
+        "label": "app.intentToShell(options)",
+        "insertText": "app.intentToShell()"
+      },
+      {
+        "key": "member-22",
+        "label": "app.parseUri(uri)",
+        "insertText": "app.parseUri()"
+      },
+      {
+        "key": "member-23",
+        "label": "app.getUriForFile(path)",
+        "insertText": "app.getUriForFile()"
+      }
+    ]
+  },
+  {
+    "key": "base-console",
+    "label": "Console 控制台",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "console.show(autoHide)",
+        "insertText": "console.show()"
+      },
+      {
+        "key": "member-1",
+        "label": "console.hide()",
+        "insertText": "console.hide()"
+      },
+      {
+        "key": "member-2",
+        "label": "console.clear()",
+        "insertText": "console.clear()"
+      },
+      {
+        "key": "member-3",
+        "label": "console.log([data][, ...args])",
+        "insertText": "console.log()"
+      },
+      {
+        "key": "member-4",
+        "label": "console.verbose([data][, ...args])",
+        "insertText": "console.verbose()"
+      },
+      {
+        "key": "member-5",
+        "label": "console.info([data][, ...args])",
+        "insertText": "console.info()"
+      },
+      {
+        "key": "member-6",
+        "label": "console.warn([data][, ...args])",
+        "insertText": "console.warn()"
+      },
+      {
+        "key": "member-7",
+        "label": "console.error([data][, ...args])",
+        "insertText": "console.error()"
+      },
+      {
+        "key": "member-8",
+        "label": "console.assert(value, message)",
+        "insertText": "console.assert()"
+      },
+      {
+        "key": "member-9",
+        "label": "console.time([label])",
+        "insertText": "console.time()"
+      },
+      {
+        "key": "member-10",
+        "label": "console.timeEnd(label)",
+        "insertText": "console.timeEnd()"
+      },
+      {
+        "key": "member-11",
+        "label": "console.trace([data][, ...args])",
+        "insertText": "console.trace()"
+      },
+      {
+        "key": "member-12",
+        "label": "console.input(data[, ...args])",
+        "insertText": "console.input()"
+      },
+      {
+        "key": "member-13",
+        "label": "console.rawInput(data[, ...args])",
+        "insertText": "console.rawInput()"
+      },
+      {
+        "key": "member-14",
+        "label": "console.setSize(w, h)",
+        "insertText": "console.setSize()"
+      },
+      {
+        "key": "member-15",
+        "label": "console.setPosition(x, y)",
+        "insertText": "console.setPosition()"
+      },
+      {
+        "key": "member-16",
+        "label": "console.setGlobalLogConfig(config)",
+        "insertText": "console.setGlobalLogConfig()"
+      },
+      {
+        "key": "member-17",
+        "label": "print(text)",
+        "insertText": "print()"
+      },
+      {
+        "key": "member-18",
+        "label": "console.setTitle(title,color,size)",
+        "insertText": "console.setTitle()"
+      },
+      {
+        "key": "member-19",
+        "label": "console.setLogSize(size)",
+        "insertText": "console.setLogSize()"
+      },
+      {
+        "key": "member-20",
+        "label": "console.setCanInput(can)",
+        "insertText": "console.setCanInput()"
+      },
+      {
+        "key": "member-21",
+        "label": "console.setBackgroud(color)",
+        "insertText": "console.setBackgroud()"
+      },
+      {
+        "key": "member-22",
+        "label": "console.setMaxLines(maxLines);",
+        "insertText": "console.setMaxLines()"
+      },
+      {
+        "key": "member-23",
+        "label": "console.setBackground()",
+        "insertText": "console.setBackground()"
+      },
+      {
+        "key": "member-24",
+        "label": "console.emitter",
+        "insertText": "console.emitter"
+      },
+      {
+        "key": "member-25",
+        "label": "console.globalEmitter",
+        "insertText": "console.globalEmitter"
+      }
+    ]
+  },
+  {
+    "key": "base-coordinatesBasedAutomation",
+    "label": "基于坐标的触摸模拟",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "setScreenMetrics(width, height)",
+        "insertText": "setScreenMetrics()"
+      },
+      {
+        "key": "member-1",
+        "label": "click(x, y)",
+        "insertText": "click()"
+      },
+      {
+        "key": "member-2",
+        "label": "longClick(x, y)",
+        "insertText": "longClick()"
+      },
+      {
+        "key": "member-3",
+        "label": "press(x, y, duration)",
+        "insertText": "press()"
+      },
+      {
+        "key": "member-4",
+        "label": "swipe(x1, y1, x2, y2, duration)",
+        "insertText": "swipe()"
+      },
+      {
+        "key": "member-5",
+        "label": "gesture(duration, [x1, y1], [x2, y2], ...)",
+        "insertText": "gesture()"
+      },
+      {
+        "key": "member-6",
+        "label": "gestures([delay1, duration1, [x1, y1], [x2, y2], ...], [delay2, duration2, [x3, y3], [x4, y4], ...], ...)",
+        "insertText": "gestures()"
+      },
+      {
+        "key": "member-7",
+        "label": "RootAutomator.tap(x, y[, id])",
+        "insertText": "RootAutomator.tap()"
+      },
+      {
+        "key": "member-8",
+        "label": "RootAutomator.swipe(x1, x2, y1, y2[, duration, id])",
+        "insertText": "RootAutomator.swipe()"
+      },
+      {
+        "key": "member-9",
+        "label": "RootAutomator.press(x, y, duration[, id])",
+        "insertText": "RootAutomator.press()"
+      },
+      {
+        "key": "member-10",
+        "label": "RootAutomator.longPress(x, y[, id])",
+        "insertText": "RootAutomator.longPress()"
+      },
+      {
+        "key": "member-11",
+        "label": "RootAutomator.touchDown(x, y[, id])",
+        "insertText": "RootAutomator.touchDown()"
+      },
+      {
+        "key": "member-12",
+        "label": "RootAutomator.touchMove(x, y[, id])",
+        "insertText": "RootAutomator.touchMove()"
+      },
+      {
+        "key": "member-13",
+        "label": "RootAutomator.touchUp([id])",
+        "insertText": "RootAutomator.touchUp()"
+      },
+      {
+        "key": "member-14",
+        "label": "Tap(x, y)",
+        "insertText": "Tap()"
+      },
+      {
+        "key": "member-15",
+        "label": "Swipe(x1, y1, x2, y2, [duration])",
+        "insertText": "Swipe()"
+      }
+    ]
+  },
+  {
+    "key": "base-device",
+    "label": "Device 设备",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "device.width",
+        "insertText": "device.width"
+      },
+      {
+        "key": "member-1",
+        "label": "device.height",
+        "insertText": "device.height"
+      },
+      {
+        "key": "member-2",
+        "label": "device.buildId",
+        "insertText": "device.buildId"
+      },
+      {
+        "key": "member-3",
+        "label": "device.broad",
+        "insertText": "device.broad"
+      },
+      {
+        "key": "member-4",
+        "label": "device.brand",
+        "insertText": "device.brand"
+      },
+      {
+        "key": "member-5",
+        "label": "device.device",
+        "insertText": "device.device"
+      },
+      {
+        "key": "member-6",
+        "label": "device.model",
+        "insertText": "device.model"
+      },
+      {
+        "key": "member-7",
+        "label": "device.product",
+        "insertText": "device.product"
+      },
+      {
+        "key": "member-8",
+        "label": "device.bootloader",
+        "insertText": "device.bootloader"
+      },
+      {
+        "key": "member-9",
+        "label": "device.hardware",
+        "insertText": "device.hardware"
+      },
+      {
+        "key": "member-10",
+        "label": "device.fingerprint",
+        "insertText": "device.fingerprint"
+      },
+      {
+        "key": "member-11",
+        "label": "device.serial",
+        "insertText": "device.serial"
+      },
+      {
+        "key": "member-12",
+        "label": "device.sdkInt",
+        "insertText": "device.sdkInt"
+      },
+      {
+        "key": "member-13",
+        "label": "device.incremental",
+        "insertText": "device.incremental"
+      },
+      {
+        "key": "member-14",
+        "label": "device.release",
+        "insertText": "device.release"
+      },
+      {
+        "key": "member-15",
+        "label": "device.baseOS",
+        "insertText": "device.baseOS"
+      },
+      {
+        "key": "member-16",
+        "label": "device.securityPatch",
+        "insertText": "device.securityPatch"
+      },
+      {
+        "key": "member-17",
+        "label": "device.codename",
+        "insertText": "device.codename"
+      },
+      {
+        "key": "member-18",
+        "label": "device.getIMEI()",
+        "insertText": "device.getIMEI()"
+      },
+      {
+        "key": "member-19",
+        "label": "device.getAndroidId()",
+        "insertText": "device.getAndroidId()"
+      },
+      {
+        "key": "member-20",
+        "label": "device.getMacAddress()",
+        "insertText": "device.getMacAddress()"
+      },
+      {
+        "key": "member-21",
+        "label": "device.getBrightness()",
+        "insertText": "device.getBrightness()"
+      },
+      {
+        "key": "member-22",
+        "label": "device.getBrightnessMode()",
+        "insertText": "device.getBrightnessMode()"
+      },
+      {
+        "key": "member-23",
+        "label": "device.setBrightness(b)",
+        "insertText": "device.setBrightness()"
+      },
+      {
+        "key": "member-24",
+        "label": "device.setBrightnessMode(mode)",
+        "insertText": "device.setBrightnessMode()"
+      },
+      {
+        "key": "member-25",
+        "label": "device.getMusicVolume()",
+        "insertText": "device.getMusicVolume()"
+      },
+      {
+        "key": "member-26",
+        "label": "device.getNotificationVolume()",
+        "insertText": "device.getNotificationVolume()"
+      },
+      {
+        "key": "member-27",
+        "label": "device.getAlarmVolume()",
+        "insertText": "device.getAlarmVolume()"
+      },
+      {
+        "key": "member-28",
+        "label": "device.getMusicMaxVolume()",
+        "insertText": "device.getMusicMaxVolume()"
+      },
+      {
+        "key": "member-29",
+        "label": "device.getNotificationMaxVolume()",
+        "insertText": "device.getNotificationMaxVolume()"
+      },
+      {
+        "key": "member-30",
+        "label": "device.getAlarmMaxVolume()",
+        "insertText": "device.getAlarmMaxVolume()"
+      },
+      {
+        "key": "member-31",
+        "label": "device.setMusicVolume(volume)",
+        "insertText": "device.setMusicVolume()"
+      },
+      {
+        "key": "member-32",
+        "label": "device.setNotificationVolume(volume)",
+        "insertText": "device.setNotificationVolume()"
+      },
+      {
+        "key": "member-33",
+        "label": "device.setAlarmVolume(volume)",
+        "insertText": "device.setAlarmVolume()"
+      },
+      {
+        "key": "member-34",
+        "label": "device.getBattery()",
+        "insertText": "device.getBattery()"
+      },
+      {
+        "key": "member-35",
+        "label": "device.isCharging()",
+        "insertText": "device.isCharging()"
+      },
+      {
+        "key": "member-36",
+        "label": "device.getTotalMem()",
+        "insertText": "device.getTotalMem()"
+      },
+      {
+        "key": "member-37",
+        "label": "device.getAvailMem()",
+        "insertText": "device.getAvailMem()"
+      },
+      {
+        "key": "member-38",
+        "label": "device.isScreenOn()",
+        "insertText": "device.isScreenOn()"
+      },
+      {
+        "key": "member-39",
+        "label": "device.wakeUp()",
+        "insertText": "device.wakeUp()"
+      },
+      {
+        "key": "member-40",
+        "label": "device.wakeUpIfNeeded()",
+        "insertText": "device.wakeUpIfNeeded()"
+      },
+      {
+        "key": "member-41",
+        "label": "device.keepScreenOn([timeout])",
+        "insertText": "device.keepScreenOn()"
+      },
+      {
+        "key": "member-42",
+        "label": "device.keepScreenDim([timeout])",
+        "insertText": "device.keepScreenDim()"
+      },
+      {
+        "key": "member-43",
+        "label": "device.cancelKeepingAwake()",
+        "insertText": "device.cancelKeepingAwake()"
+      },
+      {
+        "key": "member-44",
+        "label": "device.vibrate(millis)",
+        "insertText": "device.vibrate()"
+      },
+      {
+        "key": "member-45",
+        "label": "device.cancelVibration()",
+        "insertText": "device.cancelVibration()"
+      },
+      {
+        "key": "member-46",
+        "label": "device.checkDeviceHasNavigationBar()",
+        "insertText": "device.checkDeviceHasNavigationBar()"
+      },
+      {
+        "key": "member-47",
+        "label": "device.getVirtualBarHeigh();",
+        "insertText": "device.getVirtualBarHeigh()"
+      },
+      {
+        "key": "member-48",
+        "label": "device.getRotation();",
+        "insertText": "device.getRotation()"
+      }
+    ]
+  },
+  {
+    "key": "base-dialogs",
+    "label": "Dialogs 对话框",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "dialogs.alert(title[, content, callback])",
+        "insertText": "dialogs.alert()"
+      },
+      {
+        "key": "member-1",
+        "label": "dialogs.confirm(title[, content, callback])",
+        "insertText": "dialogs.confirm()"
+      },
+      {
+        "key": "member-2",
+        "label": "dialogs.rawInput(title[, prefill, callback])",
+        "insertText": "dialogs.rawInput()"
+      },
+      {
+        "key": "member-3",
+        "label": "dialogs.input(title[, prefill, callback])",
+        "insertText": "dialogs.input()"
+      },
+      {
+        "key": "member-4",
+        "label": "dialogs.prompt(title[, prefill, callback])",
+        "insertText": "dialogs.prompt()"
+      },
+      {
+        "key": "member-5",
+        "label": "dialogs.select(title, items, callback)",
+        "insertText": "dialogs.select()"
+      },
+      {
+        "key": "member-6",
+        "label": "dialogs.singleChoice(title, items[, index, callback])",
+        "insertText": "dialogs.singleChoice()"
+      },
+      {
+        "key": "member-7",
+        "label": "dialogs.multiChoice(title, items[, indices, callback])",
+        "insertText": "dialogs.multiChoice()"
+      },
+      {
+        "key": "member-8",
+        "label": "dialogs.build(properties)",
+        "insertText": "dialogs.build()"
+      },
+      {
+        "key": "member-9",
+        "label": "dialog.getProgress()",
+        "insertText": "dialog.getProgress()"
+      },
+      {
+        "key": "member-10",
+        "label": "dialog.getMaxProgress()",
+        "insertText": "dialog.getMaxProgress()"
+      },
+      {
+        "key": "member-11",
+        "label": "dialog.getActionButton(action)",
+        "insertText": "dialog.getActionButton()"
+      }
+    ]
+  },
+  {
+    "key": "base-files",
+    "label": "Files 文件系统",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "files.isFile(path)",
+        "insertText": "files.isFile()"
+      },
+      {
+        "key": "member-1",
+        "label": "files.isDir(path)",
+        "insertText": "files.isDir()"
+      },
+      {
+        "key": "member-2",
+        "label": "files.isEmptyDir(path)",
+        "insertText": "files.isEmptyDir()"
+      },
+      {
+        "key": "member-3",
+        "label": "files.join(parent, child)",
+        "insertText": "files.join()"
+      },
+      {
+        "key": "member-4",
+        "label": "files.create(path)",
+        "insertText": "files.create()"
+      },
+      {
+        "key": "member-5",
+        "label": "files.createWithDirs(path)",
+        "insertText": "files.createWithDirs()"
+      },
+      {
+        "key": "member-6",
+        "label": "files.exists(path)",
+        "insertText": "files.exists()"
+      },
+      {
+        "key": "member-7",
+        "label": "files.ensureDir(path)",
+        "insertText": "files.ensureDir()"
+      },
+      {
+        "key": "member-8",
+        "label": "files.read(path[, encoding = \"utf-8\"])",
+        "insertText": "files.read()"
+      },
+      {
+        "key": "member-9",
+        "label": "files.readBytes(path)",
+        "insertText": "files.readBytes()"
+      },
+      {
+        "key": "member-10",
+        "label": "files.write(path, text[, encoding = \"utf-8\"])",
+        "insertText": "files.write()"
+      },
+      {
+        "key": "member-11",
+        "label": "files.writeBytes(path, bytes)",
+        "insertText": "files.writeBytes()"
+      },
+      {
+        "key": "member-12",
+        "label": "files.append(path, text[, encoding = 'utf-8'])",
+        "insertText": "files.append()"
+      },
+      {
+        "key": "member-13",
+        "label": "files.appendBytes(path, text[, encoding = 'utf-8'])",
+        "insertText": "files.appendBytes()"
+      },
+      {
+        "key": "member-14",
+        "label": "files.copy(fromPath, toPath)",
+        "insertText": "files.copy()"
+      },
+      {
+        "key": "member-15",
+        "label": "files.move(fromPath, toPath)",
+        "insertText": "files.move()"
+      },
+      {
+        "key": "member-16",
+        "label": "files.rename(path, newName)",
+        "insertText": "files.rename()"
+      },
+      {
+        "key": "member-17",
+        "label": "files.renameWithoutExtension(path, newName)",
+        "insertText": "files.renameWithoutExtension()"
+      },
+      {
+        "key": "member-18",
+        "label": "files.getName(path)",
+        "insertText": "files.getName()"
+      },
+      {
+        "key": "member-19",
+        "label": "files.getNameWithoutExtension(path)",
+        "insertText": "files.getNameWithoutExtension()"
+      },
+      {
+        "key": "member-20",
+        "label": "files.getExtension(path)",
+        "insertText": "files.getExtension()"
+      },
+      {
+        "key": "member-21",
+        "label": "files.remove(path)",
+        "insertText": "files.remove()"
+      },
+      {
+        "key": "member-22",
+        "label": "files.removeDir(path)",
+        "insertText": "files.removeDir()"
+      },
+      {
+        "key": "member-23",
+        "label": "files.getSdcardPath()",
+        "insertText": "files.getSdcardPath()"
+      },
+      {
+        "key": "member-24",
+        "label": "files.cwd()",
+        "insertText": "files.cwd()"
+      },
+      {
+        "key": "member-25",
+        "label": "files.path(relativePath)",
+        "insertText": "files.path()"
+      },
+      {
+        "key": "member-26",
+        "label": "files.listDir(path[, filter])",
+        "insertText": "files.listDir()"
+      },
+      {
+        "key": "member-27",
+        "label": "open(path[, mode = \"r\", encoding = \"utf-8\", bufferSize = 8192])",
+        "insertText": "open()"
+      },
+      {
+        "key": "member-28",
+        "label": "ReadableTextFile.read()",
+        "insertText": "ReadableTextFile.read()"
+      },
+      {
+        "key": "member-29",
+        "label": "ReadableTextFile.read(maxCount)",
+        "insertText": "ReadableTextFile.read()"
+      },
+      {
+        "key": "member-30",
+        "label": "ReadableTextFile.readline()",
+        "insertText": "ReadableTextFile.readline()"
+      },
+      {
+        "key": "member-31",
+        "label": "ReadableTextFile.readlines()",
+        "insertText": "ReadableTextFile.readlines()"
+      },
+      {
+        "key": "member-32",
+        "label": "close()",
+        "insertText": "close()"
+      },
+      {
+        "key": "member-33",
+        "label": "PWritableTextFile.write(text)",
+        "insertText": "PWritableTextFile.write()"
+      },
+      {
+        "key": "member-34",
+        "label": "PWritableTextFile.writeline(line)",
+        "insertText": "PWritableTextFile.writeline()"
+      },
+      {
+        "key": "member-35",
+        "label": "PWritableTextFile.writelines(lines)",
+        "insertText": "PWritableTextFile.writelines()"
+      },
+      {
+        "key": "member-36",
+        "label": "PWritableTextFile.flush()",
+        "insertText": "PWritableTextFile.flush()"
+      },
+      {
+        "key": "member-37",
+        "label": "PWritableTextFile.close()",
+        "insertText": "PWritableTextFile.close()"
+      }
+    ]
+  },
+  {
+    "key": "base-globals",
+    "label": "全局变量与函数",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "sleep(n)",
+        "insertText": "sleep()"
+      },
+      {
+        "key": "member-1",
+        "label": "currentPackage()",
+        "insertText": "currentPackage()"
+      },
+      {
+        "key": "member-2",
+        "label": "currentActivity()",
+        "insertText": "currentActivity()"
+      },
+      {
+        "key": "member-3",
+        "label": "setClip(text)",
+        "insertText": "setClip()"
+      },
+      {
+        "key": "member-4",
+        "label": "getClip()",
+        "insertText": "getClip()"
+      },
+      {
+        "key": "member-5",
+        "label": "toast(message)",
+        "insertText": "toast()"
+      },
+      {
+        "key": "member-6",
+        "label": "toastLog(message)",
+        "insertText": "toastLog()"
+      },
+      {
+        "key": "member-7",
+        "label": "waitForActivity(activity[, period = 200])",
+        "insertText": "waitForActivity()"
+      },
+      {
+        "key": "member-8",
+        "label": "waitForPackage(package[, period = 200])",
+        "insertText": "waitForPackage()"
+      },
+      {
+        "key": "member-9",
+        "label": "exit()",
+        "insertText": "exit()"
+      },
+      {
+        "key": "member-10",
+        "label": "random(min, max)",
+        "insertText": "random()"
+      },
+      {
+        "key": "member-11",
+        "label": "random()",
+        "insertText": "random()"
+      },
+      {
+        "key": "member-12",
+        "label": "requiresApi(api)",
+        "insertText": "requiresApi()"
+      },
+      {
+        "key": "member-13",
+        "label": "requiresAutojsVersion(version)",
+        "insertText": "requiresAutojsVersion()"
+      },
+      {
+        "key": "member-14",
+        "label": "runtime.requestPermissions(permissions)",
+        "insertText": "runtime.requestPermissions()"
+      },
+      {
+        "key": "member-15",
+        "label": "runtime.loadJar(path)",
+        "insertText": "runtime.loadJar()"
+      },
+      {
+        "key": "member-16",
+        "label": "runtime.loadDex(path)",
+        "insertText": "runtime.loadDex()"
+      }
+    ]
+  },
+  {
+    "key": "base-http",
+    "label": "HTTP 网络请求",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "http.get(url[, options, callback])",
+        "insertText": "http.get()"
+      },
+      {
+        "key": "member-1",
+        "label": "http.post(url, data[, options, callback])",
+        "insertText": "http.post()"
+      },
+      {
+        "key": "member-2",
+        "label": "http.postJson(url[, data, options, callback])",
+        "insertText": "http.postJson()"
+      },
+      {
+        "key": "member-3",
+        "label": "http.postMultipart(url, files[, options, callback])",
+        "insertText": "http.postMultipart()"
+      },
+      {
+        "key": "member-4",
+        "label": "http.request(url[, options, callback])",
+        "insertText": "http.request()"
+      },
+      {
+        "key": "member-5",
+        "label": "http.setTimeout(timeout)",
+        "insertText": "http.setTimeout()"
+      },
+      {
+        "key": "member-6",
+        "label": "Response.statusCode",
+        "insertText": "Response.statusCode"
+      },
+      {
+        "key": "member-7",
+        "label": "Response.statusMessage",
+        "insertText": "Response.statusMessage"
+      },
+      {
+        "key": "member-8",
+        "label": "Response.headers",
+        "insertText": "Response.headers"
+      },
+      {
+        "key": "member-9",
+        "label": "Response.body",
+        "insertText": "Response.body"
+      },
+      {
+        "key": "member-10",
+        "label": "Response.request",
+        "insertText": "Response.request"
+      },
+      {
+        "key": "member-11",
+        "label": "Response.url",
+        "insertText": "Response.url"
+      },
+      {
+        "key": "member-12",
+        "label": "Response.method",
+        "insertText": "Response.method"
+      }
+    ]
+  },
+  {
+    "key": "base-keys",
+    "label": "Keys 按键模拟",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "back()",
+        "insertText": "back()"
+      },
+      {
+        "key": "member-1",
+        "label": "home()",
+        "insertText": "home()"
+      },
+      {
+        "key": "member-2",
+        "label": "powerDialog()",
+        "insertText": "powerDialog()"
+      },
+      {
+        "key": "member-3",
+        "label": "notifications()",
+        "insertText": "notifications()"
+      },
+      {
+        "key": "member-4",
+        "label": "quickSettings()",
+        "insertText": "quickSettings()"
+      },
+      {
+        "key": "member-5",
+        "label": "recents()",
+        "insertText": "recents()"
+      },
+      {
+        "key": "member-6",
+        "label": "splitScreen()",
+        "insertText": "splitScreen()"
+      },
+      {
+        "key": "member-7",
+        "label": "takeScreenshot()",
+        "insertText": "takeScreenshot()"
+      },
+      {
+        "key": "member-8",
+        "label": "lockScreen()",
+        "insertText": "lockScreen()"
+      },
+      {
+        "key": "member-9",
+        "label": "dismissNotificationShade()",
+        "insertText": "dismissNotificationShade()"
+      },
+      {
+        "key": "member-10",
+        "label": "keyCodeHeadsetHook()",
+        "insertText": "keyCodeHeadsetHook()"
+      },
+      {
+        "key": "member-11",
+        "label": "accessibilityShortcut()",
+        "insertText": "accessibilityShortcut()"
+      },
+      {
+        "key": "member-12",
+        "label": "accessibilityButtonChooser()",
+        "insertText": "accessibilityButtonChooser()"
+      },
+      {
+        "key": "member-13",
+        "label": "accessibilityButton()",
+        "insertText": "accessibilityButton()"
+      },
+      {
+        "key": "member-14",
+        "label": "accessibilityAllApps()",
+        "insertText": "accessibilityAllApps()"
+      },
+      {
+        "key": "member-15",
+        "label": "Home()",
+        "insertText": "Home()"
+      },
+      {
+        "key": "member-16",
+        "label": "Back()",
+        "insertText": "Back()"
+      },
+      {
+        "key": "member-17",
+        "label": "Power()",
+        "insertText": "Power()"
+      },
+      {
+        "key": "member-18",
+        "label": "Menu()",
+        "insertText": "Menu()"
+      },
+      {
+        "key": "member-19",
+        "label": "VolumeUp()",
+        "insertText": "VolumeUp()"
+      },
+      {
+        "key": "member-20",
+        "label": "VolumeDown()",
+        "insertText": "VolumeDown()"
+      },
+      {
+        "key": "member-21",
+        "label": "Camera()",
+        "insertText": "Camera()"
+      },
+      {
+        "key": "member-22",
+        "label": "Up()",
+        "insertText": "Up()"
+      },
+      {
+        "key": "member-23",
+        "label": "Down()",
+        "insertText": "Down()"
+      },
+      {
+        "key": "member-24",
+        "label": "Left()",
+        "insertText": "Left()"
+      },
+      {
+        "key": "member-25",
+        "label": "Right()",
+        "insertText": "Right()"
+      },
+      {
+        "key": "member-26",
+        "label": "OK()",
+        "insertText": "OK()"
+      },
+      {
+        "key": "member-27",
+        "label": "Text(text)",
+        "insertText": "Text()"
+      },
+      {
+        "key": "member-28",
+        "label": "KeyCode(code)",
+        "insertText": "KeyCode()"
+      }
+    ]
+  },
+  {
+    "key": "base-mqtt",
+    "label": "MQTT",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "new MqttAndroidClient(context, serverURI, clientId)",
+        "insertText": "new MqttAndroidClient()"
+      },
+      {
+        "key": "member-1",
+        "label": "client.connect(options, userContext, listener)",
+        "insertText": "client.connect()"
+      },
+      {
+        "key": "member-2",
+        "label": "client.subscribe(topic, qos, userContext, listener)",
+        "insertText": "client.subscribe()"
+      },
+      {
+        "key": "member-3",
+        "label": "client.publish(topic, payload, qos, retained)",
+        "insertText": "client.publish()"
+      },
+      {
+        "key": "member-4",
+        "label": "client.setCallback(callback)",
+        "insertText": "client.setCallback()"
+      },
+      {
+        "key": "member-5",
+        "label": "client.close()",
+        "insertText": "client.close()"
+      },
+      {
+        "key": "member-6",
+        "label": "client.disconnect()",
+        "insertText": "client.disconnect()"
+      }
+    ]
+  },
+  {
+    "key": "base-storages",
+    "label": "Storages 本地储存",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "storages.create(name)",
+        "insertText": "storages.create()"
+      },
+      {
+        "key": "member-1",
+        "label": "storages.remove(name)",
+        "insertText": "storages.remove()"
+      },
+      {
+        "key": "member-2",
+        "label": "Storage.get(key[, defaultValue])",
+        "insertText": "Storage.get()"
+      },
+      {
+        "key": "member-3",
+        "label": "Storage.put(key, value)",
+        "insertText": "Storage.put()"
+      },
+      {
+        "key": "member-4",
+        "label": "Storage.remove(key)",
+        "insertText": "Storage.remove()"
+      },
+      {
+        "key": "member-5",
+        "label": "Storage.contains(key)",
+        "insertText": "Storage.contains()"
+      },
+      {
+        "key": "member-6",
+        "label": "Storage.clear()",
+        "insertText": "Storage.clear()"
+      }
+    ]
+  },
+  {
+    "key": "base-timers",
+    "label": "Timers 定时器",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "setInterval(callback, delay[, ...args])",
+        "insertText": "setInterval()"
+      },
+      {
+        "key": "member-1",
+        "label": "setTimeout(callback, delay[, ...args])",
+        "insertText": "setTimeout()"
+      },
+      {
+        "key": "member-2",
+        "label": "setImmediate(callback[, ...args])",
+        "insertText": "setImmediate()"
+      },
+      {
+        "key": "member-3",
+        "label": "clearInterval(id)",
+        "insertText": "clearInterval()"
+      },
+      {
+        "key": "member-4",
+        "label": "clearTimeout(id)",
+        "insertText": "clearTimeout()"
+      },
+      {
+        "key": "member-5",
+        "label": "clearImmediate(id)",
+        "insertText": "clearImmediate()"
+      }
+    ]
+  },
+  {
+    "key": "base-ui",
+    "label": "UI 用户界面",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "ui.layout(xml)",
+        "insertText": "ui.layout()"
+      },
+      {
+        "key": "member-1",
+        "label": "ui.inflate(xml[, parent = null, attachToParent = false])",
+        "insertText": "ui.inflate()"
+      },
+      {
+        "key": "member-2",
+        "label": "ui.findView(id)",
+        "insertText": "ui.findView()"
+      },
+      {
+        "key": "member-3",
+        "label": "ui.finish()",
+        "insertText": "ui.finish()"
+      },
+      {
+        "key": "member-4",
+        "label": "ui.setContentView(view)",
+        "insertText": "ui.setContentView()"
+      },
+      {
+        "key": "member-5",
+        "label": "ui.run(callback)",
+        "insertText": "ui.run()"
+      },
+      {
+        "key": "member-6",
+        "label": "ui.post(callback[, daley])",
+        "insertText": "ui.post()"
+      },
+      {
+        "key": "member-7",
+        "label": "ui.statusBarColor(color)",
+        "insertText": "ui.statusBarColor()"
+      },
+      {
+        "key": "member-8",
+        "label": "ui.showPopupMenu(view, menu)",
+        "insertText": "ui.showPopupMenu()"
+      }
+    ]
+  },
+  {
+    "key": "base-websocket",
+    "label": "websocket",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "new OkHttpClient.Builder()",
+        "insertText": "new OkHttpClient.Builder()"
+      },
+      {
+        "key": "member-1",
+        "label": "new Request.Builder()",
+        "insertText": "new Request.Builder()"
+      },
+      {
+        "key": "member-2",
+        "label": "client.newWebSocket(request, listener)",
+        "insertText": "client.newWebSocket()"
+      },
+      {
+        "key": "member-3",
+        "label": "webSocket.send(message)",
+        "insertText": "webSocket.send()"
+      },
+      {
+        "key": "member-4",
+        "label": "webSocket.close(code, reason)",
+        "insertText": "webSocket.close()"
+      },
+      {
+        "key": "member-5",
+        "label": "client.dispatcher().cancelAll()",
+        "insertText": "client.dispatcher().cancelAll()"
+      }
+    ]
+  },
+  {
+    "key": "base-widgetsBasedAutomation",
+    "label": "基于控件的操作",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "auto([mode])",
+        "insertText": "auto()"
+      },
+      {
+        "key": "member-1",
+        "label": "auto.waitFor()",
+        "insertText": "auto.waitFor()"
+      },
+      {
+        "key": "member-2",
+        "label": "auto.setMode(mode)",
+        "insertText": "auto.setMode()"
+      },
+      {
+        "key": "member-3",
+        "label": "auto.takeScreenshot()",
+        "insertText": "auto.takeScreenshot()"
+      },
+      {
+        "key": "member-4",
+        "label": "auto.takeScreenshotAsync(callback)",
+        "insertText": "auto.takeScreenshotAsync()"
+      },
+      {
+        "key": "member-5",
+        "label": "click(text[, i])",
+        "insertText": "click()"
+      },
+      {
+        "key": "member-6",
+        "label": "click(left, top, bottom, right)",
+        "insertText": "click()"
+      },
+      {
+        "key": "member-7",
+        "label": "longClick(text[, i]))",
+        "insertText": "longClick()"
+      },
+      {
+        "key": "member-8",
+        "label": "scrollUp([i])",
+        "insertText": "scrollUp()"
+      },
+      {
+        "key": "member-9",
+        "label": "scrollDown([i])",
+        "insertText": "scrollDown()"
+      },
+      {
+        "key": "member-10",
+        "label": "setText([i, ]text)",
+        "insertText": "setText()"
+      },
+      {
+        "key": "member-11",
+        "label": "input([i, ]text)",
+        "insertText": "input()"
+      },
+      {
+        "key": "member-12",
+        "label": "selector()",
+        "insertText": "selector()"
+      },
+      {
+        "key": "member-13",
+        "label": "UiSelector.text(str)",
+        "insertText": "UiSelector.text()"
+      },
+      {
+        "key": "member-14",
+        "label": "UiSelector.textContains(str)",
+        "insertText": "UiSelector.textContains()"
+      },
+      {
+        "key": "member-15",
+        "label": "UiSelector.textStartsWith(prefix)",
+        "insertText": "UiSelector.textStartsWith()"
+      },
+      {
+        "key": "member-16",
+        "label": "UiSelector.textEndsWith(suffix)",
+        "insertText": "UiSelector.textEndsWith()"
+      },
+      {
+        "key": "member-17",
+        "label": "UiSelector.textMatches(reg)",
+        "insertText": "UiSelector.textMatches()"
+      },
+      {
+        "key": "member-18",
+        "label": "UiSelector.desc(str)",
+        "insertText": "UiSelector.desc()"
+      },
+      {
+        "key": "member-19",
+        "label": "UiSelector.descContains(str)",
+        "insertText": "UiSelector.descContains()"
+      },
+      {
+        "key": "member-20",
+        "label": "UiSelector.descStartsWith(prefix)",
+        "insertText": "UiSelector.descStartsWith()"
+      },
+      {
+        "key": "member-21",
+        "label": "UiSelector.descEndsWith(suffix)",
+        "insertText": "UiSelector.descEndsWith()"
+      },
+      {
+        "key": "member-22",
+        "label": "UiSelector.descMatches(reg)",
+        "insertText": "UiSelector.descMatches()"
+      },
+      {
+        "key": "member-23",
+        "label": "UiSelector.id(resId)",
+        "insertText": "UiSelector.id()"
+      },
+      {
+        "key": "member-24",
+        "label": "UiSelector.idContains(str)",
+        "insertText": "UiSelector.idContains()"
+      },
+      {
+        "key": "member-25",
+        "label": "UiSelector.idStartsWith(prefix)",
+        "insertText": "UiSelector.idStartsWith()"
+      },
+      {
+        "key": "member-26",
+        "label": "UiSelector.idEndsWith(suffix)",
+        "insertText": "UiSelector.idEndsWith()"
+      },
+      {
+        "key": "member-27",
+        "label": "UiSelector.idMatches(reg)",
+        "insertText": "UiSelector.idMatches()"
+      },
+      {
+        "key": "member-28",
+        "label": "UiSelector.className(str)",
+        "insertText": "UiSelector.className()"
+      },
+      {
+        "key": "member-29",
+        "label": "UiSelector.classNameContains(str)",
+        "insertText": "UiSelector.classNameContains()"
+      },
+      {
+        "key": "member-30",
+        "label": "UiSelector.classNameStartsWith(prefix)",
+        "insertText": "UiSelector.classNameStartsWith()"
+      },
+      {
+        "key": "member-31",
+        "label": "UiSelector.classNameEndsWith(suffix)",
+        "insertText": "UiSelector.classNameEndsWith()"
+      },
+      {
+        "key": "member-32",
+        "label": "UiSelector.classNameMatches(reg)",
+        "insertText": "UiSelector.classNameMatches()"
+      },
+      {
+        "key": "member-33",
+        "label": "UiSelector.packageName(str)",
+        "insertText": "UiSelector.packageName()"
+      },
+      {
+        "key": "member-34",
+        "label": "UiSelector.packageNameContains(str)",
+        "insertText": "UiSelector.packageNameContains()"
+      },
+      {
+        "key": "member-35",
+        "label": "UiSelector.packageNameStartsWith(prefix)",
+        "insertText": "UiSelector.packageNameStartsWith()"
+      },
+      {
+        "key": "member-36",
+        "label": "UiSelector.packageNameEndsWith(suffix)",
+        "insertText": "UiSelector.packageNameEndsWith()"
+      },
+      {
+        "key": "member-37",
+        "label": "UiSelector.packageNameMatches(reg)",
+        "insertText": "UiSelector.packageNameMatches()"
+      },
+      {
+        "key": "member-38",
+        "label": "UiSelector.bounds(left, top, right, buttom)",
+        "insertText": "UiSelector.bounds()"
+      },
+      {
+        "key": "member-39",
+        "label": "UiSelector.boundsInside(left, top, right, buttom)",
+        "insertText": "UiSelector.boundsInside()"
+      },
+      {
+        "key": "member-40",
+        "label": "UiSelector.boundsContains(left, top, right, buttom)",
+        "insertText": "UiSelector.boundsContains()"
+      },
+      {
+        "key": "member-41",
+        "label": "UiSelector.drawingOrder(order)",
+        "insertText": "UiSelector.drawingOrder()"
+      },
+      {
+        "key": "member-42",
+        "label": "UiSelector.clickable([b = true])",
+        "insertText": "UiSelector.clickable()"
+      },
+      {
+        "key": "member-43",
+        "label": "UiSelector.longClickable([b = true])",
+        "insertText": "UiSelector.longClickable()"
+      },
+      {
+        "key": "member-44",
+        "label": "UiSelector.checkable([b = true])",
+        "insertText": "UiSelector.checkable()"
+      },
+      {
+        "key": "member-45",
+        "label": "UiSelector.selected([b = true])",
+        "insertText": "UiSelector.selected()"
+      },
+      {
+        "key": "member-46",
+        "label": "UiSelector.enabled([b = true])",
+        "insertText": "UiSelector.enabled()"
+      },
+      {
+        "key": "member-47",
+        "label": "UiSelector.scrollable([b = true])",
+        "insertText": "UiSelector.scrollable()"
+      },
+      {
+        "key": "member-48",
+        "label": "UiSelector.editable([b = true])",
+        "insertText": "UiSelector.editable()"
+      },
+      {
+        "key": "member-49",
+        "label": "UiSelector.multiLine([b = true])",
+        "insertText": "UiSelector.multiLine()"
+      },
+      {
+        "key": "member-50",
+        "label": "UiSelector.findOne()",
+        "insertText": "UiSelector.findOne()"
+      },
+      {
+        "key": "member-51",
+        "label": "UiSelector.findOne(timeout)",
+        "insertText": "UiSelector.findOne()"
+      },
+      {
+        "key": "member-52",
+        "label": "UiSelector.findOnce()",
+        "insertText": "UiSelector.findOnce()"
+      },
+      {
+        "key": "member-53",
+        "label": "UiSelector.findOnce(i)",
+        "insertText": "UiSelector.findOnce()"
+      },
+      {
+        "key": "member-54",
+        "label": "UiSelector.find()",
+        "insertText": "UiSelector.find()"
+      },
+      {
+        "key": "member-55",
+        "label": "UiSelector.untilFind()",
+        "insertText": "UiSelector.untilFind()"
+      },
+      {
+        "key": "member-56",
+        "label": "UiSelector.exists()",
+        "insertText": "UiSelector.exists()"
+      },
+      {
+        "key": "member-57",
+        "label": "UiSelector.waitFor()",
+        "insertText": "UiSelector.waitFor()"
+      },
+      {
+        "key": "member-58",
+        "label": "UiSelector.filter(f)",
+        "insertText": "UiSelector.filter()"
+      },
+      {
+        "key": "member-59",
+        "label": "UiObject.click()",
+        "insertText": "UiObject.click()"
+      },
+      {
+        "key": "member-60",
+        "label": "UiObject.longClick()",
+        "insertText": "UiObject.longClick()"
+      },
+      {
+        "key": "member-61",
+        "label": "UiObject.setText(text)",
+        "insertText": "UiObject.setText()"
+      },
+      {
+        "key": "member-62",
+        "label": "UiObject.copy()",
+        "insertText": "UiObject.copy()"
+      },
+      {
+        "key": "member-63",
+        "label": "UiObject.cut()",
+        "insertText": "UiObject.cut()"
+      },
+      {
+        "key": "member-64",
+        "label": "UiObject.paste()",
+        "insertText": "UiObject.paste()"
+      },
+      {
+        "key": "member-65",
+        "label": "UiObject.setSelection(start, end)",
+        "insertText": "UiObject.setSelection()"
+      },
+      {
+        "key": "member-66",
+        "label": "UiObject.scrollForward()",
+        "insertText": "UiObject.scrollForward()"
+      },
+      {
+        "key": "member-67",
+        "label": "UiObject.scrollBackward()",
+        "insertText": "UiObject.scrollBackward()"
+      },
+      {
+        "key": "member-68",
+        "label": "UiObject.select()",
+        "insertText": "UiObject.select()"
+      },
+      {
+        "key": "member-69",
+        "label": "UiObject.collapse()",
+        "insertText": "UiObject.collapse()"
+      },
+      {
+        "key": "member-70",
+        "label": "UiObject.expand()",
+        "insertText": "UiObject.expand()"
+      },
+      {
+        "key": "member-71",
+        "label": "UiObject.show()",
+        "insertText": "UiObject.show()"
+      },
+      {
+        "key": "member-72",
+        "label": "UiObject.scrollUp()",
+        "insertText": "UiObject.scrollUp()"
+      },
+      {
+        "key": "member-73",
+        "label": "UiObject.scrollDown()",
+        "insertText": "UiObject.scrollDown()"
+      },
+      {
+        "key": "member-74",
+        "label": "UiObject.scrollLeft()",
+        "insertText": "UiObject.scrollLeft()"
+      },
+      {
+        "key": "member-75",
+        "label": "UiObject.scrollRight()",
+        "insertText": "UiObject.scrollRight()"
+      },
+      {
+        "key": "member-76",
+        "label": "children()",
+        "insertText": "children()"
+      },
+      {
+        "key": "member-77",
+        "label": "childCount()",
+        "insertText": "childCount()"
+      },
+      {
+        "key": "member-78",
+        "label": "child(i)",
+        "insertText": "child()"
+      },
+      {
+        "key": "member-79",
+        "label": "parent()",
+        "insertText": "parent()"
+      },
+      {
+        "key": "member-80",
+        "label": "bounds()",
+        "insertText": "bounds()"
+      },
+      {
+        "key": "member-81",
+        "label": "boundsInParent()",
+        "insertText": "boundsInParent()"
+      },
+      {
+        "key": "member-82",
+        "label": "drawingOrder()",
+        "insertText": "drawingOrder()"
+      },
+      {
+        "key": "member-83",
+        "label": "id()",
+        "insertText": "id()"
+      },
+      {
+        "key": "member-84",
+        "label": "text()",
+        "insertText": "text()"
+      },
+      {
+        "key": "member-85",
+        "label": "findByText(str)",
+        "insertText": "findByText()"
+      },
+      {
+        "key": "member-86",
+        "label": "findOne(selector)",
+        "insertText": "findOne()"
+      },
+      {
+        "key": "member-87",
+        "label": "find(selector)",
+        "insertText": "find()"
+      },
+      {
+        "key": "member-88",
+        "label": "UiCollection.size()",
+        "insertText": "UiCollection.size()"
+      },
+      {
+        "key": "member-89",
+        "label": "UiCollection.get(i)",
+        "insertText": "UiCollection.get()"
+      },
+      {
+        "key": "member-90",
+        "label": "UiCollection.each(func)",
+        "insertText": "UiCollection.each()"
+      },
+      {
+        "key": "member-91",
+        "label": "empty()",
+        "insertText": "empty()"
+      },
+      {
+        "key": "member-92",
+        "label": "nonEmpty()",
+        "insertText": "nonEmpty()"
+      },
+      {
+        "key": "member-93",
+        "label": "UiCollection.find(selector)",
+        "insertText": "UiCollection.find()"
+      },
+      {
+        "key": "member-94",
+        "label": "UiCollection.findOne(selector)",
+        "insertText": "UiCollection.findOne()"
+      },
+      {
+        "key": "member-95",
+        "label": "Rect.left",
+        "insertText": "Rect.left"
+      },
+      {
+        "key": "member-96",
+        "label": "Rect.right",
+        "insertText": "Rect.right"
+      },
+      {
+        "key": "member-97",
+        "label": "Rect.top",
+        "insertText": "Rect.top"
+      },
+      {
+        "key": "member-98",
+        "label": "Rect.bottom",
+        "insertText": "Rect.bottom"
+      },
+      {
+        "key": "member-99",
+        "label": "Rect.centerX()",
+        "insertText": "Rect.centerX()"
+      },
+      {
+        "key": "member-100",
+        "label": "Rect.centerY()",
+        "insertText": "Rect.centerY()"
+      },
+      {
+        "key": "member-101",
+        "label": "Rect.width()",
+        "insertText": "Rect.width()"
+      },
+      {
+        "key": "member-102",
+        "label": "Rect.height()",
+        "insertText": "Rect.height()"
+      },
+      {
+        "key": "member-103",
+        "label": "Rect.contains(r)",
+        "insertText": "Rect.contains()"
+      },
+      {
+        "key": "member-104",
+        "label": "Rect.intersect(r)",
+        "insertText": "Rect.intersect()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-axios",
+    "label": "axios",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "axios.browser",
+        "insertText": "axios.browser"
+      },
+      {
+        "key": "member-1",
+        "label": "axios.utils",
+        "insertText": "axios.utils"
+      },
+      {
+        "key": "member-2",
+        "label": "utils.saveBlobToFile(blob, path)",
+        "insertText": "utils.saveBlobToFile()"
+      },
+      {
+        "key": "member-3",
+        "label": "utils.openFile(path)",
+        "insertText": "utils.openFile()"
+      },
+      {
+        "key": "member-4",
+        "label": "utils.copyInputStream(inputstream, outputstream)",
+        "insertText": "utils.copyInputStream()"
+      },
+      {
+        "key": "member-5",
+        "label": "utils.ThreadPool",
+        "insertText": "utils.ThreadPool"
+      }
+    ]
+  },
+  {
+    "key": "advanced-base64",
+    "label": "Base64 编码",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "$base64.encode(str[, encoding = 'utf-8')",
+        "insertText": "$base64.encode()"
+      },
+      {
+        "key": "member-1",
+        "label": "$base64.decode(str[, encoding = 'utf-8'])",
+        "insertText": "$base64.decode()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-canvas",
+    "label": "Canvas 画布",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "canvas.drawARGB(a, r, g, b)",
+        "insertText": "canvas.drawARGB()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-colors",
+    "label": "colors 颜色",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "colors.toString(color)",
+        "insertText": "colors.toString()"
+      },
+      {
+        "key": "member-1",
+        "label": "colors.red(color)",
+        "insertText": "colors.red()"
+      },
+      {
+        "key": "member-2",
+        "label": "colors.green(color)",
+        "insertText": "colors.green()"
+      },
+      {
+        "key": "member-3",
+        "label": "colors.blue(color)",
+        "insertText": "colors.blue()"
+      },
+      {
+        "key": "member-4",
+        "label": "colors.alpha(color)",
+        "insertText": "colors.alpha()"
+      },
+      {
+        "key": "member-5",
+        "label": "colors.rgb(red, green, blue)",
+        "insertText": "colors.rgb()"
+      },
+      {
+        "key": "member-6",
+        "label": "colors.argb(alpha, red, green, blue)",
+        "insertText": "colors.argb()"
+      },
+      {
+        "key": "member-7",
+        "label": "colors.parseColor(colorStr)",
+        "insertText": "colors.parseColor()"
+      },
+      {
+        "key": "member-8",
+        "label": "colors.isSimilar(color2, color2[, threshold, algorithm])",
+        "insertText": "colors.isSimilar()"
+      },
+      {
+        "key": "member-9",
+        "label": "colors.equals(color1, color2)",
+        "insertText": "colors.equals()"
+      },
+      {
+        "key": "member-10",
+        "label": "colors.BLACK",
+        "insertText": "colors.BLACK"
+      },
+      {
+        "key": "member-11",
+        "label": "colors.DKGRAY",
+        "insertText": "colors.DKGRAY"
+      },
+      {
+        "key": "member-12",
+        "label": "colors.GRAY",
+        "insertText": "colors.GRAY"
+      },
+      {
+        "key": "member-13",
+        "label": "colors.LTGRAY",
+        "insertText": "colors.LTGRAY"
+      },
+      {
+        "key": "member-14",
+        "label": "colors.WHITE",
+        "insertText": "colors.WHITE"
+      },
+      {
+        "key": "member-15",
+        "label": "colors.RED",
+        "insertText": "colors.RED"
+      },
+      {
+        "key": "member-16",
+        "label": "colors.GREEN",
+        "insertText": "colors.GREEN"
+      },
+      {
+        "key": "member-17",
+        "label": "colors.BLUE",
+        "insertText": "colors.BLUE"
+      },
+      {
+        "key": "member-18",
+        "label": "colors.YELLOW",
+        "insertText": "colors.YELLOW"
+      },
+      {
+        "key": "member-19",
+        "label": "colors.CYAN",
+        "insertText": "colors.CYAN"
+      },
+      {
+        "key": "member-20",
+        "label": "colors.MAGENTA",
+        "insertText": "colors.MAGENTA"
+      },
+      {
+        "key": "member-21",
+        "label": "colors.TRANSPARENT",
+        "insertText": "colors.TRANSPARENT"
+      }
+    ]
+  },
+  {
+    "key": "advanced-continuation",
+    "label": "协程",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "Promise.coroutine()",
+        "insertText": "Promise.coroutine()"
+      },
+      {
+        "key": "member-1",
+        "label": "Promise.coroutine.addYieldHandler(handler)",
+        "insertText": "Promise.coroutine.addYieldHandler()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-crypto",
+    "label": "crypto 消息处理（加密，摘要）",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "$crypto.encrypt(message, key, transformation[, options])",
+        "insertText": "$crypto.encrypt()"
+      },
+      {
+        "key": "member-1",
+        "label": "$crypto.decrypt(data, key, transformation[, options])",
+        "insertText": "$crypto.decrypt()"
+      },
+      {
+        "key": "member-2",
+        "label": "$crypto.generateKeyPair(algorithm[, options])",
+        "insertText": "$crypto.generateKeyPair()"
+      },
+      {
+        "key": "member-3",
+        "label": "$crypto.digest(data, algorithm[, options])",
+        "insertText": "$crypto.digest()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-engines",
+    "label": "Engines 引擎",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "engines.execScript(name, script[, config])",
+        "insertText": "engines.execScript()"
+      },
+      {
+        "key": "member-1",
+        "label": "engines.execScriptFile(path[, config])",
+        "insertText": "engines.execScriptFile()"
+      },
+      {
+        "key": "member-2",
+        "label": "engines.execAutoFile(path[, config])",
+        "insertText": "engines.execAutoFile()"
+      },
+      {
+        "key": "member-3",
+        "label": "engines.stopAll()",
+        "insertText": "engines.stopAll()"
+      },
+      {
+        "key": "member-4",
+        "label": "engines.stopAllAndToast()",
+        "insertText": "engines.stopAllAndToast()"
+      },
+      {
+        "key": "member-5",
+        "label": "engines.myEngine()",
+        "insertText": "engines.myEngine()"
+      },
+      {
+        "key": "member-6",
+        "label": "engines.all()",
+        "insertText": "engines.all()"
+      },
+      {
+        "key": "member-7",
+        "label": "ScriptExecution.getEngine()",
+        "insertText": "ScriptExecution.getEngine()"
+      },
+      {
+        "key": "member-8",
+        "label": "ScriptExecution.getConfig()",
+        "insertText": "ScriptExecution.getConfig()"
+      },
+      {
+        "key": "member-9",
+        "label": "ScriptEngine.isDestroyed()",
+        "insertText": "ScriptEngine.isDestroyed()"
+      },
+      {
+        "key": "member-10",
+        "label": "ScriptEngine.forceStop()",
+        "insertText": "ScriptEngine.forceStop()"
+      },
+      {
+        "key": "member-11",
+        "label": "ScriptEngine.cwd()",
+        "insertText": "ScriptEngine.cwd()"
+      },
+      {
+        "key": "member-12",
+        "label": "ScriptEngine.getSource()",
+        "insertText": "ScriptEngine.getSource()"
+      },
+      {
+        "key": "member-13",
+        "label": "ScriptEngine.emit(eventName[, ...args])",
+        "insertText": "ScriptEngine.emit()"
+      },
+      {
+        "key": "member-14",
+        "label": "getPath()",
+        "insertText": "getPath()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-events",
+    "label": "Events 事件与监听",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "events.emitter()",
+        "insertText": "events.emitter()"
+      },
+      {
+        "key": "member-1",
+        "label": "events.observeKey()",
+        "insertText": "events.observeKey()"
+      },
+      {
+        "key": "member-2",
+        "label": "events.onKeyDown(keyName, listener)",
+        "insertText": "events.onKeyDown()"
+      },
+      {
+        "key": "member-3",
+        "label": "events.onKeyUp(keyName, listener)",
+        "insertText": "events.onKeyUp()"
+      },
+      {
+        "key": "member-4",
+        "label": "events.onceKeyDown(keyName, listener)",
+        "insertText": "events.onceKeyDown()"
+      },
+      {
+        "key": "member-5",
+        "label": "events.onceKeyUp(keyName, listener)",
+        "insertText": "events.onceKeyUp()"
+      },
+      {
+        "key": "member-6",
+        "label": "events.removeAllKeyDownListeners(keyName)",
+        "insertText": "events.removeAllKeyDownListeners()"
+      },
+      {
+        "key": "member-7",
+        "label": "events.removeAllKeyUpListeners(keyName)",
+        "insertText": "events.removeAllKeyUpListeners()"
+      },
+      {
+        "key": "member-8",
+        "label": "events.setKeyInterceptionEnabled([key, ]enabled)",
+        "insertText": "events.setKeyInterceptionEnabled()"
+      },
+      {
+        "key": "member-9",
+        "label": "events.observeTouch()",
+        "insertText": "events.observeTouch()"
+      },
+      {
+        "key": "member-10",
+        "label": "events.setTouchEventTimeout(timeout)",
+        "insertText": "events.setTouchEventTimeout()"
+      },
+      {
+        "key": "member-11",
+        "label": "events.getTouchEventTimeout()",
+        "insertText": "events.getTouchEventTimeout()"
+      },
+      {
+        "key": "member-12",
+        "label": "events.onTouch(listener)",
+        "insertText": "events.onTouch()"
+      },
+      {
+        "key": "member-13",
+        "label": "events.removeAllTouchListeners()",
+        "insertText": "events.removeAllTouchListeners()"
+      },
+      {
+        "key": "member-14",
+        "label": "events.observeNotification()",
+        "insertText": "events.observeNotification()"
+      },
+      {
+        "key": "member-15",
+        "label": "events.observeToast()",
+        "insertText": "events.observeToast()"
+      },
+      {
+        "key": "member-16",
+        "label": "Notification.number",
+        "insertText": "Notification.number"
+      },
+      {
+        "key": "member-17",
+        "label": "Notification.when",
+        "insertText": "Notification.when"
+      },
+      {
+        "key": "member-18",
+        "label": "Notification.getPackageName()",
+        "insertText": "Notification.getPackageName()"
+      },
+      {
+        "key": "member-19",
+        "label": "Notification.getTitle()",
+        "insertText": "Notification.getTitle()"
+      },
+      {
+        "key": "member-20",
+        "label": "Notification.getText()",
+        "insertText": "Notification.getText()"
+      },
+      {
+        "key": "member-21",
+        "label": "Notification.click()",
+        "insertText": "Notification.click()"
+      },
+      {
+        "key": "member-22",
+        "label": "Notification.delete()",
+        "insertText": "Notification.delete()"
+      },
+      {
+        "key": "member-23",
+        "label": "KeyEvent.getAction()",
+        "insertText": "KeyEvent.getAction()"
+      },
+      {
+        "key": "member-24",
+        "label": "KeyEvent.getKeyCode()",
+        "insertText": "KeyEvent.getKeyCode()"
+      },
+      {
+        "key": "member-25",
+        "label": "KeyEvent.getEventTime()",
+        "insertText": "KeyEvent.getEventTime()"
+      },
+      {
+        "key": "member-26",
+        "label": "KeyEvent.getDownTime()",
+        "insertText": "KeyEvent.getDownTime()"
+      },
+      {
+        "key": "member-27",
+        "label": "KeyEvent.keyCodeToString(keyCode)",
+        "insertText": "KeyEvent.keyCodeToString()"
+      },
+      {
+        "key": "member-28",
+        "label": "EventEmitter.defaultMaxListeners",
+        "insertText": "EventEmitter.defaultMaxListeners"
+      },
+      {
+        "key": "member-29",
+        "label": "EventEmitter.addListener(eventName, listener)",
+        "insertText": "EventEmitter.addListener()"
+      },
+      {
+        "key": "member-30",
+        "label": "EventEmitter.emit(eventName[, ...args])",
+        "insertText": "EventEmitter.emit()"
+      },
+      {
+        "key": "member-31",
+        "label": "EventEmitter.eventNames()",
+        "insertText": "EventEmitter.eventNames()"
+      },
+      {
+        "key": "member-32",
+        "label": "EventEmitter.getMaxListeners()",
+        "insertText": "EventEmitter.getMaxListeners()"
+      },
+      {
+        "key": "member-33",
+        "label": "EventEmitter.listenerCount(eventName)",
+        "insertText": "EventEmitter.listenerCount()"
+      },
+      {
+        "key": "member-34",
+        "label": "EventEmitter.listeners(eventName)",
+        "insertText": "EventEmitter.listeners()"
+      },
+      {
+        "key": "member-35",
+        "label": "EventEmitter.on(eventName, listener)",
+        "insertText": "EventEmitter.on()"
+      },
+      {
+        "key": "member-36",
+        "label": "EventEmitter.once(eventName, listener)",
+        "insertText": "EventEmitter.once()"
+      },
+      {
+        "key": "member-37",
+        "label": "EventEmitter.prependListener(eventName, listener)",
+        "insertText": "EventEmitter.prependListener()"
+      },
+      {
+        "key": "member-38",
+        "label": "EventEmitter.prependOnceListener(eventName, listener)",
+        "insertText": "EventEmitter.prependOnceListener()"
+      },
+      {
+        "key": "member-39",
+        "label": "EventEmitter.removeAllListeners([eventName])",
+        "insertText": "EventEmitter.removeAllListeners()"
+      },
+      {
+        "key": "member-40",
+        "label": "EventEmitter.removeListener(eventName, listener)",
+        "insertText": "EventEmitter.removeListener()"
+      },
+      {
+        "key": "member-41",
+        "label": "EventEmitter.setMaxListeners(n)",
+        "insertText": "EventEmitter.setMaxListeners()"
+      },
+      {
+        "key": "member-42",
+        "label": "events.broadcast",
+        "insertText": "events.broadcast"
+      }
+    ]
+  },
+  {
+    "key": "advanced-floaty",
+    "label": "Floaty 悬浮窗",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "floaty.checkPermission()",
+        "insertText": "floaty.checkPermission()"
+      },
+      {
+        "key": "member-1",
+        "label": "floaty.requestPermission()",
+        "insertText": "floaty.requestPermission()"
+      },
+      {
+        "key": "member-2",
+        "label": "floaty.window(layout)",
+        "insertText": "floaty.window()"
+      },
+      {
+        "key": "member-3",
+        "label": "floaty.rawWindow(layout)",
+        "insertText": "floaty.rawWindow()"
+      },
+      {
+        "key": "member-4",
+        "label": "floaty.closeAll()",
+        "insertText": "floaty.closeAll()"
+      },
+      {
+        "key": "member-5",
+        "label": "window.setAdjustEnabled(enabled)",
+        "insertText": "window.setAdjustEnabled()"
+      },
+      {
+        "key": "member-6",
+        "label": "window.setPosition(x, y)",
+        "insertText": "window.setPosition()"
+      },
+      {
+        "key": "member-7",
+        "label": "window.getX()",
+        "insertText": "window.getX()"
+      },
+      {
+        "key": "member-8",
+        "label": "window.getY()",
+        "insertText": "window.getY()"
+      },
+      {
+        "key": "member-9",
+        "label": "window.setSize(width, height)",
+        "insertText": "window.setSize()"
+      },
+      {
+        "key": "member-10",
+        "label": "window.getWidht()",
+        "insertText": "window.getWidht()"
+      },
+      {
+        "key": "member-11",
+        "label": "window.getHeight()",
+        "insertText": "window.getHeight()"
+      },
+      {
+        "key": "member-12",
+        "label": "window.close()",
+        "insertText": "window.close()"
+      },
+      {
+        "key": "member-13",
+        "label": "window.exitOnClose()",
+        "insertText": "window.exitOnClose()"
+      },
+      {
+        "key": "member-14",
+        "label": "window.setTouchable(touchable)",
+        "insertText": "window.setTouchable()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-images",
+    "label": "Images 图片处理",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "images.read(path)",
+        "insertText": "images.read()"
+      },
+      {
+        "key": "member-1",
+        "label": "images.load(url)",
+        "insertText": "images.load()"
+      },
+      {
+        "key": "member-2",
+        "label": "images.copy(img)",
+        "insertText": "images.copy()"
+      },
+      {
+        "key": "member-3",
+        "label": "images.save(image, path[, format = \"png\", quality = 100])",
+        "insertText": "images.save()"
+      },
+      {
+        "key": "member-4",
+        "label": "images.fromBase64(base64)",
+        "insertText": "images.fromBase64()"
+      },
+      {
+        "key": "member-5",
+        "label": "images.toBase64(img[, format = \"png\", quality = 100])",
+        "insertText": "images.toBase64()"
+      },
+      {
+        "key": "member-6",
+        "label": "images.fromBytes(bytes)",
+        "insertText": "images.fromBytes()"
+      },
+      {
+        "key": "member-7",
+        "label": "images.toBytes(img[, format = \"png\", quality = 100])",
+        "insertText": "images.toBytes()"
+      },
+      {
+        "key": "member-8",
+        "label": "images.clip(img, x, y, w, h)",
+        "insertText": "images.clip()"
+      },
+      {
+        "key": "member-9",
+        "label": "images.resize(img, size[, interpolation])",
+        "insertText": "images.resize()"
+      },
+      {
+        "key": "member-10",
+        "label": "images.scale(img, fx, fy[, interpolation])",
+        "insertText": "images.scale()"
+      },
+      {
+        "key": "member-11",
+        "label": "images.rotate(img, degress[, x, y])",
+        "insertText": "images.rotate()"
+      },
+      {
+        "key": "member-12",
+        "label": "images.concat(img1, image2[, direction])",
+        "insertText": "images.concat()"
+      },
+      {
+        "key": "member-13",
+        "label": "images.grayscale(img)",
+        "insertText": "images.grayscale()"
+      },
+      {
+        "key": "member-14",
+        "label": "image.threshold(img, threshold, maxVal[, type])",
+        "insertText": "image.threshold()"
+      },
+      {
+        "key": "member-15",
+        "label": "images.adaptiveThreshold(img, maxValue, adaptiveMethod, thresholdType, blockSize, C)",
+        "insertText": "images.adaptiveThreshold()"
+      },
+      {
+        "key": "member-16",
+        "label": "images.cvtColor(img, code[, dstCn])",
+        "insertText": "images.cvtColor()"
+      },
+      {
+        "key": "member-17",
+        "label": "images.inRange(img, lowerBound, upperBound)",
+        "insertText": "images.inRange()"
+      },
+      {
+        "key": "member-18",
+        "label": "images.interval(img, color, interval)",
+        "insertText": "images.interval()"
+      },
+      {
+        "key": "member-19",
+        "label": "images.blur(img, size[, anchor, type])",
+        "insertText": "images.blur()"
+      },
+      {
+        "key": "member-20",
+        "label": "images.medianBlur(img, size)",
+        "insertText": "images.medianBlur()"
+      },
+      {
+        "key": "member-21",
+        "label": "images.gaussianBlur(img, size[, sigmaX, sigmaY, type])",
+        "insertText": "images.gaussianBlur()"
+      },
+      {
+        "key": "member-22",
+        "label": "images.matToImage(mat)",
+        "insertText": "images.matToImage()"
+      },
+      {
+        "key": "member-23",
+        "label": "images.requestScreenCapture([landscape])",
+        "insertText": "images.requestScreenCapture()"
+      },
+      {
+        "key": "member-24",
+        "label": "images.stopScreenCapturer()",
+        "insertText": "images.stopScreenCapturer()"
+      },
+      {
+        "key": "member-25",
+        "label": "images.captureScreen()",
+        "insertText": "images.captureScreen()"
+      },
+      {
+        "key": "member-26",
+        "label": "images.captureScreen(path)",
+        "insertText": "images.captureScreen()"
+      },
+      {
+        "key": "member-27",
+        "label": "images.registerAsyncCapture(listener)",
+        "insertText": "images.registerAsyncCapture()"
+      },
+      {
+        "key": "member-28",
+        "label": "images.pixel(image, x, y)",
+        "insertText": "images.pixel()"
+      },
+      {
+        "key": "member-29",
+        "label": "images.readPixels(path)",
+        "insertText": "images.readPixels()"
+      },
+      {
+        "key": "member-30",
+        "label": "images.findColor(image, color, options)",
+        "insertText": "images.findColor()"
+      },
+      {
+        "key": "member-31",
+        "label": "images.findColorInRegion(img, color, x, y[, width, height, threshold])",
+        "insertText": "images.findColorInRegion()"
+      },
+      {
+        "key": "member-32",
+        "label": "images.findColorEquals(img, color[, x, y, width, height])",
+        "insertText": "images.findColorEquals()"
+      },
+      {
+        "key": "member-33",
+        "label": "images.findAllPointsForColor(img, color, options)",
+        "insertText": "images.findAllPointsForColor()"
+      },
+      {
+        "key": "member-34",
+        "label": "images.findMultiColors(img, firstColor, colors[, options])",
+        "insertText": "images.findMultiColors()"
+      },
+      {
+        "key": "member-35",
+        "label": "images.detectsColor(image, color, x, y[, threshold = 16, algorithm = \"diff\"])",
+        "insertText": "images.detectsColor()"
+      },
+      {
+        "key": "member-36",
+        "label": "images.findImage(img, template[, options])",
+        "insertText": "images.findImage()"
+      },
+      {
+        "key": "member-37",
+        "label": "images.findImageInRegion(img, template, x, y[, width, height, threshold])",
+        "insertText": "images.findImageInRegion()"
+      },
+      {
+        "key": "member-38",
+        "label": "images.matchTemplate(img, template, options)",
+        "insertText": "images.matchTemplate()"
+      },
+      {
+        "key": "member-39",
+        "label": "images.findCircles(gray, options)",
+        "insertText": "images.findCircles()"
+      },
+      {
+        "key": "member-40",
+        "label": "first()",
+        "insertText": "first()"
+      },
+      {
+        "key": "member-41",
+        "label": "last()",
+        "insertText": "last()"
+      },
+      {
+        "key": "member-42",
+        "label": "leftmost()",
+        "insertText": "leftmost()"
+      },
+      {
+        "key": "member-43",
+        "label": "topmost()",
+        "insertText": "topmost()"
+      },
+      {
+        "key": "member-44",
+        "label": "rightmost()",
+        "insertText": "rightmost()"
+      },
+      {
+        "key": "member-45",
+        "label": "bottommost()",
+        "insertText": "bottommost()"
+      },
+      {
+        "key": "member-46",
+        "label": "best()",
+        "insertText": "best()"
+      },
+      {
+        "key": "member-47",
+        "label": "worst()",
+        "insertText": "worst()"
+      },
+      {
+        "key": "member-48",
+        "label": "sortBy(cmp)",
+        "insertText": "sortBy()"
+      },
+      {
+        "key": "member-49",
+        "label": "Image.getWidth()",
+        "insertText": "Image.getWidth()"
+      },
+      {
+        "key": "member-50",
+        "label": "Image.getHeight()",
+        "insertText": "Image.getHeight()"
+      },
+      {
+        "key": "member-51",
+        "label": "Image.saveTo(path)",
+        "insertText": "Image.saveTo()"
+      },
+      {
+        "key": "member-52",
+        "label": "Image.pixel(x, y)",
+        "insertText": "Image.pixel()"
+      },
+      {
+        "key": "member-53",
+        "label": "Point.x",
+        "insertText": "Point.x"
+      },
+      {
+        "key": "member-54",
+        "label": "Point.y",
+        "insertText": "Point.y"
+      }
+    ]
+  },
+  {
+    "key": "advanced-keyboard",
+    "label": "keyboard 键盘输入",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "keyboard.open",
+        "insertText": "keyboard.open"
+      },
+      {
+        "key": "member-1",
+        "label": "keyboard.available",
+        "insertText": "keyboard.available"
+      },
+      {
+        "key": "member-2",
+        "label": "keyboard.addInputQueue(text)",
+        "insertText": "keyboard.addInputQueue()"
+      },
+      {
+        "key": "member-3",
+        "label": "keyboard.clearInputQueue()",
+        "insertText": "keyboard.clearInputQueue()"
+      },
+      {
+        "key": "member-4",
+        "label": "keyboard.inputText(text)",
+        "insertText": "keyboard.inputText()"
+      },
+      {
+        "key": "member-5",
+        "label": "keyboard.downKeyCode(code)",
+        "insertText": "keyboard.downKeyCode()"
+      },
+      {
+        "key": "member-6",
+        "label": "keyboard.upKeyCode(code)",
+        "insertText": "keyboard.upKeyCode()"
+      },
+      {
+        "key": "member-7",
+        "label": "keyboard.getInputText()",
+        "insertText": "keyboard.getInputText()"
+      },
+      {
+        "key": "member-8",
+        "label": "keyboard.setSelection(start [, end])",
+        "insertText": "keyboard.setSelection()"
+      },
+      {
+        "key": "member-9",
+        "label": "keyboard.clearInput()",
+        "insertText": "keyboard.clearInput()"
+      },
+      {
+        "key": "member-10",
+        "label": "keyboard.deleteSurroundingText(beforeLength [, afterLength])",
+        "insertText": "keyboard.deleteSurroundingText()"
+      },
+      {
+        "key": "member-11",
+        "label": "keyboard.getSelectedText()",
+        "insertText": "keyboard.getSelectedText()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-media",
+    "label": "Media 多媒体",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "media.scanFile(path)",
+        "insertText": "media.scanFile()"
+      },
+      {
+        "key": "member-1",
+        "label": "media.playMusic(path[, volume, looping])",
+        "insertText": "media.playMusic()"
+      },
+      {
+        "key": "member-2",
+        "label": "media.musicSeekTo(msec)",
+        "insertText": "media.musicSeekTo()"
+      },
+      {
+        "key": "member-3",
+        "label": "media.pauseMusic()",
+        "insertText": "media.pauseMusic()"
+      },
+      {
+        "key": "member-4",
+        "label": "media.resumeMusic()",
+        "insertText": "media.resumeMusic()"
+      },
+      {
+        "key": "member-5",
+        "label": "media.stopMusic()",
+        "insertText": "media.stopMusic()"
+      },
+      {
+        "key": "member-6",
+        "label": "media.isMusicPlaying()",
+        "insertText": "media.isMusicPlaying()"
+      },
+      {
+        "key": "member-7",
+        "label": "media.getMusicDuration()",
+        "insertText": "media.getMusicDuration()"
+      },
+      {
+        "key": "member-8",
+        "label": "media.getMusicCurrentPosition()",
+        "insertText": "media.getMusicCurrentPosition()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-modules",
+    "label": "module (模块)",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "require(path)",
+        "insertText": "require()"
+      },
+      {
+        "key": "member-1",
+        "label": "exports",
+        "insertText": "exports"
+      },
+      {
+        "key": "member-2",
+        "label": "module.exports",
+        "insertText": "module.exports"
+      },
+      {
+        "key": "member-3",
+        "label": "__dirname",
+        "insertText": "__dirname"
+      },
+      {
+        "key": "member-4",
+        "label": "__filename",
+        "insertText": "__filename"
+      }
+    ]
+  },
+  {
+    "key": "advanced-ocr",
+    "label": "OCR 文字识别",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "paddle.ocr(img, path)",
+        "insertText": "paddle.ocr()"
+      },
+      {
+        "key": "member-1",
+        "label": "paddle.ocr(img[, cpuThreadNum=4, useSlim=true])",
+        "insertText": "paddle.ocr()"
+      },
+      {
+        "key": "member-2",
+        "label": "paddle.ocrText(img[, cpuThreadNum=4, useSlim=true])",
+        "insertText": "paddle.ocrText()"
+      },
+      {
+        "key": "member-3",
+        "label": "paddle.release()",
+        "insertText": "paddle.release()"
+      },
+      {
+        "key": "member-4",
+        "label": "gmlkit.ocr(img,Language)",
+        "insertText": "gmlkit.ocr()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-sensors",
+    "label": "Sensors 传感器",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "sensors.register(sensorName[, delay])",
+        "insertText": "sensors.register()"
+      },
+      {
+        "key": "member-1",
+        "label": "sensors.unregister(emitter)",
+        "insertText": "sensors.unregister()"
+      },
+      {
+        "key": "member-2",
+        "label": "sensors.unregisterAll()",
+        "insertText": "sensors.unregisterAll()"
+      },
+      {
+        "key": "member-3",
+        "label": "sensors.ignoresUnsupportedSensor",
+        "insertText": "sensors.ignoresUnsupportedSensor"
+      }
+    ]
+  },
+  {
+    "key": "advanced-shell",
+    "label": "shell 终端",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "shell(cmd[, root])",
+        "insertText": "shell()"
+      },
+      {
+        "key": "member-1",
+        "label": "new Shell(root)",
+        "insertText": "new Shell()"
+      },
+      {
+        "key": "member-2",
+        "label": "Shell.exec(cmd)",
+        "insertText": "Shell.exec()"
+      },
+      {
+        "key": "member-3",
+        "label": "Shell.execAndWaitFor(cmd)",
+        "insertText": "Shell.execAndWaitFor()"
+      },
+      {
+        "key": "member-4",
+        "label": "Shell.exit()",
+        "insertText": "Shell.exit()"
+      },
+      {
+        "key": "member-5",
+        "label": "Shell.exitAndWaitFor()",
+        "insertText": "Shell.exitAndWaitFor()"
+      },
+      {
+        "key": "member-6",
+        "label": "Shell.setCallback(callback)",
+        "insertText": "Shell.setCallback()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-shizuku",
+    "label": "shizuku",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "shizuku(cmd)",
+        "insertText": "shizuku()"
+      },
+      {
+        "key": "member-1",
+        "label": "shizuku.isAlive()",
+        "insertText": "shizuku.isAlive()"
+      },
+      {
+        "key": "member-2",
+        "label": "shizuku.openAccessibility()",
+        "insertText": "shizuku.openAccessibility()"
+      },
+      {
+        "key": "member-3",
+        "label": "shizuku.runRhinoScript(script)",
+        "insertText": "shizuku.runRhinoScript()"
+      },
+      {
+        "key": "member-4",
+        "label": "shizuku.runRhinoScriptFile(path)",
+        "insertText": "shizuku.runRhinoScriptFile()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-termux",
+    "label": "Termux Api",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "runCommand(options, callback?)",
+        "insertText": "runCommand()"
+      },
+      {
+        "key": "member-1",
+        "label": "createShortcutCommand(options)",
+        "insertText": "createShortcutCommand()"
+      },
+      {
+        "key": "member-2",
+        "label": "checkPermission()",
+        "insertText": "checkPermission()"
+      },
+      {
+        "key": "member-3",
+        "label": "requestPermission()",
+        "insertText": "requestPermission()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-threads",
+    "label": "Threads 多线程",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "threads.start(action)",
+        "insertText": "threads.start()"
+      },
+      {
+        "key": "member-1",
+        "label": "threads.runOnMainThread(fn)",
+        "insertText": "threads.runOnMainThread()"
+      },
+      {
+        "key": "member-2",
+        "label": "threads.runOnThreadPool(fn)",
+        "insertText": "threads.runOnThreadPool()"
+      },
+      {
+        "key": "member-3",
+        "label": "threads.runOnIoThreadPool(fn)",
+        "insertText": "threads.runOnIoThreadPool()"
+      },
+      {
+        "key": "member-4",
+        "label": "threads.runAsync(fn)",
+        "insertText": "threads.runAsync()"
+      },
+      {
+        "key": "member-5",
+        "label": "threads.shutDownAll()",
+        "insertText": "threads.shutDownAll()"
+      },
+      {
+        "key": "member-6",
+        "label": "threads.currentThread()",
+        "insertText": "threads.currentThread()"
+      },
+      {
+        "key": "member-7",
+        "label": "threads.disposable()",
+        "insertText": "threads.disposable()"
+      },
+      {
+        "key": "member-8",
+        "label": "threads.atomic([initialValue])",
+        "insertText": "threads.atomic()"
+      },
+      {
+        "key": "member-9",
+        "label": "threads.lock()",
+        "insertText": "threads.lock()"
+      },
+      {
+        "key": "member-10",
+        "label": "Thread.interrupt()",
+        "insertText": "Thread.interrupt()"
+      },
+      {
+        "key": "member-11",
+        "label": "Thread.join([timeout])",
+        "insertText": "Thread.join()"
+      },
+      {
+        "key": "member-12",
+        "label": "Thread.isAlive()",
+        "insertText": "Thread.isAlive()"
+      },
+      {
+        "key": "member-13",
+        "label": "Thread.waitFor()",
+        "insertText": "Thread.waitFor()"
+      },
+      {
+        "key": "member-14",
+        "label": "Thread.setTimeout(callback, delay[, ...args])",
+        "insertText": "Thread.setTimeout()"
+      },
+      {
+        "key": "member-15",
+        "label": "Thread.setInterval(callback, delay[, ...args])",
+        "insertText": "Thread.setInterval()"
+      },
+      {
+        "key": "member-16",
+        "label": "Thread.setImmediate(callback[, ...args])",
+        "insertText": "Thread.setImmediate()"
+      },
+      {
+        "key": "member-17",
+        "label": "Thread.clearInterval(id)",
+        "insertText": "Thread.clearInterval()"
+      },
+      {
+        "key": "member-18",
+        "label": "Thread.clearTimeout(id)",
+        "insertText": "Thread.clearTimeout()"
+      },
+      {
+        "key": "member-19",
+        "label": "Thread.clearImmediate(id)",
+        "insertText": "Thread.clearImmediate()"
+      },
+      {
+        "key": "member-20",
+        "label": "sync(func)",
+        "insertText": "sync()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-webViewAndHtml",
+    "label": "WebView 与 HTML",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "WebView.loadLocalFile(path)",
+        "insertText": "WebView.loadLocalFile()"
+      }
+    ]
+  },
+  {
+    "key": "advanced-zips",
+    "label": "Zips 压缩与解压",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "zips.A(type, archivePath, sourcePath[, password])",
+        "insertText": "zips.A()"
+      },
+      {
+        "key": "member-1",
+        "label": "zips.X(archivePath, targetPath[, password])",
+        "insertText": "zips.X()"
+      }
+    ]
+  },
+  {
+    "key": "npm-buffer",
+    "label": "Buffer",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "Buffer.prototype.getBytes()",
+        "insertText": "Buffer.prototype.getBytes()"
+      },
+      {
+        "key": "member-1",
+        "label": "Buffer.fromBytes(byteArr)",
+        "insertText": "Buffer.fromBytes()"
+      }
+    ]
+  },
+  {
+    "key": "npm-cheerio",
+    "label": "cheerio",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "require('cheerio')",
+        "insertText": "require('cheerio')"
+      },
+      {
+        "key": "member-1",
+        "label": "cheerio.load(html, options)",
+        "insertText": "cheerio.load()"
+      },
+      {
+        "key": "member-2",
+        "label": "$(selector).text(value)",
+        "insertText": "$(selector).text()"
+      },
+      {
+        "key": "member-3",
+        "label": "$.xml()",
+        "insertText": "$.xml()"
+      }
+    ]
+  },
+  {
+    "key": "npm-event-stream",
+    "label": "event-stream",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "require('event-stream')",
+        "insertText": "require('event-stream')"
+      },
+      {
+        "key": "member-1",
+        "label": "es.readable(fn)",
+        "insertText": "es.readable()"
+      },
+      {
+        "key": "member-2",
+        "label": "es.map(fn)",
+        "insertText": "es.map()"
+      },
+      {
+        "key": "member-3",
+        "label": "es.split()",
+        "insertText": "es.split()"
+      },
+      {
+        "key": "member-4",
+        "label": "stream.pipe(destination)",
+        "insertText": "stream.pipe()"
+      }
+    ]
+  },
+  {
+    "key": "npm-events",
+    "label": "events",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "require('events')",
+        "insertText": "require('events')"
+      },
+      {
+        "key": "member-1",
+        "label": "new events.EventEmitter()",
+        "insertText": "new events.EventEmitter()"
+      },
+      {
+        "key": "member-2",
+        "label": "emitter.on(event, listener)",
+        "insertText": "emitter.on()"
+      },
+      {
+        "key": "member-3",
+        "label": "emitter.once(event, listener)",
+        "insertText": "emitter.once()"
+      },
+      {
+        "key": "member-4",
+        "label": "emitter.emit(event, ...args)",
+        "insertText": "emitter.emit()"
+      },
+      {
+        "key": "member-5",
+        "label": "emitter.removeListener(event, listener)",
+        "insertText": "emitter.removeListener()"
+      }
+    ]
+  },
+  {
+    "key": "npm-lodash",
+    "label": "Lodash",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "require('lodash')",
+        "insertText": "require('lodash')"
+      },
+      {
+        "key": "member-1",
+        "label": "require('lodash/array')",
+        "insertText": "require('lodash/array')"
+      },
+      {
+        "key": "member-2",
+        "label": "require('lodash/at')",
+        "insertText": "require('lodash/at')"
+      },
+      {
+        "key": "member-3",
+        "label": "require('lodash/fp')",
+        "insertText": "require('lodash/fp')"
+      }
+    ]
+  },
+  {
+    "key": "npm-rxjs",
+    "label": "rxjs",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "require('rxjs')",
+        "insertText": "require('rxjs')"
+      },
+      {
+        "key": "member-1",
+        "label": "fromEvent(target, eventName)",
+        "insertText": "fromEvent()"
+      },
+      {
+        "key": "member-2",
+        "label": "throttleTime(duration)",
+        "insertText": "throttleTime()"
+      },
+      {
+        "key": "member-3",
+        "label": "from(input)",
+        "insertText": "from()"
+      },
+      {
+        "key": "member-4",
+        "label": "of(...args)",
+        "insertText": "of()"
+      },
+      {
+        "key": "member-5",
+        "label": "bindCallback(callback)",
+        "insertText": "bindCallback()"
+      },
+      {
+        "key": "member-6",
+        "label": "interval(period)",
+        "insertText": "interval()"
+      },
+      {
+        "key": "member-7",
+        "label": "observable.pipe(...operators)",
+        "insertText": "observable.pipe()"
+      },
+      {
+        "key": "member-8",
+        "label": "observable.subscribe(observer)",
+        "insertText": "observable.subscribe()"
+      },
+      {
+        "key": "member-9",
+        "label": "ioScheduler",
+        "insertText": "ioScheduler"
+      },
+      {
+        "key": "member-10",
+        "label": "uiScheduler",
+        "insertText": "uiScheduler"
+      },
+      {
+        "key": "member-11",
+        "label": "mainScheduler",
+        "insertText": "mainScheduler"
+      },
+      {
+        "key": "member-12",
+        "label": "workScheduler",
+        "insertText": "workScheduler"
+      },
+      {
+        "key": "member-13",
+        "label": "newSingleScheduler",
+        "insertText": "newSingleScheduler"
+      }
+    ]
+  },
+  {
+    "key": "npm-stream",
+    "label": "stream",
+    "members": [
+      {
+        "key": "member-0",
+        "label": "stream.fromInputStream(inputStream[,options])",
+        "insertText": "stream.fromInputStream()"
+      },
+      {
+        "key": "member-1",
+        "label": "stream.fromOutputStream(outputStream[,options])",
+        "insertText": "stream.fromOutputStream()"
+      },
+      {
+        "key": "member-2",
+        "label": "stream.createFileReadStream(path[,bufferSize])",
+        "insertText": "stream.createFileReadStream()"
+      },
+      {
+        "key": "member-3",
+        "label": "stream.createFileWriteStream(path[,bufferSize])",
+        "insertText": "stream.createFileWriteStream()"
+      }
+    ]
+  }
+]

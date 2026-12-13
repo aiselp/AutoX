@@ -18,12 +18,14 @@ function _setTimeout(timeout: number) {
     __okhttp__.setTimeout(timeout);
 }
 
-function get(url: string): Response
+function get(url: string, options?: HttpOptions): Response
 function get(url: string, options: HttpOptions, callback: K): void
+function get(url: string, options: HttpOptions | undefined, callback: K): void
+function get(url: string, options?: HttpOptions, callback?: K): Response | void
 function get(url: string, options?: HttpOptions, callback?: K) {
     const o: HttpOptions = options || { method: "GET" };
     o.method = "GET";
-    return http.request(url, options, callback);
+    return http.request(url, o, callback);
 }
 
 
@@ -31,6 +33,10 @@ function client() {
     return __okhttp__.client();
 }
 
+function post(url: string, data: any, options?: HttpOptions): Response
+function post(url: string, data: any, options: HttpOptions, callback: K): void
+function post(url: string, data: any, options: HttpOptions | undefined, callback: K): void
+function post(url: string, data: any, options?: HttpOptions, callback?: K): Response | void
 function post(url: string, data: any, options?: HttpOptions, callback?: K) {
     const o: HttpOptions = options || { method: "POST" };
     o.method = "POST";
@@ -41,12 +47,20 @@ function post(url: string, data: any, options?: HttpOptions, callback?: K) {
     return http.request(url, o, callback);
 }
 
+function postJson(url: string, data?: any, options?: HttpOptions): Response
+function postJson(url: string, data: any, options: HttpOptions, callback: K): void
+function postJson(url: string, data: any, options: HttpOptions | undefined, callback: K): void
+function postJson(url: string, data?: any, options?: HttpOptions, callback?: K): Response | void
 function postJson(url: string, data?: any, options?: HttpOptions, callback?: K) {
     const o: HttpOptions = options || { method: "POST" };
     o.contentType = "application/json";
     return http.post(url, data, o, callback);
 }
 
+function postMultipart(url: string, files?: any, options?: HttpOptions): Response
+function postMultipart(url: string, files: any, options: HttpOptions, callback: K): void
+function postMultipart(url: string, files: any, options: HttpOptions | undefined, callback: K): void
+function postMultipart(url: string, files?: any, options?: HttpOptions, callback?: K): Response | void
 function postMultipart(url: string, files?: any, options?: HttpOptions, callback?: K) {
     const o: HttpOptions = options || { method: "POST" };
     o.method = "POST";
@@ -56,6 +70,10 @@ function postMultipart(url: string, files?: any, options?: HttpOptions, callback
 }
 
 
+function request(url: string, options?: HttpOptions): Response
+function request(url: string, options: HttpOptions, callback: K): void
+function request(url: string, options: HttpOptions | undefined, callback: K): void
+function request(url: string, options?: HttpOptions, callback?: K): Response | void
 function request(url: string, options?: HttpOptions, callback?: K): Response | void {
     if (!callback && ui.isUiThread()) {
         throw new Error("http.request: Synchronous http request is not allowed in UI thread");
@@ -79,6 +97,7 @@ function request(url: string, options?: HttpOptions, callback?: K): Response | v
 
 function buildRequest(url: string, options?: HttpOptions) {
     options = options || { method: "GET" };
+    const method = options.method || "GET";
     var r = new Request.Builder();
     if (!url.startsWith("http://") && !url.startsWith("https://")) {
         url = "http://" + url;
@@ -88,11 +107,11 @@ function buildRequest(url: string, options?: HttpOptions) {
         setHeaders(r, options.headers);
     }
     if (options.body) {
-        r.method(options.method, parseBody(options, options.body));
+        r.method(method, parseBody(options, options.body));
     } else if (options.files) {
-        r.method(options.method, parseMultipart(options.files));
+        r.method(method, parseMultipart(options.files));
     } else {
-        r.method(options.method, null);
+        r.method(method, null);
     }
     return r.build();
 }
@@ -152,7 +171,7 @@ function fillPostData(options: HttpOptions, data: any) {
     }
 }
 
-function setHeaders(r: any, headers: Record<string, string>) {
+function setHeaders(r: any, headers: Record<string, string | string[]>) {
     for (var key in headers) {
         if (Object.prototype.hasOwnProperty.call(headers, key)) {
             var value = headers[key];

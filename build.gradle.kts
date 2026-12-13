@@ -28,6 +28,15 @@ allprojects {
         mavenCentral { url = uri("https://maven.aliyun.com/repository/public") }
     }
 
+    tasks.withType<JavaCompile>().configureEach {
+        options.encoding = "UTF-8"
+    }
+
+    tasks.withType<Exec>().configureEach {
+        environment("JAVA_TOOL_OPTIONS", "-Dfile.encoding=UTF-8")
+        environment("PYTHONIOENCODING", "UTF-8")
+        environment("LANG", "zh_CN.UTF-8")
+    }
 }
 
 tasks.register<Delete>("clean").configure {
