@@ -10,7 +10,6 @@ import android.util.Log
 import androidx.core.content.FileProvider
 import androidx.core.net.toFile
 import androidx.core.net.toUri
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.stardust.autojs.annotation.ScriptInterface
 import com.stardust.util.IntentUtil
 import java.lang.ref.WeakReference

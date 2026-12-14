@@ -8,7 +8,7 @@ import android.content.IntentFilter;
 import android.os.Looper;
 
 import androidx.annotation.NonNull;
-import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+import com.stardust.autojs.runtime.api.LocalBroadcastManager;
 
 import com.stardust.app.GlobalAppContext;
 import com.stardust.autojs.core.accessibility.AccessibilityProxyAccessor;

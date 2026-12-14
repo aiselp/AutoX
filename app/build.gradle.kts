@@ -174,8 +174,6 @@ android {
 dependencies {
 
     implementation(platform(libs.compose.bom))
-    // Deprecated!!
-    implementation("androidx.localbroadcastmanager:localbroadcastmanager:1.1.0")
     implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.androidx.webkit)
 
