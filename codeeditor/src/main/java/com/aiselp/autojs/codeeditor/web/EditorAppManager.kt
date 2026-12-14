@@ -26,6 +26,7 @@ class EditorAppManager(val context: Activity, val editorModel: EditActivity.Edit
     val webView = createWebView(context)
     private val jsBridge = JsBridge(webView)
     var openedFile: String? = null
+    var targetUri: android.net.Uri? = null
     var hasUnsavedChanges: Boolean = false
         private set
     private var keyboardVisible = false
@@ -83,6 +84,11 @@ class EditorAppManager(val context: Activity, val editorModel: EditActivity.Edit
                     val response = try {
                         val file = File(path)
                         file.writeText(content)
+                        targetUri?.let { uri ->
+                            context.contentResolver.openOutputStream(uri)?.use { output ->
+                                output.write(content.toByteArray())
+                            }
+                        }
                         mapOf("file" to getFileInfo(file, content))
                     } catch (error: IOException) {
                         mapOf("error" to (error.message ?: "Unable to save the current file"))

@@ -2,8 +2,8 @@ package com.aiselp.autojs.codeeditor
 
 import android.content.Context
 import android.content.Intent
-import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.graphics.Rect
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -11,6 +11,8 @@ import android.view.View
 import androidx.activity.addCallback
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.core.LinearEasing
@@ -93,12 +95,13 @@ class EditActivity : AppCompatActivity() {
         }
     }
 
-override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val editorModel by viewModels<EditorModel>()
         editorAppManager = EditorAppManager(this, editorModel)
-        editorAppManager.openedFile = intent.getStringExtra(EXTRA_PATH)
+        handleIntent(intent)
+
         onBackPressedDispatcher.addCallback(this) {
             if (editorAppManager.hasUnsavedChanges) {
                 unsavedChangesDialog.show()
@@ -145,6 +148,34 @@ override fun onCreate(savedInstanceState: Bundle?) {
         }
     }
 
+    private fun handleIntent(intent: Intent) {
+        val uri = intent.data
+        val path = intent.getStringExtra(EXTRA_PATH)
+        if (uri != null) {
+            if (uri.scheme == "file") {
+                editorAppManager.openedFile = uri.path
+            } else {
+                try {
+                    val cacheFile = File(cacheDir, "edit_${System.currentTimeMillis()}_${uri.lastPathSegment ?: "script.js"}")
+                    contentResolver.openInputStream(uri)?.use { input ->
+                        cacheFile.outputStream().use { output ->
+                            input.copyTo(output)
+                        }
+                    }
+                    editorAppManager.openedFile = cacheFile.absolutePath
+                    editorAppManager.targetUri = uri
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to read uri: $uri", e)
+                    if (path != null) {
+                        editorAppManager.openedFile = path
+                    }
+                }
+            }
+        } else if (path != null) {
+            editorAppManager.openedFile = path
+        }
+    }
+
     override fun onDestroy() {
         Log.i(TAG, "EditActivity onDestroy")
         super.onDestroy()
@@ -172,13 +203,10 @@ override fun onCreate(savedInstanceState: Bundle?) {
         }
     }
 
-
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        val path = intent.getStringExtra(EXTRA_PATH)
-        if (path != null) {
-            editorAppManager.openFile(path)
-        }
+        handleIntent(intent)
+        editorAppManager.openedFile?.let { editorAppManager.openFile(it) }
     }
 
     @OptIn(ExperimentalMaterial3Api::class)
@@ -305,12 +333,29 @@ override fun onCreate(savedInstanceState: Bundle?) {
     }
 
     companion object {
-        private const val EXTRA_PATH = "path";
+        private const val EXTRA_PATH = "path"
         const val TAG = "EditActivity"
+
         fun editFile(context: Context, path: File) {
             val intent = Intent(context, EditActivity::class.java)
-                .putExtra(EXTRA_PATH, path.path)
+                .putExtra(EXTRA_PATH, path.absolutePath)
             context.startActivity(intent)
+        }
+
+        fun editUri(context: Context, uri: Uri) {
+            val intent = Intent(context, EditActivity::class.java)
+                .setData(uri)
+            context.startActivity(intent)
+        }
+    }
+
+    class EditActivityContract : ActivityResultContract<Uri, ActivityResult>() {
+        override fun createIntent(context: Context, input: Uri): Intent {
+            return Intent(context, EditActivity::class.java).setData(input)
+        }
+
+        override fun parseResult(resultCode: Int, intent: Intent?): ActivityResult {
+            return ActivityResult(resultCode, intent)
         }
     }
 }
