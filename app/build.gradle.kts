@@ -217,7 +217,7 @@ dependencies {
     implementation(libs.retrofit2.converter.gson)
     debugImplementation(libs.leakcanary.android)
     // Tasker Plugin
-    implementation("com.twofortyfouram:android-plugin-client-sdk-for-locale:4.0.3")
+    implementation("com.joaomgcd:taskerpluginlibrary:0.4.10")
     // MaterialDialogCommon
     implementation("com.afollestad.material-dialogs:commons:0.9.2.3")
     // WorkManager
