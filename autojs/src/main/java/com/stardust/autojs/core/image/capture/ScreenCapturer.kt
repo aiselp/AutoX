@@ -20,6 +20,8 @@ import io.reactivex.rxjava3.functions.Consumer
 import io.reactivex.rxjava3.subjects.PublishSubject
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
+import java.util.Collections
+import java.util.WeakHashMap
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicReference
 
@@ -52,13 +54,12 @@ class ScreenCapturer(
         val screenHeight = ScreenMetrics.getOrientationAwareScreenHeight(orientation)
         val screenWidth = ScreenMetrics.getOrientationAwareScreenWidth(orientation)
         mImageReader = createImageReader(screenWidth, screenHeight)
-        mediaProjection.registerCallback(object : MediaProjection.Callback() {
-            override fun onStop() {
-                available = false
-                release()
-            }
-        }, mHandler)
+
+        // 由 CaptureForegroundService 统一注册，停止时通过 ScreenCapturerRegistry 通知
+        // Android 14+ 要求在 createVirtualDisplay 前必须已注册 Callback
+        mediaProjection.registerCallback(object : MediaProjection.Callback() {}, mHandler)
         mVirtualDisplay = createVirtualDisplay(screenWidth, screenHeight, screenDensity)
+        capturers.add(this)
     }
 
     fun isValid(): Boolean {
@@ -172,12 +173,14 @@ class ScreenCapturer(
     }
 
     fun release() = synchronized(this) {
+        if (!available) return
         available = false
-        mVirtualDisplay.release()
-        mImageReader.close()
+        capturers.remove(this)
+        latestImage.getAndSet(null)?.let { runCatching { it.close() } }
+        runCatching { mVirtualDisplay.release() }
+        runCatching { mImageReader.close() }
         executor.shutdown()
         cachedImageBitmap.set(null)
-        latestImage.getAndSet(null)?.close()
     }
 
     @Throws(Throwable::class)
@@ -195,5 +198,19 @@ class ScreenCapturer(
         @JvmStatic
         val ORIENTATION_PORTRAIT = Configuration.ORIENTATION_PORTRAIT
         private const val LOG_TAG = "ScreenCapturer"
+
+        private val capturers: MutableSet<ScreenCapturer> =
+            Collections.synchronizedSet(Collections.newSetFromMap(WeakHashMap()))
+
+        /** MediaProjection 停止时调用，释放所有仍存活的 ScreenCapturer。 */
+        @JvmStatic
+        fun onProjectionStopped() {
+            val snapshot = synchronized(capturers) {
+                val list = capturers.toList()
+                capturers.clear()
+                list
+            }
+            snapshot.forEach { runCatching { it.release() } }
+        }
     }
 }

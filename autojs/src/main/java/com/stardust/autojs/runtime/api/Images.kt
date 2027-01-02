@@ -217,11 +217,7 @@ class Images(
     fun releaseScreenCapturer() {
         disposables.forEach { it.dispose() }
         disposables.clear()
-        try {
-            mScreenCaptureRequester.recycle()
-        } catch (e: Exception) {
-            Log.e(Images::class.java.name, "Error recycling screen capture", e)
-        }
+        // 【重要】请不要在这里调用 mScreenCaptureRequester.recycle()，会导致权限无法在脚本间共享，内存泄漏问题已经解决
     }
 
     @JvmOverloads
@@ -263,7 +259,7 @@ class Images(
                 point.y += rect.y.toDouble()
             }
             point.x = mScreenMetrics.scaleX(point.x.toInt()).toDouble()
-            point.y = mScreenMetrics.scaleX(point.y.toInt()).toDouble()
+            point.y = mScreenMetrics.scaleY(point.y.toInt()).toDouble()
         }
         if (src !== image.mat) {
             OpenCVHelper.release(src)
@@ -521,6 +517,7 @@ class Images(
     private fun normalizeOrientation(value: Any?): Int = when (value) {
         is Boolean -> if (value) ScreenCapturer.ORIENTATION_LANDSCAPE
         else ScreenCapturer.ORIENTATION_PORTRAIT
+
         is Number -> value.toInt()
         else -> ScreenCapturer.ORIENTATION_AUTO
     }

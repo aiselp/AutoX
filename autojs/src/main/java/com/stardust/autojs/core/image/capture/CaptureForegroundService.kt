@@ -24,21 +24,30 @@ import java.lang.ref.WeakReference
  */
 class CaptureForegroundService : AbstractAutoService() {
 
-    private class ServiceCallback(service: CaptureForegroundService) : MediaProjection.Callback() {
-        private val serviceRef = WeakReference(service)
+    private class ServiceCallback : MediaProjection.Callback() {
+        // 仅主线程访问：bind/unbind 在 onCreate/onDestroy，onStop 由 Handler(mainLooper) 调度
+        private var serviceRef: WeakReference<CaptureForegroundService>? = null
+
+        fun bind(service: CaptureForegroundService) {
+            serviceRef = WeakReference(service)
+        }
+
+        fun unbind() {
+            serviceRef = null
+        }
 
         override fun onStop() {
-            serviceRef.get()?.stopServiceInternal()
+            ScreenCapturer.onProjectionStopped()
+            serviceRef?.get()?.stopServiceInternal()
         }
     }
-
-    private val callback = ServiceCallback(this)
 
     private lateinit var weakService: WeakReference<CaptureForegroundService>
 
     override fun onCreate() {
         super.onCreate()
         weakService = WeakReference(this)
+        callback.bind(this)
         ServiceCompat.startForeground(
             this,
             NOTIFICATION_ID,
@@ -62,6 +71,7 @@ class CaptureForegroundService : AbstractAutoService() {
                 // 使用弱引用避免 MediaProjection 持有 Service
                 getMediaProjection()?.registerCallback(callback, Handler(mainLooper))
             }
+
             UNREGISTER -> {
                 getMediaProjection()?.unregisterCallback(callback)
             }
@@ -105,15 +115,19 @@ class CaptureForegroundService : AbstractAutoService() {
 
     override fun onDestroy() {
         super.onDestroy()
+        // 先释放所有 ScreenCapturer（此时 MediaProjection 还存活，VirtualDisplay 能正常释放）
+        ScreenCapturer.onProjectionStopped()
         // 取消注册回调
         getMediaProjection()?.unregisterCallback(callback)
         // 停止并清除 MediaProjection
         clearMediaProjection()
+        callback.unbind()
         removeNotification()
         stopForeground(STOP_FOREGROUND_REMOVE)
     }
 
     companion object {
+        private val callback = ServiceCallback()
         private var mediaProjectionRef: WeakReference<MediaProjection>? = null
 
         private fun getMediaProjection(): MediaProjection? {
@@ -126,6 +140,8 @@ class CaptureForegroundService : AbstractAutoService() {
         }
 
         fun setMediaProjection(context: Context, media: MediaProjection) {
+            // 先注销旧 callback，避免 clearMediaProjection 的 stop() 触发 onStop 误释放新 capturer
+            getMediaProjection()?.unregisterCallback(callback)
             // 清理旧的引用
             clearMediaProjection()
             // 使用弱引用存储
