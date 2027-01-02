@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.IntentFilter
 import android.util.Log
 import androidx.core.content.ContextCompat
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.stardust.autojs.runtime.api.LocalBroadcastManager
 import org.autojs.autojs.timing.IntentTask
 
 class DynamicBroadcastReceivers(private val mContext: Context) {

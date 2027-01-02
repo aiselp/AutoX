@@ -63,7 +63,7 @@ class OpenIntentActivity : AppCompatActivity() {
             AppTheme {
                 importFileDialog.ImportFileDialog(uri = uri)
                 menuDialog.BaseDialog(onDismissRequest = {
-                    menuDialog.dismiss();finish()
+                    menuDialog.dismiss(); finish()
                 }, title = { DialogTitle(title = fileName) }
                 ) {
                     Column(modifier = Modifier.fillMaxWidth()) {
@@ -96,11 +96,7 @@ class OpenIntentActivity : AppCompatActivity() {
     }
 
     private fun editFile2(file: Uri) {
-        val path = file.path!!
-        if (file.scheme == "file" && File(path).isFile()) {
-            com.aiselp.autojs.codeeditor.EditActivity.editFile(this, File(path))
-        } else
-            toast(context = this, R.string.edit_and_run_handle_intent_error)
+        com.aiselp.autojs.codeeditor.EditActivity.editUri(this, file)
         finish()
     }
 
@@ -141,7 +137,7 @@ class OpenIntentActivity : AppCompatActivity() {
             finish()
         }
 
-        BaseDialog(onDismissRequest = { scope.launch { dismiss();finish() } }, title = {
+        BaseDialog(onDismissRequest = { scope.launch { dismiss(); finish() } }, title = {
             DialogTitle(title = stringResource(R.string.text_name))
         }, positiveText = stringResource(R.string.ok), onPositiveClick = {
             onPositiveClick()

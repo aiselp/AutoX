@@ -190,8 +190,7 @@
             android:exported="true"
             android:icon="@drawable/ic_android_eat_js"
             android:label="${appName}"
-            android:targetActivity="org.autojs.autojs.external.tasker.TaskPrefEditActivity"
-            tools:ignore="ExportedActivity">
+            android:targetActivity="org.autojs.autojs.external.tasker.TaskPrefEditActivity">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />
             </intent-filter>
@@ -289,7 +288,7 @@
             </intent-filter>
         </receiver>
         <receiver
-            android:name="org.autojs.autojs.external.tasker.FireSettingReceiver"
+            android:name="com.joaomgcd.taskerpluginlibrary.action.BroadcastReceiverAction"
             android:exported="true"
             android:process="@string/text_script_process_name"
             tools:ignore="ExportedReceiver">
@@ -299,6 +298,11 @@
                 <action android:name="com.twofortyfouram.locale.intent.action.FIRE_SETTING" />
             </intent-filter>
         </receiver>
+
+        <service
+            android:name="com.joaomgcd.taskerpluginlibrary.action.IntentServiceAction"
+            android:exported="true"
+            android:process="@string/text_script_process_name" />
 
         <activity
             android:name="org.autojs.autojs.external.open.RunIntentActivity"

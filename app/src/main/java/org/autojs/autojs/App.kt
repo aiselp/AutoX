@@ -10,7 +10,7 @@ import android.webkit.WebView
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.datastore.preferences.core.edit
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.stardust.autojs.runtime.api.LocalBroadcastManager
 import androidx.work.Configuration
 import coil.ImageLoader
 import coil.ImageLoaderFactory

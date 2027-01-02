@@ -6,6 +6,7 @@ package com.stardust.autojs.project
  */
 object Constant {
     object Libraries {
+        val BASE = listOf("libdatastore_shared_counter.so")
         val OPEN_CV = listOf(
             "libopencv_java4.so",
             "libc++_shared.so",

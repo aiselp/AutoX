@@ -4,19 +4,16 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Environment
-import android.text.TextUtils
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,11 +27,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.aiselp.autox.ui.material3.components.BackTopAppBar
 import com.aiselp.autox.ui.material3.theme.AppTheme
-import com.twofortyfouram.locale.sdk.client.ui.activity.AbstractAppCompatPluginActivity
-import org.autojs.autojs.external.ScriptIntents
+import com.joaomgcd.taskerpluginlibrary.config.TaskerPluginConfig
+import com.joaomgcd.taskerpluginlibrary.config.TaskerPluginConfigHelperNoOutput
+import com.joaomgcd.taskerpluginlibrary.input.TaskerInput
 import org.autojs.autojs.model.explorer.ExplorerDirPage
 import org.autojs.autojs.model.explorer.ExplorerItem
 import org.autojs.autojs.model.explorer.Explorers
+import org.autojs.autojs.ui.BaseActivity
 import org.autojs.autojs.ui.edit.EditorView
 import org.autojs.autojs.ui.explorer.ExplorerViewKt
 import org.autojs.autoxjs.R
@@ -42,104 +41,117 @@ import org.autojs.autoxjs.R
 /**
  * Created by Stardust on 2017/3/27.
  */
-open class TaskPrefEditActivity : AbstractAppCompatPluginActivity() {
-    private var mSelectedScriptFilePath: String? = null
-    private var mPreExecuteScript: String? by mutableStateOf(null)
+class TaskPrefEditActivity : BaseActivity() {
+    private var selectedScriptFilePath: String? = null
+    private var preExecuteScript: String? by mutableStateOf(null)
+
+    private val taskerConfig = object : TaskerPluginConfig<TaskerInputModel> {
+        override val context: Context get() = this@TaskPrefEditActivity
+        override fun finish() = this@TaskPrefEditActivity.finish()
+        override fun getIntent(): Intent? = this@TaskPrefEditActivity.intent
+        override fun setResult(resultCode: Int, data: Intent) =
+            this@TaskPrefEditActivity.setResult(resultCode, data)
+
+        override fun assignFromInput(input: TaskerInput<TaskerInputModel>) {
+            selectedScriptFilePath = input.regular.path
+            preExecuteScript = input.regular.script
+        }
+
+        override val inputForTasker: TaskerInput<TaskerInputModel>
+            get() = TaskerInput(TaskerInputModel(selectedScriptFilePath, preExecuteScript))
+    }
+
+    private val helper by lazy {
+        object :
+            TaskerPluginConfigHelperNoOutput<TaskerInputModel, TaskerActionRunner>(taskerConfig) {
+            override val inputClass = TaskerInputModel::class.java
+            override val runnerClass = TaskerActionRunner::class.java
+
+            override fun addToStringBlurb(
+                input: TaskerInput<TaskerInputModel>,
+                blurbBuilder: StringBuilder
+            ) {
+                if (input.regular.path.isNullOrEmpty() && input.regular.script.isNullOrEmpty()) {
+                    blurbBuilder.append(getString(R.string.text_path_is_empty))
+                }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val launcher = registerForActivityResult(
-            ScriptEditActivityResult(
-                getString(R.string.text_pre_execute_script),
-                getString(R.string.summary_pre_execute_script),
-            )
-        ) { result ->
-            if (result.resultCode == RESULT_OK) {
-                mPreExecuteScript = result.data!!.getStringExtra(EditorView.EXTRA_CONTENT)
-            }
-        }
+        helper.onCreate()
+
         val explorerViewKt = ExplorerViewKt(this).apply {
             setExplorer(
                 Explorers.external(),
                 ExplorerDirPage.createRoot(Environment.getExternalStorageDirectory())
             )
             setOnItemClickListener { _, item: ExplorerItem? ->
-                mSelectedScriptFilePath = item!!.path
-                finish()
+                selectedScriptFilePath = item?.path
+                helper.finishForTasker()
             }
         }
 
         setContent {
+            val launcher = rememberLauncherForActivityResult(
+                ScriptEditActivityResult(
+                    getString(R.string.text_pre_execute_script),
+                    getString(R.string.summary_pre_execute_script),
+                )
+            ) { result ->
+                if (result.resultCode == RESULT_OK) {
+                    preExecuteScript = result.data?.getStringExtra(EditorView.EXTRA_CONTENT)
+                }
+            }
             BackHandler {
                 if (explorerViewKt.canGoBack()) {
                     explorerViewKt.goBack()
-                } else finish()
+                } else {
+                    helper.finishForTasker()
+                }
             }
             AppTheme {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.background)
+                        .padding(8.dp)
                 ) {
-                    BackTopAppBar(title = stringResource(id = R.string.text_please_choose_a_script),
+                    BackTopAppBar(
+                        title = stringResource(id = R.string.text_please_choose_a_script),
                         actions = {
                             TextButton(onClick = {
-                                mPreExecuteScript = null
-                                mSelectedScriptFilePath = null
+                                preExecuteScript = null
+                                selectedScriptFilePath = null
                             }) {
                                 Text(text = stringResource(id = R.string.text_clear))
                             }
                         }
                     )
 
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedButton (
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = { launcher.launch(preExecuteScript) }
                     ) {
-                        OutlinedTextField(
-                            modifier = Modifier.weight(1f),
-                            value = mPreExecuteScript ?: "",
-                            label = { Text(text = stringResource(id = R.string.text_pre_execute_script)) },
-                            onValueChange = { mPreExecuteScript = it },
-                            maxLines = 5,
-                        )
-                        Spacer(modifier = Modifier.width(1.dp))
-                        ElevatedButton(onClick = { launcher.launch(mPreExecuteScript) }) {
-                            Text(text = stringResource(id = R.string.text_edit))
-                        }
+                        Text(text = stringResource(id = R.string.text_edit_prepare_script))
                     }
-                    AndroidView(factory = { explorerViewKt })
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    AndroidView(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                        factory = { explorerViewKt }
+                    )
                 }
             }
         }
     }
 
-    override fun isBundleValid(bundle: Bundle): Boolean {
-        return ScriptIntents.isTaskerBundleValid(bundle)
-    }
-
-    override fun onPostCreateWithPreviousResult(bundle: Bundle, s: String) {
-        mSelectedScriptFilePath = bundle.getString(ScriptIntents.EXTRA_KEY_PATH)
-        mPreExecuteScript = bundle.getString(ScriptIntents.EXTRA_KEY_PRE_EXECUTE_SCRIPT)
-    }
-
-    override fun getResultBundle(): Bundle? {
-        val bundle = Bundle()
-        bundle.putString(ScriptIntents.EXTRA_KEY_PATH, mSelectedScriptFilePath)
-        bundle.putString(ScriptIntents.EXTRA_KEY_PRE_EXECUTE_SCRIPT, mPreExecuteScript)
-        return bundle
-    }
-
-    override fun getResultBlurb(bundle: Bundle): String {
-        var blurb = bundle.getString(ScriptIntents.EXTRA_KEY_PATH)
-        if (TextUtils.isEmpty(blurb)) {
-            blurb = bundle.getString(ScriptIntents.EXTRA_KEY_PRE_EXECUTE_SCRIPT)
-        }
-        if (TextUtils.isEmpty(blurb)) {
-            blurb = getString(R.string.text_path_is_empty)
-        }
-        return blurb!!
-    }
-    class ScriptEditActivityResult(val title: String, val summary: String) :
+    class ScriptEditActivityResult(private val title: String, private val summary: String) :
         ActivityResultContract<String?, ActivityResult>() {
         override fun createIntent(context: Context, input: String?): Intent {
             return Intent(context, TaskerScriptEditActivity::class.java)
